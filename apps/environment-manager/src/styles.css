@@ -735,20 +735,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* The second step of a wipe that can't be undone — sits under the log, so the
-   list it acts on has just been read. */
-.log-apply {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  padding: 0.6rem 0.75rem;
-  border-top: 1px solid var(--color-border);
-  font-size: 0.825rem;
-  color: var(--color-text-muted);
-}
-
 .link-button {
   padding: 0;
   border: none;

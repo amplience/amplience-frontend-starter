@@ -38,10 +38,10 @@ type Props = {
 }
 
 /** How a content operation is scoped — the query the op route turns into flags. */
-type OpScope = { set?: string; provenance?: 'custom' | 'orphaned'; apply?: boolean }
+type OpScope = { set?: string; provenance?: 'custom' | 'orphaned' }
 
 /**
- * The second confirmation, after the dry run has listed what it found.
+ * The confirmation before a provenance wipe removes the items its row lists.
  *
  * Both name what is about to go rather than counting it: "942 items" says how
  * much, not what, and these are the two buckets the repository can't put back.
@@ -179,9 +179,6 @@ export function EnvironmentCard({
   const [stats, setStats] = useState<EnvironmentStats | null>(null)
   const [statsError, setStatsError] = useState<string | null>(null)
   const [breakdown, setBreakdown] = useState<ContentBreakdown | null>(null)
-  // A wipe of content that can't be re-seeded reports first and acts second, so
-  // this holds which bucket is awaiting confirmation after its dry run.
-  const [pendingApply, setPendingApply] = useState<'custom' | 'orphaned' | null>(null)
   // Which set the "+ Seed a fixture set" row will add. Blank means the first
   // one offered, so the row works without touching the select.
   const [setToSeed, setSetToSeed] = useState('')
@@ -774,9 +771,9 @@ export function EnvironmentCard({
             'Run Seed afterwards to repopulate.'
       if (!confirm(message)) return
     }
-    // Wiping one set is reversible — the repository still holds it — so it asks
-    // once and acts. The two provenance buckets are not, so they report what
-    // they would remove and the Apply button below is what actually removes it.
+    // Wiping one set is reversible — the repository still holds it. The two
+    // provenance buckets are not, so their confirmation says so; the row's
+    // expandable list has already shown which items they are.
     if (scope.set !== undefined && key === 'wipe-items') {
       if (
         !confirm(
@@ -787,20 +784,23 @@ export function EnvironmentCard({
       )
         return
     }
-    if (scope.provenance !== undefined && scope.apply === true) {
+    if (scope.provenance !== undefined) {
       // Named, not counted: a number says how much is going, not what.
       if (!confirm(CONFIRM_APPLY[scope.provenance])) return
     }
 
     setOp({ key, scopeKey: scopeKeyOf(scope), log: '', status: 'running', startedAt: Date.now() })
     setLogExpanded(false)
-    setPendingApply(null)
 
     try {
       const query = new URLSearchParams()
       if (scope.set !== undefined) query.set('set', scope.set)
-      if (scope.provenance !== undefined) query.set('provenance', scope.provenance)
-      if (scope.apply === true) query.set('apply', '1')
+      // The confirm above is the safety net, so a provenance wipe goes ahead
+      // rather than stopping at the script's report-only default.
+      if (scope.provenance !== undefined) {
+        query.set('provenance', scope.provenance)
+        query.set('apply', '1')
+      }
       const suffix = query.size === 0 ? '' : `?${query.toString()}`
 
       const res = await fetch(`/api/environments/${encodeURIComponent(env.name)}/${key}${suffix}`, {
@@ -827,13 +827,6 @@ export function EnvironmentCard({
         playTone(hasError ? 'error' : 'success')
         return { ...prev, status: hasError ? 'error' : 'done', endedAt: Date.now() }
       })
-
-      // A provenance wipe that hasn't been applied has only reported what it
-      // would remove; the log says what, and Apply is what acts on it.
-      if (scope.provenance !== undefined && scope.apply !== true) {
-        setPendingApply(scope.provenance)
-        setLogExpanded(true)
-      }
 
       // Refresh counts after the operation settles
       loadStats()
@@ -1346,7 +1339,6 @@ export function EnvironmentCard({
                       onClick={(e) => {
                         e.stopPropagation()
                         setOp(null)
-                        setPendingApply(null)
                       }}
                       aria-label="Dismiss log"
                     >
@@ -1362,27 +1354,6 @@ export function EnvironmentCard({
                   </pre>
                 </div>
               </div>
-
-              {/* The dry run listed what it would remove and changed nothing;
-                  this is what acts on it. Below the log, where the list it
-                  refers to has just been read — in the header it sat next to
-                  Dismiss and read as a finished operation. */}
-              {pendingApply !== null && op.status === 'done' && (
-                <div className="log-apply">
-                  <span>
-                    Nothing has been removed yet. These items can’t be restored from the repository.
-                  </span>
-                  <button
-                    className="btn btn--sm btn--op btn--op-wipe"
-                    onClick={() => {
-                      void runOp('wipe-items', { provenance: pendingApply, apply: true })
-                    }}
-                    disabled={isRunning}
-                  >
-                    Remove the {pendingApply} content listed above
-                  </button>
-                </div>
-              )}
             </div>
           )}
 
@@ -2211,7 +2182,6 @@ function ContentChildRow({
                 className={`btn btn--sm btn--op btn--op-wipe${running ? ' btn--op-running' : ''}`}
                 onClick={() => onRun({ ...scope, op: 'wipe-items' })}
                 disabled={isRunning}
-                title={row.regenerable ? undefined : 'Reports what it would remove first'}
               >
                 {running ? <span className="spinner" aria-hidden="true" /> : null}
                 Wipe

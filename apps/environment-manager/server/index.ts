@@ -2444,7 +2444,7 @@ app.post('/api/environments/:name/:op', async (c) => {
     ...(scopeFlag === undefined ? [] : [scopeFlag]),
     // Neither `custom` nor `orphaned` can be put back from the repository, so
     // the script reports what it would remove and stops unless told to proceed.
-    // The panel asks first, then repeats the call with apply=1.
+    // The panel confirms first, then calls with apply=1.
     ...(scopeFlag !== undefined && c.req.query('apply') === '1' ? ['--apply'] : []),
   ]
 
