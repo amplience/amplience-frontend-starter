@@ -10,6 +10,11 @@ overrides:
   axios: '>=1.18.0'
   lodash: '>=4.18.0'
 
+patchedDependencies:
+  '@amplience/dc-cli@0.31.0':
+    hash: 5p6xfomz5sot2ty3qeyemwl5ia
+    path: patches/@amplience__dc-cli@0.31.0.patch
+
 importers:
 
   .:
@@ -323,7 +328,7 @@ importers:
     devDependencies:
       '@amplience/dc-cli':
         specifier: ^0.31.0
-        version: 0.31.0
+        version: 0.31.0(patch_hash=5p6xfomz5sot2ty3qeyemwl5ia)
       '@amplience/frontend-starter-config':
         specifier: workspace:*
         version: link:../config
@@ -4590,7 +4595,7 @@ snapshots:
 
   '@aklinker1/zero-zip@1.0.1': {}
 
-  '@amplience/dc-cli@0.31.0':
+  '@amplience/dc-cli@0.31.0(patch_hash=5p6xfomz5sot2ty3qeyemwl5ia)':
     dependencies:
       ajv: 6.15.0
       axios: 1.19.0

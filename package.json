@@ -16,6 +16,9 @@
       "@amplience/dc-cli>ajv": "^6.14.0",
       "axios": ">=1.18.0",
       "lodash": ">=4.18.0"
+    },
+    "patchedDependencies": {
+      "@amplience/dc-cli@0.31.0": "patches/@amplience__dc-cli@0.31.0.patch"
     }
   },
   "engines": {
