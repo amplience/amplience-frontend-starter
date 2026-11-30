@@ -7,16 +7,8 @@
  * which blocks exist is a property of the tree, not of any one field. This is
  * the layer for that: a wrapper node holding default content plus per-locale
  * overrides, replaced by whichever set applies before anything renders.
- *
- * It resolves by *splicing*, not by rendering a component. The wrapper is
- * replaced in its parent's array by the blocks it selects, so:
- *
- *   - sibling position is right — the first selected block is the page's LCP
- *     candidate exactly as if it had been authored there (ADR-0021's ladder is
- *     positional, and a wrapper that stayed in the tree would take an index);
- *   - the wrapper needs no registry entry and no DOM;
- *   - `collectSkus` can apply the same selection, so a product rail inside a
- *     variant that loses never has its SKUs fetched (ADR-0027).
+ * Splicing, nesting and `collectSkus` all go through ./variant-content, shared
+ * with Audience-based Content (ADR-0029).
  *
  * Selection is a literal, case-insensitive comparison against the active locale
  * code (`ctx.locale`, BCP 47 — `fr-FR`). Matching is exact: `fr` does not cover
@@ -63,7 +55,7 @@ const appliesTo = (override: LocaleOverride | null | undefined, locale: string):
  * so the default applies.
  *
  * Returns the wrapper's own array, unresolved — a selected block may itself be a
- * wrapper. Use {@link resolveLocaleContent} to flatten those too.
+ * wrapper. `resolveVariantContent` flattens those too.
  */
 export const selectLocaleContent = (
   node: LocaleContentNode,
@@ -76,23 +68,4 @@ export const selectLocaleContent = (
     if (match != null) return asNodes(match.content)
   }
   return asNodes(node.defaultContent)
-}
-
-/**
- * Replace every Locale-based Content node in `nodes` with the blocks it selects,
- * recursively, so a wrapper nested in a wrapper's content resolves too.
- *
- * Returns `nodes` itself when it holds no wrapper, so the common case — every
- * array on every page — costs one scan and allocates nothing.
- */
-export const resolveLocaleContent = (
-  nodes: readonly unknown[],
-  locale: string | undefined,
-): readonly unknown[] => {
-  if (!nodes.some(isLocaleContent)) return nodes
-  return nodes.flatMap((node) =>
-    isLocaleContent(node)
-      ? resolveLocaleContent(selectLocaleContent(node, locale), locale)
-      : [node],
-  )
 }

@@ -30,6 +30,7 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 
+import { getAudiences } from '../../../lib/audiences-request'
 import { client, siteName } from '../../../lib/content-client'
 import { defaultLocale, localeForSlug } from '../../../lib/locales'
 import { siteBasePath } from '../../../lib/preview-request'
@@ -49,7 +50,11 @@ export default async function NotFound() {
   const locale = (localeSlug != null ? localeForSlug(localeSlug) : undefined) ?? defaultLocale
   // `locale` is what lets Locale-based Content in the seeded slot pick its
   // variant; without it the default content would show in every locale.
-  const ctx = { localeBasePath: await siteBasePath(locale), locale: locale.code }
+  const ctx = {
+    localeBasePath: await siteBasePath(locale),
+    locale: locale.code,
+    audiences: await getAudiences(),
+  }
   try {
     const slot = await client.getByKey(`${siteName}/site/not-found`, {
       depth: 'all',

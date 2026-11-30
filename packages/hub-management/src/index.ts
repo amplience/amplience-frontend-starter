@@ -15,6 +15,7 @@
  */
 
 import contentAnnouncementBar from '../content-type-schemas/schemas/content_announcement-bar.json'
+import contentAudienceContent from '../content-type-schemas/schemas/content_audience-content.json'
 import contentBlogArticle from '../content-type-schemas/schemas/content_blog-article.json'
 import contentCarousel from '../content-type-schemas/schemas/content_carousel.json'
 import contentColumns from '../content-type-schemas/schemas/content_columns.json'
@@ -54,6 +55,7 @@ import partialsMedia from '../content-type-schemas/schemas/partials_media.json'
 import partialsRichMedia from '../content-type-schemas/schemas/partials_rich-media.json'
 import partialsSectionHeader from '../content-type-schemas/schemas/partials_section-header.json'
 import partialsSeo from '../content-type-schemas/schemas/partials_seo.json'
+import sitestructureAudiences from '../content-type-schemas/schemas/sitestructure_audiences.json'
 import sitestructureCustomCss from '../content-type-schemas/schemas/sitestructure_custom-css.json'
 import slotsSlot from '../content-type-schemas/schemas/slots_slot.json'
 
@@ -103,6 +105,7 @@ export const schemaManifest: readonly SchemaManifestEntry[] = [
   entry(contentHero, 'CONTENT_TYPE'),
   entry(contentMarkdownBlock, 'CONTENT_TYPE'),
   entry(contentLocaleContent, 'CONTENT_TYPE'),
+  entry(contentAudienceContent, 'CONTENT_TYPE'),
   entry(contentColumns, 'CONTENT_TYPE'),
   entry(contentGrid, 'CONTENT_TYPE'),
   entry(contentCarousel, 'CONTENT_TYPE'),
@@ -126,6 +129,7 @@ export const schemaManifest: readonly SchemaManifestEntry[] = [
   entry(contentFooter, 'CONTENT_TYPE'),
   entry(contentFooterRow, 'CONTENT_TYPE'),
   entry(sitestructureCustomCss, 'CONTENT_TYPE'),
+  entry(sitestructureAudiences, 'CONTENT_TYPE'),
 ]
 
 /** Manifest entries that register as content types (CONTENT_TYPE + SLOT). */

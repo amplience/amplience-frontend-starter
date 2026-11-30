@@ -226,6 +226,16 @@ custom_css = ('<g transform="translate({tx},{ty})">'
               '</g>')
 ICONS["sitestructure_custom-css"] = card_a(shadowed(custom_css))
 
+# audiences (site config): a roster — three people, each with a name line
+audiences = ('<g transform="translate({tx},{ty})">'
+             f'<rect x="64" y="82" width="128" height="92" rx="13" fill="{{fill}}" stroke="{{stroke}}" stroke-width="{SW}"/>'
+             + ''.join(f'<circle cx="88" cy="{y - 4}" r="4.6" fill="{{stroke}}"/>'
+                       f'<path d="M80 {y + 7} q0 -7 8 -7 q8 0 8 7 Z" fill="{{stroke}}"/>'
+                       f'<path d="M106 {y + 1} h{w}" stroke="{{stroke}}" stroke-width="3.2"/>'
+                       for y, w in ((104, 62), (128, 48), (152, 56)))
+             + '</g>')
+ICONS["sitestructure_audiences"] = card_a(shadowed(audiences))
+
 # ---------- Treatment B ----------
 
 # page: browser chrome + hatched hero + text lines
@@ -427,8 +437,7 @@ def variant_split(badge_tl, badge_br):
 
 # locale-content: globe on each corner (default locale / the locale being served)
 ICONS["content_locale-content"] = card_b(variant_split(globe_badge, globe_badge))
-# audience-content (planned): outlined user = everyone, solid user = the targeted audience.
-# Drawn now so the pair ships together; the content type itself is not registered yet.
+# audience-content: outlined user = everyone, solid user = the targeted audience.
 ICONS["content_audience-content"] = card_b(variant_split(
     lambda x, y: user_badge(x, y, solid=False), lambda x, y: user_badge(x, y, solid=True)))
 

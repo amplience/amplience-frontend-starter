@@ -46,6 +46,7 @@ import { isContentClientError, resolveContentConfig } from '@amplience/frontend-
 import { makeSdkContentClient } from '@amplience/frontend-starter-content/sdk'
 import type { AnyComponentRegistryEntry } from '@amplience/frontend-starter-types'
 
+import { audienceList, AUDIENCES_KEY_SUFFIX, parseAudiences } from '../../lib/audiences'
 import { addChildCategories, resolveChildCategories } from '../../lib/child-categories'
 import { CUSTOM_CSS_SCHEMA, sanitizeCustomCss } from '../../lib/custom-css-schema'
 import {
@@ -68,6 +69,8 @@ import {
   renderContent,
   uniqueProducts,
 } from '../../src/renderer'
+import { hasAudienceContent } from '../../src/renderer/audience-content'
+import { AudiencePicker } from './AudiencePicker'
 import { CustomCssVisualization } from './CustomCssVisualization'
 import { VisualizationClient } from './VisualizationClient'
 
@@ -112,6 +115,7 @@ type RouteProps = {
     content?: string | string[]
     isThumbnail?: string | string[]
     locale?: string | string[]
+    audience?: string | string[]
   }>
 }
 
@@ -139,6 +143,9 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
   const canonicalSlug = localeParam !== undefined ? canonicalLocaleSlug(localeParam) : undefined
   const locale =
     (canonicalSlug !== undefined ? localeForSlug(canonicalSlug) : undefined) ?? defaultLocale
+  // The pane's audiences ride `?audience=` too (ADR-0029): the site's cookie
+  // can't be relied on in a cross-site CMS iframe.
+  const audiences = parseAudiences(single(params.audience))
 
   if (vse === undefined || contentId === undefined) {
     return misconfigured(
@@ -187,7 +194,9 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
   // the item's CSS on top, updated live client-side as the editor types.
   // Resolved once here, on the server: the client boundary cannot await a
   // port read (ADR-0027 — see its open question on live editing).
-  const previewProducts = uniqueProducts(await resolveProducts(item, visualizationRegistry, locale))
+  const previewProducts = uniqueProducts(
+    await resolveProducts(item, visualizationRegistry, locale, audiences),
+  )
   const previewLinks = [...(await resolveLinks(item, locale))]
   // Unticked too, so ticking "Show child categories" in the form shows them live.
   const previewChildCategories = [
@@ -223,6 +232,7 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
         return renderContent(result.value, visualizationRegistry, {
           localeBasePath: basePath,
           locale: locale.code,
+          audiences,
           links: settledLinks,
           loadPriority: topOfPage ? 'lcp' : 'lazy',
         })
@@ -265,25 +275,40 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
             initialChildCategories={previewChildCategories}
             productSource={productSourceName}
             localeCode={locale.code}
+            audiences={audiences}
           />
         </div>
       </div>
     )
   }
 
+  // "Viewing as", for content that personalises (or a pane already showing an
+  // audience). The list is read only then, so other items pay nothing for it.
+  let audiencePicker: ReactNode = null
+  if (hasAudienceContent(item) || audiences.length > 0) {
+    const list = await client
+      .getByKey(`${config.siteName}/${AUDIENCES_KEY_SUFFIX}`)
+      .then(audienceList, () => [])
+    audiencePicker = <AudiencePicker audiences={list} active={audiences[0]} />
+  }
+
   if (!isTopLevel) {
     return (
-      <VisualizationClient
-        initialModel={item}
-        loadPriority="lcp"
-        localeBasePath={basePath}
-        deliveryLocale={locale.delivery}
-        initialProducts={previewProducts}
-        initialLinks={previewLinks}
-        initialChildCategories={previewChildCategories}
-        productSource={productSourceName}
-        localeCode={locale.code}
-      />
+      <>
+        {audiencePicker}
+        <VisualizationClient
+          initialModel={item}
+          loadPriority="lcp"
+          localeBasePath={basePath}
+          deliveryLocale={locale.delivery}
+          initialProducts={previewProducts}
+          initialLinks={previewLinks}
+          initialChildCategories={previewChildCategories}
+          productSource={productSourceName}
+          localeCode={locale.code}
+          audiences={audiences}
+        />
+      </>
     )
   }
 
@@ -309,6 +334,7 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
       header = renderContent(headerResult.value, visualizationRegistry, {
         localeBasePath: basePath,
         locale: locale.code,
+        audiences,
         links: chromeLinks,
       })
     } catch {
@@ -320,6 +346,7 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
       footer = renderContent(footerResult.value, visualizationRegistry, {
         localeBasePath: basePath,
         locale: locale.code,
+        audiences,
         links: chromeLinks,
       })
     } catch {
@@ -329,6 +356,7 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
 
   return (
     <>
+      {audiencePicker}
       {header}
       <main>
         <VisualizationClient
@@ -341,6 +369,7 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
           initialChildCategories={previewChildCategories}
           productSource={productSourceName}
           localeCode={locale.code}
+          audiences={audiences}
         />
       </main>
       {footer}

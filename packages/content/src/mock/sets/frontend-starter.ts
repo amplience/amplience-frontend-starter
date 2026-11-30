@@ -11,6 +11,10 @@
  */
 
 import manifests from '../../../fixtures/frontend-starter/_hierarchy/manifests.json' with { type: 'json' }
+import aboutAudienceContentDefault from '../../../fixtures/frontend-starter/components/about-audience-content-default.json' with { type: 'json' }
+import aboutAudienceContentNewCustomer from '../../../fixtures/frontend-starter/components/about-audience-content-new-customer.json' with { type: 'json' }
+import aboutAudienceContentVip from '../../../fixtures/frontend-starter/components/about-audience-content-vip.json' with { type: 'json' }
+import aboutAudienceContent from '../../../fixtures/frontend-starter/components/about-audience-content.json' with { type: 'json' }
 import aboutHero from '../../../fixtures/frontend-starter/components/about-hero.json' with { type: 'json' }
 import aboutLocaleContentDefault from '../../../fixtures/frontend-starter/components/about-locale-content-default.json' with { type: 'json' }
 import aboutLocaleContentOverride from '../../../fixtures/frontend-starter/components/about-locale-content-override.json' with { type: 'json' }
@@ -115,6 +119,7 @@ import productAmplienceBeanie from '../../../fixtures/frontend-starter/pages/pro
 import productAmplienceBrandedSmartwatch from '../../../fixtures/frontend-starter/pages/products/amplience-branded-smartwatch.json' with { type: 'json' }
 import productAmplienceToteBag from '../../../fixtures/frontend-starter/pages/products/amplience-tote-bag.json' with { type: 'json' }
 import productAmplienceTravelMug from '../../../fixtures/frontend-starter/pages/products/amplience-travel-mug.json' with { type: 'json' }
+import siteAudiences from '../../../fixtures/frontend-starter/site-components/audiences.json' with { type: 'json' }
 import siteCustomCss from '../../../fixtures/frontend-starter/site-components/custom-css.json' with { type: 'json' }
 import aboutMainSlot from '../../../fixtures/frontend-starter/slots/about-main.json' with { type: 'json' }
 import blogContentModellingMainSlot from '../../../fixtures/frontend-starter/slots/blog-content-modelling-main.json' with { type: 'json' }
@@ -191,6 +196,7 @@ const fixtures: readonly EnrichedContentItem[] = [
   siteFooterMenuItemTroubleshooting,
   siteFooterRow1,
   siteCustomCss,
+  siteAudiences,
   notFoundMainSlot,
   notFoundHero,
   homePage,
@@ -230,6 +236,10 @@ const fixtures: readonly EnrichedContentItem[] = [
   aboutLocaleContent,
   aboutLocaleContentDefault,
   aboutLocaleContentOverride,
+  aboutAudienceContent,
+  aboutAudienceContentDefault,
+  aboutAudienceContentVip,
+  aboutAudienceContentNewCustomer,
   contributingPage,
   contributingMainSlot,
   contributingHero,

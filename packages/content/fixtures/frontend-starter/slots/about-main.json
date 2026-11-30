@@ -27,6 +27,13 @@
         "_meta": {
           "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
         }
+      },
+      {
+        "id": "dfa188c5-6bae-58b2-9560-fd7c3943f8be",
+        "contentType": "https://quadratic.amplience.com/v2/content/audience-content",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
       }
     ]
   }

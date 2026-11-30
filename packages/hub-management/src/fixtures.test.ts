@@ -143,8 +143,8 @@ describe('schema manifest', () => {
   it('exposes content types as the non-partial subset', () => {
     // A deliberate tripwire: bump this when a content type is added, so the
     // count is a decision rather than something derived from the thing it
-    // checks. 29 as of the Multi-PIM Product Carousel (demo, opt-in per hub).
-    expect(contentTypeSchemas).toHaveLength(29)
+    // checks. 31 as of Audience-based Content and the Audiences list.
+    expect(contentTypeSchemas).toHaveLength(31)
     expect(contentTypeSchemas.every((e) => e.validationLevel !== 'PARTIAL')).toBe(true)
     expect(findSchema('https://quadratic.amplience.com/v2/partials/media')?.validationLevel).toBe(
       'PARTIAL',

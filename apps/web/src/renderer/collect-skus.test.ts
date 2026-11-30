@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { AnyComponentRegistryEntry, Registry } from '@amplience/frontend-starter-types'
 
+import { AUDIENCE_CONTENT_SCHEMA } from './audience-content'
 import { collectSkus } from './collect-skus'
 import { LOCALE_CONTENT_SCHEMA } from './locale-content'
 
@@ -101,22 +102,60 @@ describe('collectSkus — Locale-based Content', () => {
   })
 
   it('collects the default variant for a locale with no override', () => {
-    expect(collectSkus(tree, registry, 'en-GB')).toEqual(['ALWAYS', 'DEFAULT'])
+    expect(collectSkus(tree, registry, { locale: 'en-GB' })).toEqual(['ALWAYS', 'DEFAULT'])
   })
 
   it('collects only the matching override, not the default or the other locales', () => {
-    expect(collectSkus(tree, registry, 'fr-FR')).toEqual(['ALWAYS', 'FRENCH'])
-    expect(collectSkus(tree, registry, 'de-DE')).toEqual(['ALWAYS', 'GERMAN'])
+    expect(collectSkus(tree, registry, { locale: 'fr-FR' })).toEqual(['ALWAYS', 'FRENCH'])
+    expect(collectSkus(tree, registry, { locale: 'de-DE' })).toEqual(['ALWAYS', 'GERMAN'])
   })
 
   it('collects nothing from a wrapper whose matching override is empty', () => {
     const hidden = slot(variants([rail('DEFAULT')], [['fr-FR']]))
-    expect(collectSkus(hidden, registry, 'fr-FR')).toEqual([])
+    expect(collectSkus(hidden, registry, { locale: 'fr-FR' })).toEqual([])
   })
 
   it('resolves a wrapper at the root of the tree, not only inside an array', () => {
     const root = variants([rail('DEFAULT')], [['fr-FR'], [rail('FRENCH')]])
-    expect(collectSkus(root, registry, 'fr-FR')).toEqual(['FRENCH'])
-    expect(collectSkus(root, registry, 'en-GB')).toEqual(['DEFAULT'])
+    expect(collectSkus(root, registry, { locale: 'fr-FR' })).toEqual(['FRENCH'])
+    expect(collectSkus(root, registry, { locale: 'en-GB' })).toEqual(['DEFAULT'])
+  })
+})
+
+describe('collectSkus — Audience-based Content', () => {
+  const variants = (defaultContent: unknown[], ...overrides: [string[], unknown[]][]) => ({
+    _meta: { schema: AUDIENCE_CONTENT_SCHEMA },
+    defaultContent,
+    audienceOverrides: overrides.map(([audiences, content]) => ({ audiences, content })),
+  })
+
+  const tree = slot(
+    rail('ALWAYS'),
+    variants([rail('DEFAULT')], [['vip'], [rail('VIP')]], [['new-customer'], [rail('NEW')]]),
+  )
+
+  it('collects the default variant when the visitor has no audience', () => {
+    expect(collectSkus(tree, registry)).toEqual(['ALWAYS', 'DEFAULT'])
+    expect(collectSkus(tree, registry, { audiences: [] })).toEqual(['ALWAYS', 'DEFAULT'])
+  })
+
+  it("collects only the first override that applies to the visitor's audiences", () => {
+    expect(collectSkus(tree, registry, { audiences: ['new-customer'] })).toEqual(['ALWAYS', 'NEW'])
+    expect(collectSkus(tree, registry, { audiences: ['new-customer', 'vip'] })).toEqual([
+      'ALWAYS',
+      'VIP',
+    ])
+  })
+
+  it('applies locale and audience together when the wrappers nest', () => {
+    const nested = {
+      _meta: { schema: LOCALE_CONTENT_SCHEMA },
+      defaultContent: [variants([rail('DEFAULT')], [['vip'], [rail('VIP')]])],
+      localeOverrides: [{ locales: ['fr-FR'], content: [rail('FRENCH')] }],
+    }
+    expect(collectSkus(nested, registry, { locale: 'en-GB', audiences: ['vip'] })).toEqual(['VIP'])
+    expect(collectSkus(nested, registry, { locale: 'fr-FR', audiences: ['vip'] })).toEqual([
+      'FRENCH',
+    ])
   })
 })

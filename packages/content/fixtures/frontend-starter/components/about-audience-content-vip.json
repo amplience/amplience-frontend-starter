@@ -1,0 +1,24 @@
+{
+  "id": "70aafae0-e542-56d1-93fb-a0d2accdfd28",
+  "label": "About — audience-based content: VIP override",
+  "body": {
+    "_meta": {
+      "name": "About — audience-based content: VIP override",
+      "schema": "https://quadratic.amplience.com/v2/content/markdown-block",
+      "deliveryId": "70aafae0-e542-56d1-93fb-a0d2accdfd28"
+    },
+    "content": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "### Welcome back, VIP\n\nThis is the override for the `vip` audience. It replaces the default block for anyone in that audience — even if they're in others too, because it's listed first."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "maxWidth": "narrow",
+    "gutter": true
+  }
+}

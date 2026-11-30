@@ -1,0 +1,24 @@
+{
+  "id": "f34f7738-aabd-5edb-a386-31562a3e3b29",
+  "label": "About — audience-based content: new customer override",
+  "body": {
+    "_meta": {
+      "name": "About — audience-based content: new customer override",
+      "schema": "https://quadratic.amplience.com/v2/content/markdown-block",
+      "deliveryId": "f34f7738-aabd-5edb-a386-31562a3e3b29"
+    },
+    "content": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "### New here?\n\nThis is the override for the `new-customer` audience: a first-visit welcome in place of the default block."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "maxWidth": "narrow",
+    "gutter": true
+  }
+}

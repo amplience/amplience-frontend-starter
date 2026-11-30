@@ -2,7 +2,7 @@
 
 # Content types
 
-Amplience Frontend Starter ships a content model of 27 content types — eight renderable blocks (plus an opt-in [demo variant](#multi-pim-product-carousel-demo) of the product carousel), plus the smaller repeatable types that make up pages, navigation and site chrome. Every item carries its schema URI in `_meta.schema` and the recursive renderer dispatches on it, so this page is also the map from a content type to the component that draws it.
+Amplience Frontend Starter ships a content model of 29 content types — eight renderable blocks (plus an opt-in [demo variant](#multi-pim-product-carousel-demo) of the product carousel), plus the smaller repeatable types that make up pages, navigation and site chrome. Every item carries its schema URI in `_meta.schema` and the recursive renderer dispatches on it, so this page is also the map from a content type to the component that draws it.
 
 The model is registered in a hub by `pnpm hub:import` — see [Working with a hub](working-with-a-hub.md). Where things live:
 
@@ -46,6 +46,7 @@ Every schema URI is prefixed `https://quadratic.amplience.com/v2/` — the table
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_product?w=24)                    | [Product](#product)                                            | Page         | `ProductDetailPage`            | [Templates/ProductDetailPage](https://quadratic-lite-components.vercel.app/?path=/docs/templates-productdetailpage--docs)       |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/slots_slot?w=24)                         | [Slot](#slot)                                                  | Composition  | `Slot`                         | [Organisms/Slot](https://quadratic-lite-components.vercel.app/?path=/docs/organisms-slot--docs)                                 |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_locale-content?w=24)             | [Locale-based Content](#locale-based-content)                  | Composition  | _n/a — resolved pre-render_    | —                                                                                                                               |
+| ![](https://cdn.media.amplience.net/i/quadraticdemo/content_audience-content?w=24)           | [Audience-based Content](#audience-based-content)              | Composition  | _n/a — resolved pre-render_    | —                                                                                                                               |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_header?w=24)                     | [Header](#header)                                              | Chrome       | `HeaderBlock`                  | —                                                                                                                               |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_announcement-bar?w=24)           | [Announcement Bar](#announcement-bar)                          | Chrome       | `AnnouncementBar`              | [Organisms/AnnouncementBar](https://quadratic-lite-components.vercel.app/?path=/docs/organisms-announcementbar--docs)           |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_header-row?w=24)                 | [Header Row](#header-row)                                      | Chrome       | `HeaderRow`                    | —                                                                                                                               |
@@ -61,6 +62,7 @@ Every schema URI is prefixed `https://quadratic.amplience.com/v2/` — the table
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_menu-toggle-button?w=24)         | [Menu Toggle Button](#menu-toggle-button)                      | Navigation   | `MenuToggleButton`             | —                                                                                                                               |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_locale-selector?w=24)            | [Locale Selector](#locale-selector)                            | Navigation   | `LocaleSelector`               | —                                                                                                                               |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/sitestructure_custom-css?w=24)           | [Custom CSS](#custom-css)                                      | Site config  | _n/a — injected by `apps/web`_ | —                                                                                                                               |
+| ![](https://cdn.media.amplience.net/i/quadraticdemo/sitestructure_audiences?w=24)            | [Audiences](#audiences)                                        | Site config  | _n/a — read by the visualiser_ | —                                                                                                                               |
 
 Each type's schema URI and repository are in its own section below. The icons are the published assets DC shows in the content library, served from Content Hub (`https://cdn.media.amplience.net/i/quadraticdemo/{type}`) with a `?w=` size parameter. The sources live in [`icons/svg`](../packages/hub-management/icons/svg) and [`icons/png`](../packages/hub-management/icons/png), and each type registration points at the CDN URL.
 
@@ -388,7 +390,7 @@ An ordered list of component content the renderer recurses into. The join betwee
 Different blocks for different locales: default content that everyone sees, plus locale overrides that replace it for the locales they name. This is item-level localisation — which blocks appear — and it sits alongside [field-level localisation](#localisation), which translates the fields of whichever block is shown. Wrap only the blocks that differ; anything identical in every locale stays outside.
 
 - **Schema** [`content/locale-content`](../packages/hub-management/content-type-schemas/schemas/content_locale-content.json) · **Repository** `content`
-- **Components** none — resolved before rendering by [`resolveLocaleContent`](../apps/web/src/renderer/locale-content.ts), which splices the selected blocks into the parent in the wrapper's place
+- **Components** none — resolved before rendering by [`resolveVariantContent`](../apps/web/src/renderer/variant-content.ts), which splices the selected blocks into the parent in the wrapper's place
 - **Storybook** — n/a
 
 | Field                       | Label           | Type                              | Req | Notes                                                                                                  |
@@ -397,9 +399,34 @@ Different blocks for different locales: default content that everyone sees, plus
 | `localeOverrides[].locales` | Locales         | string[]                          | ✓   | Amplience locale codes (`fr-FR`), matched exactly and case-insensitively — `fr` does not cover `fr-CA` |
 | `localeOverrides[].content` | Content         | [Content Block](#content-block)[] |     | Replaces the default for those locales. Leave empty to hide the content there                          |
 
-How it resolves: the active locale is the one in the URL (`ctx.locale`), so the choice is made per route and is as cacheable as the page. The first override whose `locales` include it wins and replaces the default **in full**; with no match, the default applies. Because the wrapper is replaced rather than rendered, the first selected block is the page's LCP candidate exactly as if it had been authored there, and product SKUs are collected only for the variant that will render. A wrapper can sit anywhere a [Content Block](#content-block) can, and may nest.
+How it resolves: the active locale is the one in the URL (`ctx.locale`), so the choice is made per route and is as cacheable as the page. The first override whose `locales` include it wins and replaces the default **in full**; with no match, the default applies. Because the wrapper is replaced rather than rendered, the first selected block is the page's LCP candidate exactly as if it had been authored there, and product SKUs are collected only for the variant that will render. A wrapper can sit anywhere a [Content Block](#content-block) can, and may nest — inside itself or inside [Audience-based Content](#audience-based-content), and the other way round.
 
 Override locales are free text because a hub cannot list the locales a deployment serves — they are configured with `AMPLIENCE_LOCALES`. An override naming a locale the site never serves is never selected, and is not reported.
+
+### Audience-based Content
+
+![Audience-based Content icon](https://cdn.media.amplience.net/i/quadraticdemo/content_audience-content?w=48)
+
+Different blocks for different audiences (personalisation): default content that everyone sees, plus audience overrides that replace it for visitors in the audiences they name. The same shape as [Locale-based Content](#locale-based-content), keyed on who the visitor is rather than where (ADR-0029).
+
+- **Schema** [`content/audience-content`](../packages/hub-management/content-type-schemas/schemas/content_audience-content.json) · **Repository** `content`
+- **Components** none — resolved before rendering by [`resolveVariantContent`](../apps/web/src/renderer/variant-content.ts), alongside Locale-based Content
+- **Storybook** — n/a
+
+| Field                           | Label           | Type                              | Req | Notes                                                                                         |
+| ------------------------------- | --------------- | --------------------------------- | --- | --------------------------------------------------------------------------------------------- |
+| `defaultContent`                | Default content | [Content Block](#content-block)[] | ✓   | Shown to every visitor no override applies to, including visitors with no audience            |
+| `audienceOverrides[].audiences` | Audiences       | string[]                          | ✓   | Audience keys (`vip`) — lowercase letters, numbers and hyphens, as in [Audiences](#audiences) |
+| `audienceOverrides[].content`   | Content         | [Content Block](#content-block)[] |     | Replaces the default for those audiences. Leave empty to hide the content from them           |
+
+How it resolves: a visitor can be in several audiences, so an override applies when any of its keys is one of theirs, and the **first** override that applies wins — order the overrides by priority. With none, the default applies. Selection, splicing and SKU collection work exactly as for Locale-based Content.
+
+Where a visitor's audiences come from:
+
+- **On the site**, the `afs-audiences` cookie. Visit any page with `?audience=vip` (or `?audience=vip,loyalty-member`) to set it, and `?audience=` to clear it — a shareable way to demo each audience without the helper extension. A real deployment would derive audiences from the signed-in customer or a CDP instead; `getAudiences()` in [`apps/web/lib/audiences-request.ts`](../apps/web/lib/audiences-request.ts) is the one function to change.
+- **In the visualisation pane**, the `?audience=` param, set by the **Viewing as** picker that appears above content holding this wrapper. The picker lists the site's [Audiences](#audiences).
+
+An override naming a key no visitor has is simply never selected.
 
 ## Header and footer
 
@@ -659,6 +686,22 @@ Optional site-wide custom CSS. When the deployment opts in with `AMPLIENCE_CUSTO
 | `css`                | Custom CSS    | string |     | Raw CSS, injected after `tokens.css` and any `[data-brand]` overrides |
 | `_meta.deliveryKeys` | Delivery keys | object |     |                                                                       |
 
+### Audiences
+
+![Audiences icon](https://cdn.media.amplience.net/i/quadraticdemo/sitestructure_audiences?w=48)
+
+The audiences a site personalises for, named for previewing. [Audience-based Content](#audience-based-content) refers to them by key; this list feeds the visualisation pane's **Viewing as** picker. Public pages never read it, so it costs live traffic nothing.
+
+- **Schema** [`sitestructure/audiences`](../packages/hub-management/content-type-schemas/schemas/sitestructure_audiences.json) · **Repository** `sitestructure`
+- **Components** none — read by [`apps/web/app/visualization/page.tsx`](../apps/web/app/visualization/page.tsx) from `{siteKey}/site/audiences`
+- **Storybook** — n/a
+
+| Field                | Label         | Type   | Req | Notes                                                                   |
+| -------------------- | ------------- | ------ | --- | ----------------------------------------------------------------------- |
+| `audiences[].key`    | Key           | string | ✓   | What content refers to — lowercase letters, numbers and hyphens (`vip`) |
+| `audiences[].name`   | Name          | string | ✓   | Shown in the picker (`VIP customers`)                                   |
+| `_meta.deliveryKeys` | Delivery keys | object |     |                                                                         |
+
 ## Shared partials
 
 Partials are not content types — they are schema fragments referenced by the types above, so a shape used in several places is maintained once. They live in [`content-type-schemas/schemas/partials_*.json`](../packages/hub-management/content-type-schemas/schemas) and are registered as content type schemas without a matching content type registration.
@@ -757,7 +800,7 @@ The product and category pickers are the eComm Toolkit extension for the hub's m
 
 ### Content Block
 
-[`partials/content-blocks`](../packages/hub-management/content-type-schemas/schemas/partials_content-blocks.json) — a content link narrowed to the renderable [blocks](#blocks): [Announcement Bar](#announcement-bar), [Carousel](#carousel-block), [Columns](#columns-block), [Grid](#grid-block), [Hero](#hero-block), [Rich Text](#rich-text-block), [Media](#media-block), [Card](#card), [Product Carousel](#product-carousel-block) (and its opt-in [multi-PIM](#multi-pim-product-carousel-demo) variant) — and [Locale-based Content](#locale-based-content), which wraps other blocks rather than rendering anything itself. Referenced by slots, columns, grids and blog articles, so the allowed set is maintained in one place.
+[`partials/content-blocks`](../packages/hub-management/content-type-schemas/schemas/partials_content-blocks.json) — a content link narrowed to the renderable [blocks](#blocks): [Announcement Bar](#announcement-bar), [Carousel](#carousel-block), [Columns](#columns-block), [Grid](#grid-block), [Hero](#hero-block), [Rich Text](#rich-text-block), [Media](#media-block), [Card](#card), [Product Carousel](#product-carousel-block) (and its opt-in [multi-PIM](#multi-pim-product-carousel-demo) variant) — and [Locale-based](#locale-based-content) and [Audience-based Content](#audience-based-content), which wrap other blocks rather than rendering anything themselves. Referenced by slots, columns, grids and blog articles, so the allowed set is maintained in one place.
 
 ### Carousel Item
 

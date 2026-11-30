@@ -1,0 +1,24 @@
+{
+  "id": "bc30e2d6-f4e5-5d43-a405-ea1beaf16ba4",
+  "label": "About — audience-based content: default",
+  "body": {
+    "_meta": {
+      "name": "About — audience-based content: default",
+      "schema": "https://quadratic.amplience.com/v2/content/markdown-block",
+      "deliveryId": "bc30e2d6-f4e5-5d43-a405-ea1beaf16ba4"
+    },
+    "content": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "### Content chosen per audience\n\nThis section is an **Audience-based Content** block. Visitors with no audience — and any audience without an override — see this default content. VIP customers and new customers each see a different block instead.\n\nAdd `?audience=vip` or `?audience=new-customer` to the address to see it change, and `?audience=` to go back."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "maxWidth": "narrow",
+    "gutter": true
+  }
+}

@@ -42,12 +42,8 @@ import { ComponentUnregisteredCard } from './failure/ComponentUnregisteredCard'
 import { PropsValidationFailureCard } from './failure/PropsValidationFailureCard'
 import { SchemaUnknownCard } from './failure/SchemaUnknownCard'
 import { resolveLinkFields } from './links'
-import {
-  isLocaleContent,
-  LOCALE_CONTENT_SCHEMA,
-  resolveLocaleContent,
-  selectLocaleContent,
-} from './locale-content'
+import { isLocaleContent } from './locale-content'
+import { isVariantContent, resolveVariantContent, selectVariantContent } from './variant-content'
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -208,11 +204,11 @@ export function renderContent(
   // a vertical stack, so each one's media loads a step less urgently than the
   // one above it (see `demote`).
   if (Array.isArray(content)) {
-    // Locale-based Content is spliced out before anything renders, so the blocks
-    // it selects take their place in the array — and therefore their place in the
-    // `loadPriority` ladder — as if they had been authored there.
+    // Locale- and Audience-based Content are spliced out before anything renders,
+    // so the blocks they select take their place in the array — and therefore
+    // their place in the `loadPriority` ladder — as if authored there.
     if (ctx.locale === undefined && content.some(isLocaleContent)) emitLocaleContentWithoutLocale()
-    return resolveLocaleContent(content, ctx.locale).map((node, i) => {
+    return resolveVariantContent(content, ctx).map((node, i) => {
       const childCtx: RenderContext = { ...ctx, loadPriority: demote(ctx.loadPriority, i) }
       return <Fragment key={keyOf(node, i)}>{renderContent(node, registry, childCtx)}</Fragment>
     })
@@ -246,14 +242,15 @@ export function renderContent(
     )
   }
 
-  // Structural guard — Locale-based Content reached as a root (a keyed item
-  // rendered on its own, or a visualised one). Resolved like an array member
-  // would be, and handed back to the array branch with the context untouched so
-  // the selected blocks start the `loadPriority` ladder where the wrapper stood.
-  // It has no registry entry on purpose: it is resolved, never rendered.
-  if (schemaUri === LOCALE_CONTENT_SCHEMA && isLocaleContent(content)) {
-    if (ctx.locale === undefined) emitLocaleContentWithoutLocale()
-    return renderContent(selectLocaleContent(content, ctx.locale), registry, ctx)
+  // Structural guard — a Locale- or Audience-based Content wrapper reached as a
+  // root (a keyed item rendered on its own, or a visualised one). Resolved like
+  // an array member would be, and handed back to the array branch with the
+  // context untouched so the selected blocks start the `loadPriority` ladder
+  // where the wrapper stood. Neither has a registry entry on purpose: they are
+  // resolved, never rendered.
+  if (isVariantContent(content)) {
+    if (ctx.locale === undefined && isLocaleContent(content)) emitLocaleContentWithoutLocale()
+    return renderContent(selectVariantContent(content, ctx), registry, ctx)
   }
 
   // Registry lookup. The entry's per-registration generics are erased here
@@ -318,6 +315,7 @@ export function renderContent(
       // top of the page.
       ...(ctx.localeBasePath !== undefined && { localeBasePath: ctx.localeBasePath }),
       ...(ctx.locale !== undefined && { locale: ctx.locale }),
+      ...(ctx.audiences !== undefined && { audiences: ctx.audiences }),
       // Resolved products are whole-tree too (ADR-0027): the pre-pass collects
       // from the entire tree, so a rail at any depth reads the same map.
       ...(ctx.products !== undefined && { products: ctx.products }),

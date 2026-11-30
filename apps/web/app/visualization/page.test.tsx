@@ -90,6 +90,27 @@ describe('Visualization — happy path', () => {
   })
 })
 
+describe('Visualization — audiences (ADR-0029)', () => {
+  const AUDIENCE_CONTENT_ID = fixtureIdFor('frontend-starter', 'components/about-audience-content')
+
+  it('previews the default content, with a picker naming the site audiences', async () => {
+    const markup = await render({ vse: VSE, content: AUDIENCE_CONTENT_ID })
+    expect(markup).toContain('Content chosen per audience')
+    expect(markup).toContain('data-audience-picker')
+    expect(markup).toContain('VIP customers')
+  })
+
+  it('previews the variant for ?audience=', async () => {
+    const markup = await render({ vse: VSE, content: AUDIENCE_CONTENT_ID, audience: 'vip' })
+    expect(markup).toContain('Welcome back, VIP')
+    expect(markup).not.toContain('Content chosen per audience')
+  })
+
+  it('shows no picker for content that does not personalise', async () => {
+    expect(await render({ vse: VSE, content: HERO_ID })).not.toContain('data-audience-picker')
+  })
+})
+
 describe('Visualization — thumbnail', () => {
   it('gives the item a real width, so container-sized media does not collapse', async () => {
     const markup = await render({ vse: VSE, content: HERO_ID, isThumbnail: 'true' })

@@ -29,6 +29,12 @@
  * validated host forwarded in `x-preview-vse`. That header is stripped from
  * every incoming request first, so only a preview URL can ever set it.
  *
+ * Audiences (ADR-0029): `?audience=vip` on any page sets the visitor's
+ * audiences in the `afs-audiences` cookie, and `?audience=` with no value
+ * clears it. The cookie is written onto the forwarded request as well as the
+ * response, so the page that carried the param already renders as that
+ * audience — no redirect needed.
+ *
  * The matcher keeps this off everything that isn't a content page: Next
  * internals, route handlers under `/api/`, the visualization and debug tooling
  * routes (which sit outside `(site)` and manage their own rendering),
@@ -37,6 +43,7 @@
 
 import { NextResponse, type NextRequest } from 'next/server'
 
+import { AUDIENCE_COOKIE, AUDIENCE_PARAM, parseAudiences } from './lib/audiences'
 import { canonicalLocaleSlug, defaultLocale } from './lib/locales'
 import { isVseHost, PREVIEW_HEADER, PREVIEW_SEGMENT, previewBasePath } from './lib/preview'
 import { sameOriginUrl } from './lib/same-origin'
@@ -84,7 +91,33 @@ const routeLocale = (
   return NextResponse.rewrite(target, { request: { headers } })
 }
 
-export function middleware(request: NextRequest): NextResponse {
+/** The audiences `?audience=` asks for (`[]` to clear), or `undefined` when it's absent. */
+const requestedAudiences = (request: NextRequest): readonly string[] | undefined => {
+  const value = request.nextUrl.searchParams.get(AUDIENCE_PARAM)
+  return value === null ? undefined : parseAudiences(value)
+}
+
+/** Write the requested audiences onto the response's cookie. */
+const setAudienceCookie = (
+  request: NextRequest,
+  response: NextResponse,
+  audiences: readonly string[],
+): NextResponse => {
+  if (audiences.length === 0) {
+    response.cookies.delete(AUDIENCE_COOKIE)
+  } else {
+    response.cookies.set(AUDIENCE_COOKIE, audiences.join(','), {
+      path: '/',
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: request.nextUrl.protocol === 'https:',
+    })
+  }
+  return response
+}
+
+/** Locale routing, inside a schedule preview or not. */
+const routeRequest = (request: NextRequest): NextResponse => {
   const headers = new Headers(request.headers)
   headers.delete(PREVIEW_HEADER)
 
@@ -108,6 +141,16 @@ export function middleware(request: NextRequest): NextResponse {
   response.headers.set('X-Robots-Tag', 'noindex, nofollow')
   response.headers.set('Referrer-Policy', 'no-referrer')
   return response
+}
+
+export function middleware(request: NextRequest): NextResponse {
+  const audiences = requestedAudiences(request)
+  // Onto the forwarded request first, so this render already sees them.
+  if (audiences?.length === 0) request.cookies.delete(AUDIENCE_COOKIE)
+  else if (audiences !== undefined) request.cookies.set(AUDIENCE_COOKIE, audiences.join(','))
+
+  const response = routeRequest(request)
+  return audiences === undefined ? response : setAudienceCookie(request, response, audiences)
 }
 
 export const config = {

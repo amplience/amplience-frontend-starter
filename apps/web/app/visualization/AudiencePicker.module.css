@@ -1,0 +1,36 @@
+/* Tooling chrome, deliberately off-brand so it never reads as part of the site. */
+.root {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  background: #1a1a1a;
+  color: #fff;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label select {
+  font: inherit;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #555;
+  background: #2b2b2b;
+  color: #fff;
+  color-scheme: dark;
+}
+
+.hint {
+  opacity: 0.75;
+}

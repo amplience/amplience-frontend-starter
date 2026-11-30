@@ -27,6 +27,7 @@ import { blogArticleMetadataFromSchema } from '@amplience/frontend-starter-compo
 import type { BlogArticleSchema } from '@amplience/frontend-starter-components/registry'
 import { isContentClientError } from '@amplience/frontend-starter-content'
 
+import { getAudiences } from '../../../../../lib/audiences-request'
 import { client, siteName } from '../../../../../lib/content-client'
 import { localeForSlug, publicPath } from '../../../../../lib/locales'
 import { siteBasePath } from '../../../../../lib/preview-request'
@@ -78,8 +79,9 @@ export default async function BlogArticleRoute({ params }: RouteProps) {
     emitContentFailure(error, key)
     return <ContentUnavailableCard error={error} resource={key} />
   }
+  const audiences = await getAudiences()
   const [products, links] = await Promise.all([
-    resolveProducts(article, registry, locale),
+    resolveProducts(article, registry, locale, audiences),
     resolveLinks(article, locale),
   ])
 
@@ -88,6 +90,7 @@ export default async function BlogArticleRoute({ params }: RouteProps) {
     localeBasePath: await siteBasePath(locale),
     productSource: productSourceName,
     locale: locale.code,
+    audiences,
     products,
     links,
   })
