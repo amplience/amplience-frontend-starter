@@ -12,10 +12,6 @@
         {
           "locale": "en-US",
           "value": "Deploying a site"
-        },
-        {
-          "locale": "en-GB",
-          "value": "Deploying a site"
         }
       ],
       "_meta": {
@@ -26,10 +22,6 @@
       "values": [
         {
           "locale": "en-US",
-          "value": "`apps/web` is a standard Next.js app — host it anywhere. (e.g. Vercel)"
-        },
-        {
-          "locale": "en-GB",
           "value": "`apps/web` is a standard Next.js app — host it anywhere. (e.g. Vercel)"
         }
       ],
@@ -47,10 +39,6 @@
           "values": [
             {
               "locale": "en-US",
-              "value": "← Documentation"
-            },
-            {
-              "locale": "en-GB",
               "value": "← Documentation"
             }
           ],

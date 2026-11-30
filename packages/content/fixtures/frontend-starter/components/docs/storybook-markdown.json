@@ -12,10 +12,6 @@
         {
           "locale": "en-US",
           "value": "1. Start Storybook\\\n   `pnpm sb` or `pnpm storybook`\n\n2. View the results in a browser at\\\n   [http://localhost:6006](http://localhost:6006)"
-        },
-        {
-          "locale": "en-GB",
-          "value": "1. Start Storybook\\\n   `pnpm sb` or `pnpm storybook`\n\n2. View the results in a browser at\\\n   [http://localhost:6006](http://localhost:6006)"
         }
       ],
       "_meta": {

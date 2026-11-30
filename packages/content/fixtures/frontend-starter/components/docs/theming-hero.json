@@ -12,10 +12,6 @@
         {
           "locale": "en-US",
           "value": "Theming"
-        },
-        {
-          "locale": "en-GB",
-          "value": "Theming"
         }
       ],
       "_meta": {
@@ -26,10 +22,6 @@
       "values": [
         {
           "locale": "en-US",
-          "value": "Every visual decision in Amplience Frontend Starter resolves through a CSS custom property. Brands redefine those properties — in code, in the CMS, or both — and no component file changes."
-        },
-        {
-          "locale": "en-GB",
           "value": "Every visual decision in Amplience Frontend Starter resolves through a CSS custom property. Brands redefine those properties — in code, in the CMS, or both — and no component file changes."
         }
       ],
@@ -47,10 +39,6 @@
           "values": [
             {
               "locale": "en-US",
-              "value": "← Documentation"
-            },
-            {
-              "locale": "en-GB",
               "value": "← Documentation"
             }
           ],

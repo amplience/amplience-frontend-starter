@@ -12,10 +12,6 @@
         {
           "locale": "en-US",
           "value": "Troubleshooting"
-        },
-        {
-          "locale": "en-GB",
-          "value": "Troubleshooting"
         }
       ],
       "_meta": {
@@ -26,10 +22,6 @@
       "values": [
         {
           "locale": "en-US",
-          "value": "Common gotchas and how to resolve them. This page grows as issues surface."
-        },
-        {
-          "locale": "en-GB",
           "value": "Common gotchas and how to resolve them. This page grows as issues surface."
         }
       ],
@@ -47,10 +39,6 @@
           "values": [
             {
               "locale": "en-US",
-              "value": "← Documentation"
-            },
-            {
-              "locale": "en-GB",
               "value": "← Documentation"
             }
           ],
