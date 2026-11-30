@@ -1,0 +1,45 @@
+diff --git a/dist/commands/content-item/import.js b/dist/commands/content-item/import.js
+index 75d9daa..f880cdb 100644
+--- a/dist/commands/content-item/import.js
++++ b/dist/commands/content-item/import.js
+@@ -468,6 +468,17 @@ const prepareContentForImport = async (client, hub, repos, folder, mapping, log,
+     log.appendLine(`Importing ${tree.all.length} content items...`);
+     return tree;
+ };
++// Links removed with `delete` leave holes in arrays, which serialise as `null`.
++// Returns a copy of `value` with those holes dropped.
++const withoutArrayHoles = (value) => {
++    if (Array.isArray(value)) {
++        return value.filter((_, i) => i in value).map(withoutArrayHoles);
++    }
++    if (value && typeof value === 'object') {
++        return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, withoutArrayHoles(child)]));
++    }
++    return value;
++};
+ const rewriteDependancy = (dep, mapping, allowNull) => {
+     let id = mapping.getContentItem(dep.dependancy.id);
+     if (id == null && !allowNull) {
+@@ -557,6 +568,12 @@ const importTree = async (client, tree, mapping, log, argv) => {
+             content.id = mapping.getContentItem(content.id) || '';
+             let newItem;
+             let oldVersion;
++            // Pass 0 strips unresolved links; send the body without the array holes that leaves.
++            // The original body is restored so pass 1 can fill those links back in by index.
++            const body = content.body;
++            if (pass === 0) {
++                content.body = withoutArrayHoles(body);
++            }
+             try {
+                 const result = await createOrUpdateContent(client, item.owner.repo, newDependants[i] || mapping.getContentItem(originalId), content, argv);
+                 newItem = result.newItem;
+@@ -568,6 +585,9 @@ const importTree = async (client, tree, mapping, log, argv) => {
+                 abort(e);
+                 return false;
+             }
++            finally {
++                content.body = body;
++            }
+             if (pass === 0) {
+                 const updated = oldVersion > 0;
+                 log.addComment(`${updated ? 'Updated' : 'Created'} ${content.label}.`);
