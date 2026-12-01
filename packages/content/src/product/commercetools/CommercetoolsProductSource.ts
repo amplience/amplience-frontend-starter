@@ -169,29 +169,35 @@ export class CommercetoolsProductSource implements ProductSource {
   async getBySkus(skus: readonly string[], opts?: ReadOpts): Promise<readonly Product[]> {
     if (skus.length === 0) return []
 
-    const list = [...new Set(skus)].map(quote).join(', ')
+    const unique = [...new Set(skus)]
+    const list = unique.map(quote).join(', ')
+    const bySku = `masterVariant(sku in (${list})) or variants(sku in (${list}))`
+    // Product ids too: the eComm Toolkit picker stores ids, not SKUs. Only the
+    // UUID-shaped values, though — commercetools rejects the whole query (400)
+    // if any `id in` value isn't a UUID, and SKUs almost never are.
+    const ids = unique.filter(isUuid)
+    const where = ids.length > 0 ? `id in (${ids.map(quote).join(', ')}) or ${bySku}` : bySku
     const [ctx, page] = await Promise.all([
       this.#context(opts),
       this.#client.get<PagedQueryResponse<CtProductProjection>>('/product-projections', {
         ...this.#priceParams(opts),
-        // Product ids too: the eComm Toolkit picker stores ids, not SKUs.
-        where: `id in (${list}) or masterVariant(sku in (${list})) or variants(sku in (${list}))`,
+        where,
         limit: MAX_PAGE_SIZE,
       }),
     ])
 
-    const bySku = new Map<string, Product>()
+    const byRef = new Map<string, Product>()
     for (const projection of page.results) {
       const product = mapProjection(projection, ctx)
       if (!product) continue
-      for (const sku of skusOf(projection)) bySku.set(sku, product)
-      bySku.set(projection.id, product)
+      for (const sku of skusOf(projection)) byRef.set(sku, product)
+      byRef.set(projection.id, product)
     }
 
     const resolved: Product[] = []
     const missing: string[] = []
     for (const sku of skus) {
-      const product = bySku.get(sku)
+      const product = byRef.get(sku)
       if (product) resolved.push(product)
       else missing.push(sku)
     }
@@ -540,6 +546,10 @@ const regionOf = (locale: string | undefined): string | undefined => {
   }
   return undefined
 }
+
+/** A commercetools resource id. Anything else in an `id` predicate is a 400. */
+const isUuid = (value: string): boolean =>
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
 
 /** A string literal for a commercetools query predicate. */
 const quote = (value: string): string => `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`

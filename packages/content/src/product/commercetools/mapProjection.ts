@@ -89,9 +89,12 @@ export const mapProjection = (
   const { attributes, brand, shortDescription } = mapAttributes(projection, ctx)
   const categories = mapCategories(projection, ctx)
 
+  const variantSkus = skusOf(projection).filter((s) => s !== sku)
+
   return {
     sku,
     id: projection.id,
+    ...(variantSkus.length > 0 ? { variantSkus } : {}),
     slug,
     name,
     ...(price ? { price } : {}),

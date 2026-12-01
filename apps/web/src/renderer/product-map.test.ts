@@ -13,6 +13,7 @@ const cms: ResolvedProduct = {
 const ct: ResolvedProduct = {
   sku: 'AF-LAMP-003',
   id: 'prod-lamp',
+  variantSkus: ['AF-LAMP-003-BRASS'],
   slug: 'lamp',
   name: 'Lamp',
   href: '/products/lamp',
@@ -25,6 +26,10 @@ describe('productMap', () => {
     expect(map.get('AF-LAMP-003')).toBe(ct)
     // The eComm Toolkit picker stores ids, so a rail may hold this instead.
     expect(map.get('prod-lamp')).toBe(ct)
+  })
+
+  it('keys a product by its variant SKUs, which content may reference', () => {
+    expect(productMap([ct]).get('AF-LAMP-003-BRASS')).toBe(ct)
   })
 })
 

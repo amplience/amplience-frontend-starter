@@ -258,9 +258,15 @@ describe('CommercetoolsProductSource specifics', () => {
     })
 
     it('resolves a product id, as the eComm Toolkit picker stores, alongside SKUs', async () => {
-      const products = await setup().source.getBySkus(['prod-lamp', 'AF-SKIRT-001'])
+      const lamp = '00000000-0000-4000-8000-000000000003'
+      const products = await setup().source.getBySkus([lamp, 'AF-SKIRT-001'])
       expect(products.map((p) => p.sku)).toEqual(['AF-LAMP-003', 'AF-SKIRT-001'])
-      expect(products[0]?.id).toBe('prod-lamp')
+      expect(products[0]?.id).toBe(lamp)
+    })
+
+    it('resolves SKUs that are not UUIDs — commercetools rejects them as ids', async () => {
+      const products = await setup().source.getBySkus(['AF-SKIRT-001', 'AF-LAMP-003'])
+      expect(products.map((p) => p.sku)).toEqual(['AF-SKIRT-001', 'AF-LAMP-003'])
     })
 
     it('resolves a variant SKU to its product', async () => {
@@ -312,7 +318,7 @@ describe('CommercetoolsProductSource specifics', () => {
     it('pages past the 500-result limit', async () => {
       const many: CtProductProjection[] = Array.from({ length: 501 }, (_, i) => ({
         ...SKIRT,
-        id: `prod-${i}`,
+        id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
         slug: { en: `product-${i}` },
         masterVariant: { sku: `SKU-${i}` },
         variants: [],
@@ -391,7 +397,7 @@ describe('CommercetoolsProductSource specifics', () => {
     it('pages past the 100-result search limit', async () => {
       const many: CtProductProjection[] = Array.from({ length: 150 }, (_, i) => ({
         ...SKIRT,
-        id: `prod-${String(i).padStart(3, '0')}`,
+        id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
         slug: { en: `product-${i}` },
         masterVariant: { sku: `SKU-${i}` },
         variants: [],

@@ -83,7 +83,7 @@ const eur = (centAmount: number): CtPrice => ({
 })
 
 export const SKIRT: CtProductProjection = {
-  id: 'prod-skirt',
+  id: '00000000-0000-4000-8000-000000000001',
   productType: { typeId: 'product-type', id: 'pt-main' },
   createdAt: '2026-03-01T00:00:00.000Z',
   name: { en: 'Pleated Midi Skirt', de: 'Plissierter Midirock' },
@@ -121,7 +121,7 @@ export const SKIRT: CtProductProjection = {
 }
 
 export const SHIRT: CtProductProjection = {
-  id: 'prod-shirt',
+  id: '00000000-0000-4000-8000-000000000002',
   productType: { typeId: 'product-type', id: 'pt-main' },
   createdAt: '2026-02-01T00:00:00.000Z',
   // Merchandised first in Women, though it is older than the skirt.
@@ -149,7 +149,7 @@ export const SHIRT: CtProductProjection = {
 }
 
 export const LAMP: CtProductProjection = {
-  id: 'prod-lamp',
+  id: '00000000-0000-4000-8000-000000000003',
   productType: { typeId: 'product-type', id: 'pt-main' },
   createdAt: '2026-01-01T00:00:00.000Z',
   name: { en: 'Arc Table Lamp' },
@@ -165,7 +165,7 @@ export const LAMP: CtProductProjection = {
 
 /** No `en` slug — the adapter must skip it, and say why. */
 export const GERMAN_ONLY: CtProductProjection = {
-  id: 'prod-de',
+  id: '00000000-0000-4000-8000-000000000004',
   productType: { typeId: 'product-type', id: 'pt-main' },
   name: { de: 'Nur Deutsch' },
   slug: { de: 'nur-deutsch' },
@@ -205,6 +205,15 @@ const parseQuery = (url: string): { path: string; query: Query } => {
 const unquoteList = (list: string): string[] =>
   [...list.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => (m[1] ?? '').replace(/\\(.)/g, '$1'))
 
+const isUuid = (value: string): boolean =>
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
+
+/** `id in` values that aren't UUIDs — real commercetools rejects the query over them. */
+const invalidIds = (where: string | undefined): string[] => {
+  const ids = /(?:^|\s)id in \(([^)]*)\)/.exec(where ?? '')
+  return ids ? unquoteList(ids[1] ?? '').filter((id) => !isUuid(id)) : []
+}
+
 const filterByWhere = (
   products: readonly CtProductProjection[],
   where: string | undefined,
@@ -223,7 +232,7 @@ const filterByWhere = (
       where,
     )
   if (refs) {
-    const wanted = new Set(unquoteList(refs[1] ?? ''))
+    const wanted = new Set([...unquoteList(refs[1] ?? ''), ...unquoteList(refs[2] ?? '')])
     return products.filter(
       (p) =>
         wanted.has(p.id) ||
@@ -385,6 +394,11 @@ export const fakeCommercetools = (options: FakeOptions = {}): FakeCommercetools 
     if (path === `${base}/product-projections`) {
       const currency = query.priceCurrency?.[0]
       const country = query.priceCountry?.[0]
+      const bad = invalidIds(query.where?.[0])
+      if (bad.length > 0) {
+        const message = bad.map((id) => `Invalid UUID string: ${id}`).join(', ')
+        return json(400, { statusCode: 400, message: `Malformed parameter: where: ${message}` })
+      }
       const sorted = [...products].sort(newestFirst)
       const matching = filterByWhere(sorted, query.where?.[0]).map((p) => ({
         ...p,

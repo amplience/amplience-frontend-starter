@@ -397,6 +397,8 @@ export type ResolvedProduct = {
   readonly sku: string
   /** The source's own product id, when it has one — see the port's `Product.id`. */
   readonly id?: string
+  /** Its variants' SKUs, which content may reference — see `Product.variantSkus`. */
+  readonly variantSkus?: readonly string[]
   readonly slug: string
   readonly name: string
   readonly href: string
