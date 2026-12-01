@@ -5,6 +5,7 @@
 export declare const PRODUCT_CAROUSEL_SCHEMA: string
 export declare const MULTI_PIM_PRODUCT_CAROUSEL_SCHEMA: string
 export declare const MULTI_PIM_CONTENT_TYPE_FILE: string
+export declare const AUDIENCE_CONTENT_SCHEMA: string
 
 /** A hub's entry in amplience.config.json — only the fields read here. */
 export type HubEntry = {
@@ -17,6 +18,8 @@ export type HubEntry = {
   }
   /** The hub's main product source — see `ProductSourceName`. */
   mainPim?: string
+  /** The hub's main audience source — same values as `mainPim`. */
+  mainAudienceSource?: string
   multiPimDemo?: boolean
 }
 
@@ -41,6 +44,8 @@ export declare const commercetoolsSettings: (
 
 export declare const mainPim: (hubEntry: HubEntry | undefined) => ProductSourceName
 
+export declare const mainAudienceSource: (hubEntry: HubEntry | undefined) => ProductSourceName
+
 export declare const needsCommercetools: (definitionText: string) => boolean
 
 export declare const availablePims: (hubEntry: HubEntry | undefined) => ProductSourceName[]
@@ -49,5 +54,9 @@ export declare const seedsContentType: (file: string, hubEntry: HubEntry | undef
 
 export declare const withProductPickers: <T>(
   schema: T,
-  options: { mainPim: ProductSourceName; commercetools: boolean },
+  options: {
+    mainPim: ProductSourceName
+    commercetools: boolean
+    mainAudienceSource?: ProductSourceName
+  },
 ) => T

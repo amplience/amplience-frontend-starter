@@ -46,7 +46,8 @@ import { isContentClientError, resolveContentConfig } from '@amplience/frontend-
 import { makeSdkContentClient } from '@amplience/frontend-starter-content/sdk'
 import type { AnyComponentRegistryEntry } from '@amplience/frontend-starter-types'
 
-import { audienceList, AUDIENCES_KEY_SUFFIX, parseAudiences } from '../../lib/audiences'
+import { audienceSourceName, listAudiences } from '../../lib/audience-source'
+import { parseAudiences } from '../../lib/audiences'
 import { addChildCategories, resolveChildCategories } from '../../lib/child-categories'
 import { CUSTOM_CSS_SCHEMA, sanitizeCustomCss } from '../../lib/custom-css-schema'
 import {
@@ -286,10 +287,13 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
   // audience). The list is read only then, so other items pay nothing for it.
   let audiencePicker: ReactNode = null
   if (hasAudienceContent(item) || audiences.length > 0) {
-    const list = await client
-      .getByKey(`${config.siteName}/${AUDIENCES_KEY_SUFFIX}`)
-      .then(audienceList, () => [])
-    audiencePicker = <AudiencePicker audiences={list} active={audiences[0]} />
+    audiencePicker = (
+      <AudiencePicker
+        audiences={await listAudiences(client, config.siteName)}
+        active={audiences[0]}
+        source={audienceSourceName}
+      />
+    )
   }
 
   if (!isTopLevel) {

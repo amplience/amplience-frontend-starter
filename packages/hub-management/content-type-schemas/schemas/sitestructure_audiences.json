@@ -66,9 +66,9 @@
         "properties": {
           "key": {
             "title": "Key",
-            "description": "What content refers to — lowercase letters, numbers and hyphens (e.g. vip). Changing it breaks overrides that use the old key.",
+            "description": "What content refers to — letters, numbers, hyphens and underscores (e.g. vip); case doesn't matter. Changing it breaks overrides that use the old key.",
             "type": "string",
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "pattern": "^[A-Za-z0-9_-]+$",
             "minLength": 1,
             "maxLength": 64
           },

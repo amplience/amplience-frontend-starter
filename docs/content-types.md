@@ -416,7 +416,7 @@ Different blocks for different audiences (personalisation): default content that
 | Field                           | Label           | Type                              | Req | Notes                                                                                         |
 | ------------------------------- | --------------- | --------------------------------- | --- | --------------------------------------------------------------------------------------------- |
 | `defaultContent`                | Default content | [Content Block](#content-block)[] | ✓   | Shown to every visitor no override applies to, including visitors with no audience            |
-| `audienceOverrides[].audiences` | Audiences       | string[]                          | ✓   | Audience keys (`vip`) — lowercase letters, numbers and hyphens, as in [Audiences](#audiences) |
+| `audienceOverrides[].audiences` | Audiences       | string[]                          | ✓   | Audience keys (`vip`) — letters, numbers, hyphens and underscores, matched case-insensitively |
 | `audienceOverrides[].content`   | Content         | [Content Block](#content-block)[] |     | Replaces the default for those audiences. Leave empty to hide the content from them           |
 
 How it resolves: a visitor can be in several audiences, so an override applies when any of its keys is one of theirs, and the **first** override that applies wins — order the overrides by priority. With none, the default applies. Selection, splicing and SKU collection work exactly as for Locale-based Content.
@@ -690,17 +690,17 @@ Optional site-wide custom CSS. When the deployment opts in with `AMPLIENCE_CUSTO
 
 ![Audiences icon](https://cdn.media.amplience.net/i/quadraticdemo/sitestructure_audiences?w=48)
 
-The audiences a site personalises for, named for previewing. [Audience-based Content](#audience-based-content) refers to them by key; this list feeds the visualisation pane's **Viewing as** picker. Public pages never read it, so it costs live traffic nothing.
+The audiences a site personalises for, named for previewing. [Audience-based Content](#audience-based-content) refers to them by key; this list feeds the visualisation pane's **Viewing as** picker. Public pages never read it, so it costs live traffic nothing. A deployment with `AUDIENCE_SOURCE="commercetools"` lists the commercetools project's customer groups instead — see [Deploying](deploying.md#audiences).
 
 - **Schema** [`sitestructure/audiences`](../packages/hub-management/content-type-schemas/schemas/sitestructure_audiences.json) · **Repository** `sitestructure`
 - **Components** none — read by [`apps/web/app/visualization/page.tsx`](../apps/web/app/visualization/page.tsx) from `{siteKey}/site/audiences`
 - **Storybook** — n/a
 
-| Field                | Label         | Type   | Req | Notes                                                                   |
-| -------------------- | ------------- | ------ | --- | ----------------------------------------------------------------------- |
-| `audiences[].key`    | Key           | string | ✓   | What content refers to — lowercase letters, numbers and hyphens (`vip`) |
-| `audiences[].name`   | Name          | string | ✓   | Shown in the picker (`VIP customers`)                                   |
-| `_meta.deliveryKeys` | Delivery keys | object |     |                                                                         |
+| Field                | Label         | Type   | Req | Notes                                                                                |
+| -------------------- | ------------- | ------ | --- | ------------------------------------------------------------------------------------ |
+| `audiences[].key`    | Key           | string | ✓   | What content refers to — letters, numbers, hyphens and underscores; case-insensitive |
+| `audiences[].name`   | Name          | string | ✓   | Shown in the picker (`VIP customers`)                                                |
+| `_meta.deliveryKeys` | Delivery keys | object |     |                                                                                      |
 
 ## Shared partials
 

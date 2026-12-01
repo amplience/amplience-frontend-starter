@@ -12,6 +12,7 @@
 import { useRouter } from 'next/navigation'
 import type { ChangeEvent } from 'react'
 
+import type { AudienceSourceName } from '../../lib/audience-source'
 import { AUDIENCE_PARAM, type Audience } from '../../lib/audiences'
 import styles from './AudiencePicker.module.css'
 
@@ -20,9 +21,16 @@ type Props = {
   readonly audiences: readonly Audience[]
   /** The key the pane is showing, if any. */
   readonly active?: string | undefined
+  /** Where the list came from, to say where to add audiences when it's empty. */
+  readonly source?: AudienceSourceName
 }
 
-export function AudiencePicker({ audiences, active }: Props) {
+const EMPTY_HINT: Record<AudienceSourceName, string> = {
+  cms: 'Name this site’s audiences in its Audiences item to pick from them here.',
+  commercetools: 'Give commercetools customer groups a key to pick from them here.',
+}
+
+export function AudiencePicker({ audiences, active, source = 'cms' }: Props) {
   const router = useRouter()
   // A key passed in the URL that the list doesn't name still shows as selected.
   const options =
@@ -50,11 +58,7 @@ export function AudiencePicker({ audiences, active }: Props) {
           ))}
         </select>
       </label>
-      {audiences.length === 0 && (
-        <span className={styles.hint}>
-          Name this site&rsquo;s audiences in its Audiences item to pick from them here.
-        </span>
-      )}
+      {audiences.length === 0 && <span className={styles.hint}>{EMPTY_HINT[source]}</span>}
     </aside>
   )
 }

@@ -2,8 +2,9 @@
  * Environment → `CommercetoolsProductSource` — the adapter's one env read.
  *
  * Kept beside the adapter rather than in the package's `config.ts`, because
- * it only runs when a deployment has chosen `PRODUCT_SOURCE=commercetools`:
- * a CMS-only deployment must not need, or be told about, any CTP_ variable.
+ * it only runs when a deployment has chosen commercetools as its product or
+ * audience source (`PRODUCT_SOURCE`, `AUDIENCE_SOURCE`): a CMS-only deployment
+ * must not need, or be told about, any CTP_ variable.
  *
  * Names follow commercetools' own `CTP_` convention (their SDKs, CLI and
  * sample apps), so a Merchant Center "environment variables" download pastes
@@ -55,7 +56,7 @@ export const resolveCommercetoolsConfig = (
   if (projectKey === undefined || clientId === undefined || clientSecret === undefined) {
     const missing = REQUIRED.filter((name) => value(env, name) === undefined)
     throw new Error(
-      `PRODUCT_SOURCE=commercetools needs ${missing.join(', ')}. ` +
+      `commercetools needs ${missing.join(', ')}. ` +
         `See the commercetools section of apps/web/.env.example.`,
     )
   }
@@ -98,6 +99,23 @@ export const resolveCommercetoolsConfig = (
   }
 }
 
+/** Just the API client, from a resolved config — for reads beyond products. */
+export const makeCommercetoolsClient = (
+  config: CommercetoolsEnvConfig = resolveCommercetoolsConfig(),
+  fetch?: FetchLike,
+): CommercetoolsClient => {
+  const { projectKey, clientId, clientSecret, apiUrl, authUrl, scopes } = config
+  return new CommercetoolsClient({
+    projectKey,
+    clientId,
+    clientSecret,
+    apiUrl,
+    authUrl,
+    ...(scopes ? { scopes } : {}),
+    ...(fetch ? { fetch } : {}),
+  })
+}
+
 /** Build the source from a resolved config. `fetch` is injectable for tests. */
 export const makeCommercetoolsProductSource = (
   config: CommercetoolsEnvConfig = resolveCommercetoolsConfig(),
@@ -110,9 +128,8 @@ export const makeCommercetoolsProductSource = (
     shortDescriptionAttribute,
     productSearch,
     cacheTtlMs,
-    ...clientConfig
   } = config
-  const client = new CommercetoolsClient({ ...clientConfig, ...(fetch ? { fetch } : {}) })
+  const client = makeCommercetoolsClient(config, fetch)
   const options: CommercetoolsProductSourceOptions = {
     client,
     ...(slugLocale ? { slugLocale } : {}),

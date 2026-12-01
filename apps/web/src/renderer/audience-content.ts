@@ -13,8 +13,9 @@
  * default content applies. An override with no content is a deliberate "hide
  * this from these audiences", not an error.
  *
- * Keys are compared exactly: the schema and `parseAudiences` both restrict them
- * to lowercase slugs, so there is no casing to reconcile.
+ * Keys are compared case-insensitively: commercetools customer-group keys can
+ * be upper case (`VIP`), while the visitor's keys arrive lowercased
+ * (`parseAudiences`).
  */
 
 /** The Audience-based Content type's schema URI (its `_meta.schema`). */
@@ -44,7 +45,7 @@ const appliesTo = (
   audiences: readonly string[],
 ): boolean =>
   Array.isArray(override?.audiences) &&
-  override.audiences.some((key) => typeof key === 'string' && audiences.includes(key))
+  override.audiences.some((key) => typeof key === 'string' && audiences.includes(key.toLowerCase()))
 
 /**
  * The blocks one wrapper stands for, for a visitor in `audiences`: the first

@@ -70,7 +70,7 @@ Editors pick products on [Product Carousel](content-types.md#product-carousel-bl
 - **Amplience PIM** (`ecomm-toolkit-amplience`) — every hub. It searches the hub's own [Product](content-types.md#product) content items as the signed-in editor, so it needs no credentials, and stores SKUs.
 - **commercetools** (`ecomm-toolkit-commercetools`) — hubs with a `commercetools` block (below). It stores SKUs too, so a carousel's content reads the same whichever picker filled it.
 
-Both run from the same extension app. The Product Carousel gets the picker for the hub's **main PIM** — "Hub's main PIM" in the Environment Manager's PIM details, saved as `"mainPim"` on the hub's entry in `amplience.config.json`:
+Both run from the same extension app. The Product Carousel gets the picker for the hub's **main PIM** — "Main product source" in the Environment Manager's PIM details, saved as `"mainPim"` on the hub's entry in `amplience.config.json`:
 
 - `"mainPim": "cms"` — the Amplience PIM picker.
 - `"mainPim": "commercetools"` — the commercetools picker. Needs the hub's `commercetools` block; `hub:import` stops with an error without it.
@@ -94,19 +94,29 @@ The form saves them to the hub's entry under `environments` in `amplience.config
     "language": "en"
   },
   "mainPim": "commercetools",
+  "mainAudienceSource": "commercetools",
   "multiPimDemo": true
 }
 ```
 
-`projectKey`, `clientId` and `clientSecret` are all or nothing. `region` (default `europe-west1.gcp`) and `language` (the locale the picker searches and labels in, default `en`) aren't in the form; add them to the file by hand if you need them, and the form keeps them. The form always saves `mainPim` (described above); `multiPimDemo` is described below. The file is plain JSON, so no comments.
+`projectKey`, `clientId` and `clientSecret` are all or nothing. `region` (default `europe-west1.gcp`) and `language` (the locale the picker searches and labels in, default `en`) aren't in the form; add them to the file by hand if you need them, and the form keeps them. The form always saves `mainPim` (described above) and `mainAudienceSource` ([Audience picker](#audience-picker), below); `multiPimDemo` is described below. The file is plain JSON, so no comments.
 
 With the block present, `hub:import` seeds the `ecomm-toolkit-commercetools` extension with these credentials, for the Product Carousel when commercetools is the main PIM and for the multi-PIM carousel's commercetools list. Without it (or with any of the three required keys missing) that extension is skipped, so a CMS-only hub is unaffected.
 
-- **Use a dedicated read-only API client.** The toolkit calls commercetools from the editor's browser, so its secret is visible to anyone who can edit content. Create an API client with only `view_published_products` and `view_categories` — not the site's own client.
+- **Use a dedicated read-only API client.** The toolkit calls commercetools from the editor's browser, so its secret is visible to anyone who can edit content. Create an API client with only `view_published_products` and `view_categories` (plus `view_customer_groups` for the [audience picker](#audience-picker)) — not the site's own client.
 - **The picker needs Product Projection Search.** The toolkit's search runs on commercetools' older Product Projection Search, which is deprecated and has to be active on the project. That's separate from the newer Product Search the site uses for listings (see [Deploying](deploying.md#commercetools)).
 - **The commercetools picker finds products by SKU.** Each SKU it stores must exist in the project — the same rule the site applies when it renders the carousel.
 
 `"multiPimDemo": true` also registers the [Multi-PIM Product Carousel](content-types.md#multi-pim-product-carousel-demo) — one product list per source, for demo hubs whose sites run on different product sources. Each list gets its own source's picker: Amplience PIM for the CMS list, commercetools for the commercetools list. It needs more than one PIM, so it's only seeded once the hub has commercetools details, and the Environment Manager only shows it ("Enable multi-PIM carousels"), along with the main PIM choice, from then on. Leave it off for a client's hub, so editors see a single carousel.
+
+### Audience picker
+
+[Audience-based Content](content-types.md#audience-based-content) overrides name the audiences they apply to by key. Where those keys come from is the hub's **main audience source** — "Main audience source" in PIM details (shown once the hub has commercetools details), saved as `"mainAudienceSource"`:
+
+- `"mainAudienceSource": "cms"` (default) — editors type the keys listed in the site's [Audiences](content-types.md#audiences) item.
+- `"mainAudienceSource": "commercetools"` — each override's audiences get the commercetools picker's customer-group view, which stores the groups' **keys** (the extension's `customerGroupIdentifier: "key"`). `hub:import` also adds `view_customer_groups` to the scope the picker requests, so the API client must have it. Keys are matched case-insensitively, so a `VIP` group and content naming `vip` are the same audience.
+
+Match it to the `AUDIENCE_SOURCE` of the sites the hub mainly serves (see [Deploying](deploying.md#audiences)). Unlike the main PIM it is never inferred from the commercetools block, because an API client set up only for products would refuse the extra scope.
 
 ## Schedule preview
 

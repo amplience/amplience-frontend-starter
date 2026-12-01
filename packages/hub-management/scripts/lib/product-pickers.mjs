@@ -16,6 +16,13 @@
  *       gets. Same values as a site's PRODUCT_SOURCE. Without it, commercetools
  *       when the hub has commercetools settings, and the CMS otherwise.
  *
+ *   "mainAudienceSource": "cms" | "commercetools"
+ *       The hub's main audience source (ADR-0029) — whether Audience-based
+ *       Content's audiences are picked from commercetools customer groups or
+ *       typed as keys. Same values as a site's AUDIENCE_SOURCE. Without it, the
+ *       CMS: commercetools also needs `view_customer_groups` on the hub's API
+ *       client, so it is never inferred.
+ *
  * Every hub is seeded with the Amplience PIM extension: it needs no
  * credentials, because it reads the hub's own Product items as the signed-in
  * editor. It stores SKUs, which is what the `cms` product source reads.
@@ -34,6 +41,7 @@ export const PRODUCT_CAROUSEL_SCHEMA = 'https://quadratic.amplience.com/v2/conte
 export const LINK_SCHEMA = 'https://quadratic.amplience.com/v2/partials/link'
 export const MULTI_PIM_PRODUCT_CAROUSEL_SCHEMA =
   'https://quadratic.amplience.com/v2/content/multi-pim-product-carousel'
+export const AUDIENCE_CONTENT_SCHEMA = 'https://quadratic.amplience.com/v2/content/audience-content'
 
 /** The content-type file that only opted-in hubs register. */
 export const MULTI_PIM_CONTENT_TYPE_FILE = 'content_multi-pim-product-carousel.json'
@@ -76,6 +84,12 @@ const withSource = (field, mainPim) => ({
   title: `${field.title} (${PIM_NAMES[mainPim]})`,
 })
 
+/** Picks commercetools customer groups, storing their keys (the extension's `customerGroupIdentifier`). */
+const CUSTOMER_GROUP_PICKER = {
+  name: 'ecomm-toolkit-commercetools',
+  params: { label: 'Customer groups', view: 'multi', data: 'segment', type: 'string' },
+}
+
 /** Stores commercetools product ids. */
 const COMMERCETOOLS_PICKER = toolkitPicker('ecomm-toolkit-commercetools')
 
@@ -101,7 +115,12 @@ export const commercetoolsSettings = (hubEntry) => {
     language: ct.language || 'en',
     authUrl: `https://auth.${region}.commercetools.com/oauth/token`,
     apiUrl: `https://api.${region}.commercetools.com`,
-    scope: `view_published_products:${ct.projectKey} view_categories:${ct.projectKey}`,
+    scope:
+      `view_published_products:${ct.projectKey} view_categories:${ct.projectKey}` +
+      // Only when asked for: a token requesting a scope its client lacks is refused.
+      (hubEntry.mainAudienceSource === 'commercetools'
+        ? ` view_customer_groups:${ct.projectKey}`
+        : ''),
   }
 }
 
@@ -125,6 +144,25 @@ export const mainPim = (hubEntry) => {
     )
   }
   return pim
+}
+
+/**
+ * The hub's main audience source: its `mainAudienceSource`, else the CMS.
+ * Throws on a value that isn't a source, or on commercetools without settings.
+ */
+export const mainAudienceSource = (hubEntry) => {
+  const source = hubEntry?.mainAudienceSource ?? 'cms'
+  if (!PRODUCT_SOURCES.includes(source)) {
+    throw new Error(
+      `"mainAudienceSource": "${source}" isn't an audience source. Use ${PRODUCT_SOURCES.map((p) => `"${p}"`).join(' or ')}.`,
+    )
+  }
+  if (source === 'commercetools' && commercetoolsSettings(hubEntry) === undefined) {
+    throw new Error(
+      `"mainAudienceSource": "commercetools" needs a complete "commercetools" block for this hub in amplience.config.json.`,
+    )
+  }
+  return source
 }
 
 /** Whether an extension definition needs commercetools settings to resolve. */
@@ -154,11 +192,31 @@ export const seedsContentType = (file, hubEntry) =>
  *   - multi-PIM carousel: its Amplience list gets the Amplience PIM picker, and
  *     its commercetools list the commercetools one — or is removed on a hub
  *     without commercetools, along with the per-source tabs, which would
- *     otherwise hold a single list.
+ *     otherwise hold a single list;
+ *   - audience-based content: with commercetools as the main audience source,
+ *     each override's audiences get the customer-group picker (otherwise they
+ *     stay typed keys).
  *
  * Every other schema is returned unchanged.
  */
-export const withProductPickers = (schema, { mainPim, commercetools }) => {
+export const withProductPickers = (
+  schema,
+  { mainPim, commercetools, mainAudienceSource = 'cms' },
+) => {
+  if (schema?.$id === AUDIENCE_CONTENT_SCHEMA && mainAudienceSource === 'commercetools') {
+    const overrides = schema.properties.audienceOverrides
+    const audiences = {
+      ...overrides.items.properties.audiences,
+      title: 'Audiences (commercetools)',
+      'ui:extension': CUSTOMER_GROUP_PICKER,
+    }
+    const items = {
+      ...overrides.items,
+      properties: { ...overrides.items.properties, audiences },
+    }
+    const audienceOverrides = { ...overrides, items }
+    return { ...schema, properties: { ...schema.properties, audienceOverrides } }
+  }
   if (schema?.$id === LINK_SCHEMA) {
     const name = toolkitName(mainPim)
     const extensions = {

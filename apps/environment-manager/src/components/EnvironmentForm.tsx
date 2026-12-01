@@ -112,6 +112,16 @@ const effectiveMainPim = (env: Environment): ProductSourceName => {
 }
 
 /**
+ * The main audience source the form shows and saves: commercetools only when
+ * chosen and the hub has its settings, otherwise the CMS. Never inferred, as
+ * the hub's API client may lack `view_customer_groups`.
+ */
+const effectiveMainAudienceSource = (env: Environment): ProductSourceName =>
+  env.mainAudienceSource === 'commercetools' && hasCommercetools(env.commercetools)
+    ? 'commercetools'
+    : 'cms'
+
+/**
  * Splits a label so any bracketed qualifier — "Staging host (VSE)" — can be
  * rendered a weight lighter than the name it qualifies.
  */
@@ -323,7 +333,15 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
     setSaving(true)
     setError(null)
     try {
-      const { group, icon, commercetools, mainPim: _mainPim, multiPimDemo, ...rest } = form
+      const {
+        group,
+        icon,
+        commercetools,
+        mainPim: _mainPim,
+        mainAudienceSource: _mainAudienceSource,
+        multiPimDemo,
+        ...rest
+      } = form
       const nextGroup = canonicalGroup(group ?? '', groups)
       const nextIcon = (icon ?? '').trim()
       await onSave({
@@ -333,6 +351,7 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
         ...(commercetools !== undefined && hasCommercetools(commercetools) && { commercetools }),
         // Saved explicitly, so the hub's main PIM is a decision, not an inference.
         mainPim: effectiveMainPim(form),
+        mainAudienceSource: effectiveMainAudienceSource(form),
         // Only meaningful with more than one PIM; hub:import ignores it otherwise.
         ...(multiPimDemo === true && availablePims(form).length > 1 && { multiPimDemo }),
       })
@@ -607,16 +626,17 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
                     </div>
                   ))}
                   <p className="hint">
-                    For the commercetools product picker. Its secret reaches editors&rsquo;
-                    browsers, so use an API client with only <code>view_published_products</code>{' '}
-                    and <code>view_categories</code> &mdash; not a site&rsquo;s own.
+                    For the commercetools pickers. Its secret reaches editors&rsquo; browsers, so
+                    use an API client with only <code>view_published_products</code> and{' '}
+                    <code>view_categories</code> (plus <code>view_customer_groups</code> for the
+                    audience picker) &mdash; not a site&rsquo;s own.
                   </p>
 
-                  {/* Choices only exist once there's a second PIM to choose. */}
+                  {/* Choices only exist once there's a second source to choose. */}
                   {availablePims(form).length > 1 && (
                     <>
                       <div className="field">
-                        <label htmlFor="mainPim">Hub&rsquo;s main PIM</label>
+                        <label htmlFor="mainPim">Main product source</label>
                         <select
                           id="mainPim"
                           value={effectiveMainPim(form)}
@@ -631,6 +651,27 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
                         <p className="hint">
                           Which picker the Product Carousel gets. Match it to the{' '}
                           <code>PRODUCT_SOURCE</code> of the sites this hub mainly serves.
+                        </p>
+                      </div>
+
+                      <div className="field">
+                        <label htmlFor="mainAudienceSource">Main audience source</label>
+                        <select
+                          id="mainAudienceSource"
+                          value={effectiveMainAudienceSource(form)}
+                          onChange={(e) => set('mainAudienceSource', e.target.value)}
+                        >
+                          {availablePims(form).map((source) => (
+                            <option key={source} value={source}>
+                              {PIM_LABELS[source]}
+                            </option>
+                          ))}
+                        </select>
+                        <p className="hint">
+                          Whether Audience-based Content picks commercetools customer groups or
+                          takes typed audience keys. Match it to the <code>AUDIENCE_SOURCE</code> of
+                          the sites this hub mainly serves. commercetools needs{' '}
+                          <code>view_customer_groups</code> on the API client above.
                         </p>
                       </div>
 

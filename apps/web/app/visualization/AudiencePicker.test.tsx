@@ -46,4 +46,9 @@ describe('AudiencePicker', () => {
     expect(screen.getByRole<HTMLSelectElement>('combobox').value).toBe('vip')
     expect(screen.getByText(/Audiences item/)).toBeTruthy()
   })
+
+  it('says where to add audiences for the commercetools source', () => {
+    render(<AudiencePicker audiences={[]} source="commercetools" />)
+    expect(screen.getByText(/customer groups a key/)).toBeTruthy()
+  })
 })

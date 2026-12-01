@@ -62,6 +62,11 @@ describe('selectAudienceContent', () => {
     expect(selectAudienceContent(node, ['new-customer'])).toBe(NEW)
   })
 
+  it('matches keys case-insensitively, as commercetools keys can be upper case', () => {
+    const upper = wrapper(DEFAULT, [override(['VIP'], VIP)])
+    expect(selectAudienceContent(upper, ['vip'])).toBe(VIP)
+  })
+
   it('uses override order as priority for a visitor in several audiences', () => {
     expect(selectAudienceContent(node, ['new-customer', 'vip'])).toBe(VIP)
   })

@@ -22,6 +22,7 @@ All environment variables are optional with sensible accelerator defaults. Howev
 | `THEME_COLOR`            | Browser-chrome theme colour.                                                                                     | `#7340e7`                                          | None                                                   |
 | `AMPLIENCE_STAGING_HOST` | VSE domain — when set, it bypasses the 'published' state to serve the latest saved (not just published) content. | `1234567890abcdefghijklmnop.staging.bigcontent.io` | None                                                   |
 | `PRODUCT_SOURCE`         | Where product data comes from — see [Products](#products).                                                       | `commercetools`                                    | `cms`                                                  |
+| `AUDIENCE_SOURCE`        | Where the visualiser's audience list comes from — see [Audiences](#audiences).                                   | `commercetools`                                    | `cms`                                                  |
 
 See [`apps/web/.env.example`](../apps/web/.env.example) for the full list, defaults, and notes.
 
@@ -43,7 +44,7 @@ An unrecognised `PRODUCT_SOURCE` stops the site at boot rather than serving an e
 
 ### commercetools
 
-Read only when `PRODUCT_SOURCE="commercetools"`. The three credentials are required — a missing one stops the site at boot. An API client with `view_products` and `view_categories` is enough; the site only reads. The names follow commercetools' `CTP_` convention, so the "Environment variables" download from creating an API client pastes straight in.
+Read only when `PRODUCT_SOURCE` or `AUDIENCE_SOURCE` is `"commercetools"`. The three credentials are required — a missing one stops the site at boot. An API client with `view_products` and `view_categories` is enough for products, plus `view_customer_groups` for audiences; the site only reads. The names follow commercetools' `CTP_` convention, so the "Environment variables" download from creating an API client pastes straight in.
 
 | Variable                          | Purpose                                                                                                                                                                                                                                                             | e.g.                     | Default when not set                  |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------- |
@@ -63,6 +64,15 @@ Read only when `PRODUCT_SOURCE="commercetools"`. The three credentials are requi
 Editors can pick commercetools products in carousels instead of typing SKUs — see [commercetools product picker](working-with-a-hub.md#commercetools). Which picker a hub's Product Carousel gets follows its `mainPim`, which should match the `PRODUCT_SOURCE` of the sites it mainly serves. Pickers store SKUs; the site also resolves commercetools product ids, for carousels picked before that.
 
 Sale prices work the same from either source: a product carrying a higher "was" price beside its current one renders both — `compareAtAmount` on a CMS price, a discounted price in commercetools.
+
+## Audiences
+
+[Audience-based Content](content-types.md#audience-based-content) shows visitors different blocks by audience. Which audiences a visitor is in comes from the `afs-audiences` cookie (set with `?audience=` on any page), so `AUDIENCE_SOURCE` only decides what the visualisation pane's **Viewing as** picker lists — matching never needs the list.
+
+- **`cms`** (default) — the site's [Audiences](content-types.md#audiences) item, at `{siteKey}/site/audiences`.
+- **`commercetools`** — the project's customer groups, using the [commercetools](#commercetools) credentials above. A group is listed by its key. Keys are case-insensitive everywhere (`VIP` and `vip` are the same audience, so don't give two groups keys that differ only in case), and groups without a key are left out because content can't refer to them.
+
+An unrecognised `AUDIENCE_SOURCE` stops the site at boot. On the editing side, a hub's [main audience source](working-with-a-hub.md#audience-picker) gives editors the matching picker.
 
 ## Site namespacing
 

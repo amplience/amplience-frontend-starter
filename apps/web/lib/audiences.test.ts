@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { audienceList, isAudienceKey, parseAudiences } from './audiences'
 
 describe('isAudienceKey', () => {
-  it('accepts lowercase slugs', () => {
+  it('accepts lowercased commercetools-style keys', () => {
     expect(isAudienceKey('vip')).toBe(true)
     expect(isAudienceKey('new-customer')).toBe(true)
-    expect(isAudienceKey('tier-2')).toBe(true)
+    expect(isAudienceKey('northeast_region')).toBe(true)
   })
 
-  it('rejects anything else', () => {
-    for (const value of ['', 'VIP', 'new customer', '-vip', 'vip-', 'vip;', 'a'.repeat(65)]) {
+  it('rejects anything else, including keys not yet lowercased', () => {
+    for (const value of ['', 'VIP', 'new customer', 'vip;', 'a'.repeat(65)]) {
       expect(isAudienceKey(value)).toBe(false)
     }
   })
@@ -24,7 +24,11 @@ describe('parseAudiences', () => {
   })
 
   it('splits, trims, lowercases and de-duplicates', () => {
-    expect(parseAudiences(' VIP , new-customer,vip')).toEqual(['vip', 'new-customer'])
+    expect(parseAudiences(' VIP , new-customer,vip,Northeast_Region')).toEqual([
+      'vip',
+      'new-customer',
+      'northeast_region',
+    ])
   })
 
   it('drops values that are not keys', () => {
@@ -46,6 +50,12 @@ describe('audienceList', () => {
       ],
     }
     expect(audienceList(item)).toEqual(item.audiences)
+  })
+
+  it('lowercases keys', () => {
+    expect(audienceList({ audiences: [{ key: 'VIP', name: 'VIP' }] })).toEqual([
+      { key: 'vip', name: 'VIP' },
+    ])
   })
 
   it('skips half-authored entries and tolerates any shape', () => {
