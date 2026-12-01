@@ -32,6 +32,7 @@ export const toResolvedProduct = (product: Product, locale: Locale): ResolvedPro
   return {
     sku: product.sku,
     ...(product.id !== undefined && { id: product.id }),
+    ...(product.variantSkus !== undefined && { variantSkus: product.variantSkus }),
     slug: product.slug,
     name: product.name,
     href: publicPath(locale, `/products/${product.slug}`),
@@ -85,6 +86,9 @@ export async function resolveProductsBySku(
     return productMap(products.map((p) => toResolvedProduct(p, locale)))
   } catch (error) {
     if (!isContentClientError(error)) throw error
+    // Still degrade to an empty rail, but say why: otherwise a failed read is
+    // indistinguishable from SKUs that simply don't exist in the catalogue.
+    console.warn(`Could not resolve products ${skus.join(', ')}`, error)
     return EMPTY
   }
 }

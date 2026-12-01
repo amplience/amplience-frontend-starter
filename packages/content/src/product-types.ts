@@ -102,6 +102,12 @@ export type Product = {
    * product has none; its SKU is its identity.
    */
   readonly id?: string
+  /**
+   * The product's other SKUs — its variants' — when it has any. `sku` is the
+   * master's, but content may reference a variant SKU, and it must find this
+   * product. A CMS-backed product has none.
+   */
+  readonly variantSkus?: readonly string[]
   readonly slug: string
   readonly name: string
   /**
