@@ -57,6 +57,24 @@ describe('withWebAppVisualizations', () => {
     ])
   })
 
+  it('gives Site Components types no card thumbnail', () => {
+    const out = withWebAppVisualizations({ ...contentType, repositories: ['sitestructure'] }, [
+      prod,
+    ])
+    expect(out.settings.cards).toHaveLength(0)
+    expect(out.settings.visualizations[0]?.label).toBe('Web')
+  })
+
+  it('adds no sites to a type without a web visualization', () => {
+    const jsonOnly = {
+      settings: {
+        visualizations: [{ label: 'JSON', templatedUri: 'https://json/', default: true }],
+      },
+    }
+    const out = withWebAppVisualizations(jsonOnly, [staging, prod])
+    expect(out.settings.visualizations).toEqual(jsonOnly.settings.visualizations)
+  })
+
   it('does not mutate its input', () => {
     withWebAppVisualizations(contentType, [{ ...prod, thumbnail: true }])
     expect(contentType.settings.visualizations).toHaveLength(2)
