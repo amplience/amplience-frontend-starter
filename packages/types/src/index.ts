@@ -80,6 +80,13 @@ export type RenderContext = {
    */
   readonly locale?: string
   /**
+   * The visitor's audience keys (ADR-0029), e.g. `['vip']` — what
+   * Audience-based Content selects its variant by. Absent or empty means no
+   * audience, so every wrapper shows its default content. Whole-tree, like
+   * `locale`.
+   */
+  readonly audiences?: readonly string[]
+  /**
    * next/image `sizes` description of the width a child occupies within its
    * parent's layout, expressed as a fraction of the viewport (e.g.
    * `(min-width: 992px) 33.34vw, 100vw`). Layout containers that know their

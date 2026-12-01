@@ -151,6 +151,7 @@ import {
 } from './lib/preview-apps.mjs'
 import {
   commercetoolsSettings,
+  mainAudienceSource,
   mainPim,
   needsCommercetools,
   seedsContentType,
@@ -481,9 +482,10 @@ const importSchemas = async () => {
   const hubEntry = loadHubEntry(env('AMPLIENCE_HUB_NAME'))
   const commercetools = commercetoolsSettings(hubEntry) !== undefined
   const pim = mainPim(hubEntry)
+  const audienceSource = mainAudienceSource(hubEntry)
   console.log(
     `\n→ Product pickers (eComm Toolkit): ${commercetools ? 'commercetools and Amplience PIM' : 'Amplience PIM'}` +
-      ` — main PIM: ${pim}`,
+      ` — main PIM: ${pim}; main audience source: ${audienceSource}`,
   )
 
   const source = path.join(packageRoot, 'content-type-schemas')
@@ -493,7 +495,11 @@ const importSchemas = async () => {
   const schemasDir = path.join(staged, 'schemas')
   for (const file of readdirSync(schemasDir).filter((f) => f.endsWith('.json'))) {
     const schema = JSON.parse(readFileSync(path.join(schemasDir, file), 'utf8'))
-    const picked = withProductPickers(schema, { mainPim: pim, commercetools })
+    const picked = withProductPickers(schema, {
+      mainPim: pim,
+      commercetools,
+      mainAudienceSource: audienceSource,
+    })
     if (picked !== schema) {
       writeFileSync(path.join(schemasDir, file), JSON.stringify(picked, null, 2) + '\n')
     }

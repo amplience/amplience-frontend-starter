@@ -94,6 +94,12 @@ type Props = {
    */
   localeCode?: string
   /**
+   * Audience keys the pane is previewing as (`?audience=`, ADR-0029), so
+   * Audience-based Content shows that audience's variant. Omitted → the
+   * default content.
+   */
+  audiences?: readonly string[]
+  /**
    * The deployment's product source (`PRODUCT_SOURCE`), from the server — the
    * multi-PIM carousel shows the list for this site's source.
    */
@@ -129,6 +135,7 @@ export function VisualizationClient({
   initialLinks,
   initialChildCategories,
   localeCode,
+  audiences,
   productSource,
 }: Props) {
   // The model the content form last pushed (unsaved edits included), or
@@ -218,8 +225,13 @@ export function VisualizationClient({
   // edit can introduce more, and a client boundary cannot reach `ProductSource`
   // — so the route does it (ADR-0027).
   const skus = useMemo(
-    () => collectSkus(resolvedModel, defaultRegistry, localeCode, productSource).join(','),
-    [resolvedModel, localeCode, productSource],
+    () =>
+      collectSkus(resolvedModel, defaultRegistry, {
+        ...(localeCode !== undefined && { locale: localeCode }),
+        ...(audiences !== undefined && { audiences }),
+        ...(productSource !== undefined && { productSource }),
+      }).join(','),
+    [resolvedModel, localeCode, audiences, productSource],
   )
 
   useEffect(() => {
@@ -267,6 +279,7 @@ export function VisualizationClient({
     links,
     ...(productSource !== undefined && { productSource }),
     ...(localeCode !== undefined && { locale: localeCode }),
+    ...(audiences !== undefined && { audiences }),
   }
   return <>{renderContent(withCategories, defaultRegistry, ctx)}</>
 }

@@ -12,10 +12,6 @@
         {
           "locale": "en-US",
           "value": "Command reference"
-        },
-        {
-          "locale": "en-GB",
-          "value": "Command reference"
         }
       ],
       "_meta": {
@@ -26,10 +22,6 @@
       "values": [
         {
           "locale": "en-US",
-          "value": "Everything Amplience Frontend Starter can do from the command line, and where the same operation lives in the Environment Manager GUI."
-        },
-        {
-          "locale": "en-GB",
           "value": "Everything Amplience Frontend Starter can do from the command line, and where the same operation lives in the Environment Manager GUI."
         }
       ],
@@ -47,10 +39,6 @@
           "values": [
             {
               "locale": "en-US",
-              "value": "← Documentation"
-            },
-            {
-              "locale": "en-GB",
               "value": "← Documentation"
             }
           ],

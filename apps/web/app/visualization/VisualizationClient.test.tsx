@@ -177,6 +177,28 @@ describe('VisualizationClient — initial render', () => {
 // 2. Listener lifecycle
 // ---------------------------------------------------------------------------
 
+describe('VisualizationClient — audiences', () => {
+  beforeEach(() => {
+    mockInit.mockResolvedValue(makeMockSdk())
+  })
+
+  const AUDIENCE_MODEL = {
+    _meta: { schema: 'https://quadratic.amplience.com/v2/content/audience-content' },
+    defaultContent: [HERO_MODEL],
+    audienceOverrides: [{ audiences: ['vip'], content: [{ ...HERO_MODEL, title: 'VIP hero.' }] }],
+  }
+
+  it("renders the variant for the pane's audiences, else the default", () => {
+    render(<VisualizationClient initialModel={AUDIENCE_MODEL} audiences={['vip']} />)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('VIP hero.')
+    cleanup()
+    render(<VisualizationClient initialModel={AUDIENCE_MODEL} />)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
+      'Build composable sites.',
+    )
+  })
+})
+
 describe('VisualizationClient — listener lifecycle', () => {
   it('calls init() on mount', async () => {
     mockInit.mockResolvedValue(makeMockSdk())

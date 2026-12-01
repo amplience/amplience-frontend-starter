@@ -22,6 +22,7 @@ All environment variables are optional with sensible accelerator defaults. Howev
 | `THEME_COLOR`            | Browser-chrome theme colour.                                                                                     | `#7340e7`                                          | None                                                   |
 | `AMPLIENCE_STAGING_HOST` | VSE domain — when set, it bypasses the 'published' state to serve the latest saved (not just published) content. | `1234567890abcdefghijklmnop.staging.bigcontent.io` | None                                                   |
 | `PRODUCT_SOURCE`         | Where product data comes from — see [Products](#products).                                                       | `commercetools`                                    | `cms`                                                  |
+| `AUDIENCE_SOURCE`        | Where the visualiser's audience list comes from — see [Audiences](#audiences).                                   | `commercetools`                                    | `cms`                                                  |
 
 See [`apps/web/.env.example`](../apps/web/.env.example) for the full list, defaults, and notes.
 
@@ -43,7 +44,7 @@ An unrecognised `PRODUCT_SOURCE` stops the site at boot rather than serving an e
 
 ### commercetools
 
-Read only when `PRODUCT_SOURCE="commercetools"`. The three credentials are required — a missing one stops the site at boot. An API client with `view_products` and `view_categories` is enough; the site only reads. The names follow commercetools' `CTP_` convention, so the "Environment variables" download from creating an API client pastes straight in.
+Read only when `PRODUCT_SOURCE` or `AUDIENCE_SOURCE` is `"commercetools"`. The three credentials are required — a missing one stops the site at boot. An API client with `view_products` and `view_categories` is enough for products, plus `view_customer_groups` for audiences; the site only reads. The names follow commercetools' `CTP_` convention, so the "Environment variables" download from creating an API client pastes straight in.
 
 | Variable                          | Purpose                                                                                                                                                                                                                                                             | e.g.                     | Default when not set                  |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------- |
@@ -64,6 +65,15 @@ Editors can pick commercetools products in carousels instead of typing SKUs — 
 
 Sale prices work the same from either source: a product carrying a higher "was" price beside its current one renders both — `compareAtAmount` on a CMS price, a discounted price in commercetools.
 
+## Audiences
+
+[Audience-based Content](content-types.md#audience-based-content) shows visitors different blocks by audience. Which audiences a visitor is in comes from the `afs-audiences` cookie (set with `?audience=` on any page), so `AUDIENCE_SOURCE` only decides what the visualisation pane's **Viewing as** picker lists — matching never needs the list.
+
+- **`cms`** (default) — the site's [Audiences](content-types.md#audiences) item, at `{siteKey}/site/audiences`.
+- **`commercetools`** — the project's customer groups, using the [commercetools](#commercetools) credentials above. A group is listed by its key. Keys are case-insensitive everywhere (`VIP` and `vip` are the same audience, so don't give two groups keys that differ only in case), and groups without a key are left out because content can't refer to them.
+
+An unrecognised `AUDIENCE_SOURCE` stops the site at boot. On the editing side, a hub's [main audience source](working-with-a-hub.md#audience-picker) gives editors the matching picker.
+
 ## Site namespacing
 
 Delivery keys are namespaced by site: keys on the hub are `<site>/<path>`, so the `acme` site's `/about` page is the item keyed `acme/about` (the name never appears in URLs).
@@ -83,7 +93,7 @@ To register a deployed site against a hub, open that hub's card in `env-manager`
 
 Either way, once a site is recorded it's added as a visualization option in the CMS whenever you next seed or sync that hub's content types, and as a [schedule preview](working-with-a-hub.md#schedule-preview) application whenever you next seed its settings.
 
-One of a hub's sites is its _thumbnail site_: content-type cards show their thumbnails from it, and it's the default visualization. That's the first site in the list unless you choose another — tick **Use for card thumbnails and as the default visualization** when editing a site. Drag a site's handle (it replaces the globe icon on hover), or press Alt+↑/↓ on it, to reorder a hub's sites, which also reorders their visualizations. Both take effect when you next seed or sync the hub's content types. A hub with no sites keeps `Web (localhost)` as its default visualization.
+One of a hub's sites is its _thumbnail site_: content-type cards show their thumbnails from it (except the Site Components types, which have none), and it's the default visualization. That's the first site in the list unless you choose another — tick **Use for card thumbnails and as the default visualization** when editing a site. Drag a site's handle (it replaces the globe icon on hover), or press Alt+↑/↓ on it, to reorder a hub's sites, which also reorders their visualizations. Both take effect when you next seed or sync the hub's content types. A hub with no sites keeps `Web (localhost)` as its default visualization.
 
 A newly recorded site is also what webhooks need in order to exist — they're created one per registered site, so seed them (**Webhooks → Seed**, or `pnpm hub:import:webhooks`) after adding one. See [Webhooks](working-with-a-hub.md#webhooks).
 

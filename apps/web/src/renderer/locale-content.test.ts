@@ -3,12 +3,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import {
-  isLocaleContent,
-  LOCALE_CONTENT_SCHEMA,
-  resolveLocaleContent,
-  selectLocaleContent,
-} from './locale-content'
+import { isLocaleContent, LOCALE_CONTENT_SCHEMA, selectLocaleContent } from './locale-content'
 
 const block = (name: string) => ({ _meta: { schema: 'test/block' }, name })
 const wrapper = (
@@ -102,43 +97,5 @@ describe('selectLocaleContent', () => {
     ])
     expect(selectLocaleContent(malformed, 'fr-FR')).toBe(DEFAULT)
     expect(selectLocaleContent(wrapper(DEFAULT, 'not-an-array'), 'fr-FR')).toBe(DEFAULT)
-  })
-})
-
-describe('resolveLocaleContent', () => {
-  it('returns the same array, untouched, when it holds no wrapper', () => {
-    const nodes = [block('a'), block('b')]
-    expect(resolveLocaleContent(nodes, 'fr-FR')).toBe(nodes)
-  })
-
-  it('splices the selected blocks in where the wrapper stood', () => {
-    const nodes = [block('before'), wrapper(DEFAULT, [override(['fr-FR'], FRENCH)]), block('after')]
-    expect(resolveLocaleContent(nodes, 'fr-FR')).toEqual([
-      block('before'),
-      ...FRENCH,
-      block('after'),
-    ])
-    expect(resolveLocaleContent(nodes, 'en-GB')).toEqual([
-      block('before'),
-      ...DEFAULT,
-      block('after'),
-    ])
-  })
-
-  it('removes a wrapper that selects nothing', () => {
-    const nodes = [block('before'), wrapper(DEFAULT, [override(['fr-FR'])]), block('after')]
-    expect(resolveLocaleContent(nodes, 'fr-FR')).toEqual([block('before'), block('after')])
-  })
-
-  it('resolves a wrapper nested inside the content a wrapper selects', () => {
-    const inner = wrapper([block('inner-default')], [override(['fr-FR'], [block('inner-french')])])
-    const outer = wrapper([inner])
-    expect(resolveLocaleContent([outer], 'fr-FR')).toEqual([block('inner-french')])
-    expect(resolveLocaleContent([outer], 'en-GB')).toEqual([block('inner-default')])
-  })
-
-  it('passes unresolved content-link stubs through for the renderer to fail on', () => {
-    const stub = { id: 'x', contentType: 'test/block', _meta: { schema: 'core#content-link' } }
-    expect(resolveLocaleContent([wrapper([stub])], 'en-GB')).toEqual([stub])
   })
 })

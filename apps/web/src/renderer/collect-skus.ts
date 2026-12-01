@@ -8,32 +8,28 @@
  * lookup, same `getChildren` — so a rail nested in a slot in a page is found
  * without a second notion of what "the tree" is.
  *
- * That includes Locale-based Content: `locale` selects the same variant the
- * dispatcher will render, so a rail inside an override that loses is never
- * collected, and one inside the variant that wins is. Without it SKUs would be
- * fetched for every locale's variants and only one rendered. The locale must be
- * the one the render will use (`ctx.locale`); omitted, the default content is
- * what is collected, matching a render with no locale. `productSource` likewise
- * must be the render's `ctx.productSource`.
+ * That includes Locale- and Audience-based Content: `ctx.locale` and
+ * `ctx.audiences` select the same variant the dispatcher will render, so a rail
+ * inside an override that loses is never collected, and one inside the variant
+ * that wins is. Without them SKUs would be fetched for every variant and only
+ * one rendered. Each must be the one the render will use; omitted, the default
+ * content is what is collected, matching a render without it. `productSource`
+ * likewise must be the render's `ctx.productSource`.
  */
 
 import type { Registry, RenderContext } from '@amplience/frontend-starter-types'
 
-import { isLocaleContent, resolveLocaleContent, selectLocaleContent } from './locale-content'
+import { isVariantContent, resolveVariantContent, selectVariantContent } from './variant-content'
+
+/** What the collector reads from the render's context. */
+export type CollectSkusContext = Pick<RenderContext, 'locale' | 'audiences' | 'productSource'>
 
 /** Unique SKUs referenced anywhere in `content`, in first-seen order. */
 export function collectSkus(
   content: unknown,
   registry: Registry,
-  locale?: string,
-  productSource?: string,
+  ctx: CollectSkusContext = {},
 ): readonly string[] {
-  // What `referencedSkus` may read: the multi-PIM carousel picks its list by
-  // the site's product source.
-  const ctx: RenderContext = {
-    ...(locale !== undefined && { locale }),
-    ...(productSource !== undefined && { productSource }),
-  }
   const found = new Set<string>()
   // A content tree can be self-referential through a mis-authored link; track
   // visited nodes so traversal terminates.
@@ -45,12 +41,12 @@ export function collectSkus(
     seen.add(node)
 
     if (Array.isArray(node)) {
-      for (const child of resolveLocaleContent(node, locale)) walk(child)
+      for (const child of resolveVariantContent(node, ctx)) walk(child)
       return
     }
 
-    if (isLocaleContent(node)) {
-      walk(selectLocaleContent(node, locale))
+    if (isVariantContent(node)) {
+      walk(selectVariantContent(node, ctx))
       return
     }
 

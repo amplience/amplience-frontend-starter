@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://quadratic.amplience.com/v2/content/audience-content",
+  "title": "Audience-based Content",
+  "description": "Shows different blocks to different audiences (personalisation). Everyone sees the default content unless an audience override applies to them; the first override naming any of the visitor's audiences replaces the default content in full. Wrap only the blocks that differ between audiences — anything everyone sees belongs outside this wrapper.",
+  "allOf": [
+    {
+      "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/content"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "defaultContent": {
+      "title": "Default content",
+      "description": "Shown to every visitor no override below applies to, including visitors with no audience. Leave empty to show nothing by default, for content only some audiences should see.",
+      "type": "array",
+      "items": {
+        "$ref": "https://quadratic.amplience.com/v2/partials/content-blocks"
+      }
+    },
+    "audienceOverrides": {
+      "title": "Audience overrides",
+      "description": "Content that replaces the default for specific audiences. A visitor can belong to several audiences, so order matters: the first override naming any of theirs is used and the rest are ignored.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "title": "Audience override",
+        "properties": {
+          "audiences": {
+            "title": "Audiences",
+            "description": "The audiences this override applies to, by key — e.g. vip or new-customer. Keys come from the site's Audiences item, or are commercetools customer-group keys.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "title": "Audience key",
+              "description": "Letters, numbers, hyphens and underscores, as in the Audiences list. Case doesn't matter.",
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "maxLength": 64
+            }
+          },
+          "content": {
+            "title": "Content",
+            "description": "Replaces the default content for these audiences. Leave empty to hide the content from them.",
+            "type": "array",
+            "items": {
+              "$ref": "https://quadratic.amplience.com/v2/partials/content-blocks"
+            }
+          }
+        },
+        "propertyOrder": ["audiences", "content"],
+        "required": ["audiences"]
+      }
+    }
+  },
+  "propertyOrder": ["defaultContent", "audienceOverrides"],
+  "required": ["defaultContent"]
+}

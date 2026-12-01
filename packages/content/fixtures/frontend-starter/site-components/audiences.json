@@ -1,0 +1,32 @@
+{
+  "id": "354ba982-9552-56f3-8913-1a02882abeb7",
+  "label": "Site — audiences",
+  "body": {
+    "_meta": {
+      "name": "Site — audiences",
+      "schema": "https://quadratic.amplience.com/v2/sitestructure/audiences",
+      "deliveryId": "354ba982-9552-56f3-8913-1a02882abeb7",
+      "deliveryKeys": {
+        "values": [
+          {
+            "value": "frontend-starter/site/audiences"
+          }
+        ]
+      }
+    },
+    "audiences": [
+      {
+        "key": "vip",
+        "name": "VIP customers"
+      },
+      {
+        "key": "new-customer",
+        "name": "New customers"
+      },
+      {
+        "key": "loyalty-member",
+        "name": "Loyalty members"
+      }
+    ]
+  }
+}

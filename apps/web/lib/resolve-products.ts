@@ -6,7 +6,8 @@
  * `packages/components` knows nothing about sources.
  *
  * One batched `getBySkus` per render, de-duplicated across the whole tree and
- * limited to the Locale-based Content variants this locale will actually render.
+ * limited to the Locale- and Audience-based Content variants this render will
+ * actually show.
  * Misses are dropped by the port (dev-loud, prod-quiet), so a mistyped SKU
  * shortens a rail rather than failing a page.
  */
@@ -54,9 +55,14 @@ export async function resolveProducts(
   content: unknown,
   registry: Registry,
   locale: Locale,
+  audiences?: readonly string[],
 ): Promise<ReadonlyMap<string, ResolvedProduct>> {
   return await resolveProductsBySku(
-    collectSkus(content, registry, locale.code, productSourceName),
+    collectSkus(content, registry, {
+      locale: locale.code,
+      productSource: productSourceName,
+      ...(audiences !== undefined && { audiences }),
+    }),
     locale,
   )
 }

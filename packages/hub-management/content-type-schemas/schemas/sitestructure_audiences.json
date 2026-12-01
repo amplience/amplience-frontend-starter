@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://quadratic.amplience.com/v2/sitestructure/audiences",
+  "title": "Audiences",
+  "description": "The audiences a site personalises for. Audience-based Content refers to them by key; this list names them for previewing, so it doesn't affect what visitors see.",
+  "allOf": [
+    {
+      "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/content"
+    }
+  ],
+  "ui:component": {
+    "name": "tabs",
+    "params": {
+      "tabs": {
+        "defaultTab": "👥 Audiences",
+        "variant": "outline",
+        "items": [
+          {
+            "label": "👥 Audiences",
+            "pointers": ["/audiences"]
+          },
+          {
+            "label": "🌐 Sites",
+            "pointers": ["/_meta/deliveryKeys/values"]
+          }
+        ]
+      }
+    }
+  },
+  "type": "object",
+  "properties": {
+    "_meta": {
+      "title": "Delivery",
+      "type": "object",
+      "properties": {
+        "deliveryKeys": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "title": "Site",
+              "description": "Use these audiences for this site (e.g. acme)",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "title": "Delivery Key",
+                    "description": "Use the format {siteKey}/site/audiences\n(e.g. acme/site/audiences)",
+                    "minLength": 1,
+                    "maxLength": 150
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "audiences": {
+      "title": "Audiences",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "title": "Audience",
+        "properties": {
+          "key": {
+            "title": "Key",
+            "description": "What content refers to — letters, numbers, hyphens and underscores (e.g. vip); case doesn't matter. Changing it breaks overrides that use the old key.",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "title": "Name",
+            "description": "How the audience is shown when previewing (e.g. VIP customers).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "propertyOrder": ["key", "name"],
+        "required": ["key", "name"]
+      }
+    }
+  },
+  "propertyOrder": ["audiences"]
+}

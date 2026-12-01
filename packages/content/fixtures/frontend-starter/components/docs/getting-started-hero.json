@@ -12,10 +12,6 @@
         {
           "locale": "en-US",
           "value": "Getting started"
-        },
-        {
-          "locale": "en-GB",
-          "value": "Getting started"
         }
       ],
       "_meta": {
@@ -26,10 +22,6 @@
       "values": [
         {
           "locale": "en-US",
-          "value": "Everything you need to clone Amplience Frontend Starter and get it running locally on the bundled fixture data — no Amplience hub required."
-        },
-        {
-          "locale": "en-GB",
           "value": "Everything you need to clone Amplience Frontend Starter and get it running locally on the bundled fixture data — no Amplience hub required."
         }
       ],
@@ -47,10 +39,6 @@
           "values": [
             {
               "locale": "en-US",
-              "value": "← Documentation"
-            },
-            {
-              "locale": "en-GB",
               "value": "← Documentation"
             }
           ],

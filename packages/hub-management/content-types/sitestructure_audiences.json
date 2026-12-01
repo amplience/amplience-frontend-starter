@@ -1,0 +1,21 @@
+{
+  "contentTypeUri": "https://quadratic.amplience.com/v2/sitestructure/audiences",
+  "status": "ACTIVE",
+  "settings": {
+    "label": "Audiences",
+    "icons": [
+      {
+        "size": 256,
+        "url": "https://cdn.media.amplience.net/i/quadraticdemo/sitestructure_audiences?v=1"
+      }
+    ],
+    "visualizations": [
+      {
+        "label": "JSON",
+        "templatedUri": "https://delivery-preview.visualizations.content.amplience.net?id={{content.sys.id}}&vse={{vse.domain}}&hub=${hub}&realtime=true",
+        "default": true
+      }
+    ]
+  },
+  "repositories": ["sitestructure"]
+}

@@ -12,10 +12,6 @@
         {
           "locale": "en-US",
           "value": "Working with a hub"
-        },
-        {
-          "locale": "en-GB",
-          "value": "Working with a hub"
         }
       ],
       "_meta": {
@@ -26,10 +22,6 @@
       "values": [
         {
           "locale": "en-US",
-          "value": "By default Amplience Frontend Starter serves the bundled fixtures offline. When you're ready to use real content, you can point local dev at an Amplience hub and push the content model and starter content to it."
-        },
-        {
-          "locale": "en-GB",
           "value": "By default Amplience Frontend Starter serves the bundled fixtures offline. When you're ready to use real content, you can point local dev at an Amplience hub and push the content model and starter content to it."
         }
       ],
@@ -47,10 +39,6 @@
           "values": [
             {
               "locale": "en-US",
-              "value": "← Documentation"
-            },
-            {
-              "locale": "en-GB",
               "value": "← Documentation"
             }
           ],

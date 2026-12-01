@@ -1,0 +1,5 @@
+{
+  "body": "./schemas/content_audience-content.json",
+  "schemaId": "https://quadratic.amplience.com/v2/content/audience-content",
+  "validationLevel": "CONTENT_TYPE"
+}

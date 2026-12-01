@@ -1,0 +1,46 @@
+{
+  "id": "dfa188c5-6bae-58b2-9560-fd7c3943f8be",
+  "label": "About — audience-based content",
+  "body": {
+    "_meta": {
+      "name": "About — audience-based content",
+      "schema": "https://quadratic.amplience.com/v2/content/audience-content",
+      "deliveryId": "dfa188c5-6bae-58b2-9560-fd7c3943f8be"
+    },
+    "defaultContent": [
+      {
+        "id": "bc30e2d6-f4e5-5d43-a405-ea1beaf16ba4",
+        "contentType": "https://quadratic.amplience.com/v2/content/markdown-block",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      }
+    ],
+    "audienceOverrides": [
+      {
+        "audiences": ["vip"],
+        "content": [
+          {
+            "id": "70aafae0-e542-56d1-93fb-a0d2accdfd28",
+            "contentType": "https://quadratic.amplience.com/v2/content/markdown-block",
+            "_meta": {
+              "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+            }
+          }
+        ]
+      },
+      {
+        "audiences": ["new-customer"],
+        "content": [
+          {
+            "id": "f34f7738-aabd-5edb-a386-31562a3e3b29",
+            "contentType": "https://quadratic.amplience.com/v2/content/markdown-block",
+            "_meta": {
+              "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

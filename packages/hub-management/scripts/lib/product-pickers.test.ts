@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest'
 import {
   availablePims,
   commercetoolsSettings,
+  mainAudienceSource,
   mainPim,
   MULTI_PIM_CONTENT_TYPE_FILE,
   needsCommercetools,
@@ -30,6 +31,7 @@ const link = JSON.parse(
 const linkField = (schema: typeof link, field: string) =>
   schema.oneOf.find((option) => field in option.properties)?.properties[field]
 const multi = schemaFile('content_multi-pim-product-carousel.json')
+const audienceContent = schemaFile('content_audience-content.json')
 const listsOf = (schema: typeof multi) =>
   (schema.properties.products as { properties: Record<string, Record<string, unknown>> }).properties
 
@@ -53,6 +55,15 @@ describe('commercetoolsSettings', () => {
       commercetools: { ...hub.commercetools, region: 'us-central1.gcp' },
     })
     expect(settings?.apiUrl).toBe('https://api.us-central1.gcp.commercetools.com')
+  })
+
+  it('adds the customer-groups scope only for a commercetools audience source', () => {
+    expect(commercetoolsSettings({ ...hub, mainAudienceSource: 'commercetools' })?.scope).toBe(
+      'view_published_products:anyafinn view_categories:anyafinn view_customer_groups:anyafinn',
+    )
+    expect(commercetoolsSettings({ ...hub, mainAudienceSource: 'cms' })?.scope).not.toContain(
+      'view_customer_groups',
+    )
   })
 
   it('treats a missing or incomplete block as no commercetools', () => {
@@ -82,6 +93,28 @@ describe('mainPim', () => {
 
   it('refuses a value that is not a product source', () => {
     expect(() => mainPim({ mainPim: 'shopify' })).toThrow(/isn't a product source/)
+  })
+})
+
+describe('mainAudienceSource', () => {
+  it("uses the hub's own choice", () => {
+    expect(mainAudienceSource({ ...hub, mainAudienceSource: 'commercetools' })).toBe(
+      'commercetools',
+    )
+  })
+
+  it('defaults to the CMS, even on a commercetools hub', () => {
+    expect(mainAudienceSource(hub)).toBe('cms')
+    expect(mainAudienceSource(undefined)).toBe('cms')
+  })
+
+  it('refuses commercetools without settings, and a value that is not a source', () => {
+    expect(() => mainAudienceSource({ mainAudienceSource: 'commercetools' })).toThrow(
+      /needs a complete "commercetools" block/,
+    )
+    expect(() => mainAudienceSource({ mainAudienceSource: 'segment' })).toThrow(
+      /isn't an audience source/,
+    )
   })
 })
 
@@ -190,6 +223,26 @@ describe('withProductPickers', () => {
     expect(carousel.properties.products?.title).toBe('Products')
   })
 
+  it('gives audience overrides the customer-group picker for a commercetools audience source', () => {
+    type Overrides = { items: { properties: Record<string, Record<string, unknown>> } }
+    const audiencesOf = (schema: typeof audienceContent) =>
+      (schema.properties.audienceOverrides as unknown as Overrides).items.properties.audiences
+    const picked = withProductPickers(audienceContent, {
+      mainPim: 'cms',
+      commercetools: true,
+      mainAudienceSource: 'commercetools',
+    })
+    expect(audiencesOf(picked)?.['ui:extension']).toEqual({
+      name: 'ecomm-toolkit-commercetools',
+      params: { label: 'Customer groups', view: 'multi', data: 'segment', type: 'string' },
+    })
+    expect(audiencesOf(picked)?.title).toBe('Audiences (commercetools)')
+    // Typed keys otherwise.
+    expect(withProductPickers(audienceContent, { mainPim: 'cms', commercetools: true })).toBe(
+      audienceContent,
+    )
+  })
+
   it('returns every other schema unchanged', () => {
     const other = { $id: 'https://quadratic.amplience.com/v2/content/hero', properties: {} }
     expect(withProductPickers(other, { mainPim: 'commercetools', commercetools: true })).toBe(other)
@@ -237,6 +290,7 @@ describe('the commercetools eComm Toolkit extension definition', () => {
       vendor: 'commercetools',
       productIdentifier: 'sku',
       categoryIdentifier: 'slug',
+      customerGroupIdentifier: 'key',
       codec_params: {
         project: 'anyafinn',
         language: 'en',

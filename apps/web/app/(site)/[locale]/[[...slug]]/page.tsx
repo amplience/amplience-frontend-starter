@@ -63,6 +63,7 @@ import {
 import type { PageSchema } from '@amplience/frontend-starter-components/registry'
 import { isContentClientError } from '@amplience/frontend-starter-content'
 
+import { getAudiences } from '../../../../lib/audiences-request'
 import { categoryIdForSlug, categoryTitle } from '../../../../lib/categories'
 import { client, siteName } from '../../../../lib/content-client'
 import { resolveCurrency } from '../../../../lib/currency'
@@ -206,8 +207,9 @@ export default async function ContentRoute({ params }: RouteProps) {
   // locale (ADR-0015).
   // Products any block references are resolved in one call before dispatch, so
   // the synchronous adapters can read them straight off the context (ADR-0027).
+  const audiences = await getAudiences()
   const [products, links] = await Promise.all([
-    resolveProducts(page, registry, locale),
+    resolveProducts(page, registry, locale, audiences),
     resolveLinks(page, locale),
   ])
 
@@ -216,6 +218,7 @@ export default async function ContentRoute({ params }: RouteProps) {
     localeBasePath: await siteBasePath(locale),
     productSource: productSourceName,
     locale: locale.code,
+    audiences,
     products,
     links,
   })

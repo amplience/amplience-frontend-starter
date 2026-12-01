@@ -65,10 +65,11 @@ const SCHEMA = {
   localizedValue: 'http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value',
 }
 
-// Locales emitted for localized fields. First is the default; the Delivery API
-// wildcard fallback (ADR-0015) covers any locale not listed. Docs are authored
-// in English only for now, so both entries carry the same value.
-const LOCALES = ['en-US', 'en-GB']
+// Locales emitted for localized fields. Docs are authored in English only, and
+// the Delivery API wildcard fallback (ADR-0015) serves this value to every other
+// locale. Each extra locale repeats the whole markdown body, which counts against
+// the 200 KB content item limit.
+const LOCALES = ['en-US']
 
 // ---------------------------------------------------------------------------
 // Small helpers

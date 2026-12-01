@@ -23,6 +23,7 @@ import type {
   SchemaURI,
 } from '@amplience/frontend-starter-types'
 
+import { AUDIENCE_CONTENT_SCHEMA } from './audience-content'
 import { renderContent } from './dispatch'
 import { LOCALE_CONTENT_SCHEMA } from './locale-content'
 
@@ -663,5 +664,59 @@ describe('renderContent — Locale-based Content', () => {
   it('still fails loudly for an unresolved link inside the selected variant', () => {
     const stub = { id: 'x', contentType: 'test/y', _meta: { schema: CONTENT_LINK_SCHEMA } }
     expect(inLocale([wrapper([stub])], 'en-GB')).toContain('not resolved')
+  })
+})
+
+describe('renderContent — Audience-based Content', () => {
+  // Resolved by the same splice as Locale-based Content (ADR-0029), so these
+  // cover what differs: selection by the visitor's audiences, at any depth.
+  const edge = (label: string) => node(EDGE_SCHEMA, { label }, `id-${label}`)
+  const span = (label: string, tier: string) =>
+    `<span data-bare="false" data-tier="${tier}">${label}</span>`
+  const wrapper = (defaultContent: unknown[], ...overrides: [string[], unknown[]][]) =>
+    node(AUDIENCE_CONTENT_SCHEMA, {
+      defaultContent,
+      audienceOverrides: overrides.map(([audiences, content]) => ({ audiences, content })),
+    })
+  const asAudiences = (content: unknown, audiences?: readonly string[]) =>
+    renderToStaticMarkup(
+      <>
+        {renderContent(content, makeRegistry(), {
+          locale: 'en-GB',
+          ...(audiences !== undefined && { audiences }),
+        })}
+      </>,
+    )
+
+  const tree = [wrapper([edge('default')], [['vip'], [edge('vip')]]), edge('after')]
+
+  it('renders the default content for a visitor with no audience, without a warning', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    expect(asAudiences(tree)).toBe(span('default', 'lazy') + span('after', 'lazy'))
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it("renders the override for one of the visitor's audiences in place of the default", () => {
+    expect(asAudiences(tree, ['returning', 'vip'])).toBe(
+      span('vip', 'lazy') + span('after', 'lazy'),
+    )
+  })
+
+  it('resolves a wrapper handed over as the root of the tree', () => {
+    expect(asAudiences(tree[0], ['vip'])).toBe(span('vip', 'lazy'))
+  })
+
+  it('carries the audiences into a container, as pages and slots hold wrappers', () => {
+    const slot = node(BOX_SCHEMA, {
+      name: 'slot',
+      items: [
+        wrapper(
+          [node(LEAF_SCHEMA, { label: 'default' })],
+          [['vip'], [node(LEAF_SCHEMA, { label: 'vip' })]],
+        ),
+      ],
+    })
+    const page = node(BOX_SCHEMA, { name: 'page', items: [slot] })
+    expect(asAudiences(page, ['vip'])).toContain('<span data-bare="true">vip</span>')
   })
 })

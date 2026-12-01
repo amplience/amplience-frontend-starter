@@ -158,3 +158,33 @@ describe('redirect and rewrite targets stay on this origin', () => {
     expect(new URL(header).pathname).not.toContain('//')
   })
 })
+
+describe('audience param (ADR-0029)', () => {
+  const setCookie = (path: string, init?: { headers?: Record<string, string> }) =>
+    run(path, init).headers.get('set-cookie') ?? ''
+  // The cookie header the page itself will see, as forwarded to the route.
+  const forwardedCookie = (path: string, init?: { headers?: Record<string, string> }) =>
+    run(path, init).headers.get('x-middleware-request-cookie')
+
+  it('sets the audiences cookie from ?audience= and forwards it to this render', () => {
+    expect(setCookie('/about?audience=VIP,new-customer')).toContain(
+      'afs-audiences=vip%2Cnew-customer',
+    )
+    expect(setCookie('/about?audience=vip')).toContain('HttpOnly')
+    expect(forwardedCookie('/about?audience=vip')).toContain('afs-audiences=vip')
+  })
+
+  it('still routes the page as usual', () => {
+    expect(rewrittenPath('/about?audience=vip')).toBe('/en-us/about')
+  })
+
+  it('clears the cookie for an empty ?audience=', () => {
+    const init = { headers: { cookie: 'afs-audiences=vip' } }
+    expect(setCookie('/about?audience=', init)).toContain('afs-audiences=;')
+    expect(forwardedCookie('/about?audience=', init) ?? '').not.toContain('afs-audiences')
+  })
+
+  it('leaves the cookie alone when there is no ?audience=', () => {
+    expect(setCookie('/about', { headers: { cookie: 'afs-audiences=vip' } })).toBe('')
+  })
+})

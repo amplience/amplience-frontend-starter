@@ -12,10 +12,6 @@
         {
           "locale": "en-US",
           "value": "Storybook"
-        },
-        {
-          "locale": "en-GB",
-          "value": "Storybook"
         }
       ],
       "_meta": {
@@ -26,10 +22,6 @@
       "values": [
         {
           "locale": "en-US",
-          "value": "The shared component library has its own Storybook for browsing or building components in isolation from the app."
-        },
-        {
-          "locale": "en-GB",
           "value": "The shared component library has its own Storybook for browsing or building components in isolation from the app."
         }
       ],
@@ -47,10 +39,6 @@
           "values": [
             {
               "locale": "en-US",
-              "value": "← Documentation"
-            },
-            {
-              "locale": "en-GB",
               "value": "← Documentation"
             }
           ],

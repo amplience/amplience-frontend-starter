@@ -12,10 +12,6 @@
         {
           "locale": "en-US",
           "value": "Runbook — seeding an Amplience hub"
-        },
-        {
-          "locale": "en-GB",
-          "value": "Runbook — seeding an Amplience hub"
         }
       ],
       "_meta": {
@@ -26,10 +22,6 @@
       "values": [
         {
           "locale": "en-US",
-          "value": "How a fresh Amplience CMS hub comes to carry the Amplience Frontend Starter content model and starter content. Everything the hub needs lives in this repo — settings, schemas, content types and extensions in `packages/hub-management/`, starter content in `packages/content/fixtures/` (the same files the mock client serves, so the hub and local dev never drift)."
-        },
-        {
-          "locale": "en-GB",
           "value": "How a fresh Amplience CMS hub comes to carry the Amplience Frontend Starter content model and starter content. Everything the hub needs lives in this repo — settings, schemas, content types and extensions in `packages/hub-management/`, starter content in `packages/content/fixtures/` (the same files the mock client serves, so the hub and local dev never drift)."
         }
       ],
@@ -47,10 +39,6 @@
           "values": [
             {
               "locale": "en-US",
-              "value": "← Documentation"
-            },
-            {
-              "locale": "en-GB",
               "value": "← Documentation"
             }
           ],

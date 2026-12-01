@@ -26,6 +26,7 @@ import { notFound } from 'next/navigation'
 import { ProductDetailPage } from '@amplience/frontend-starter-components/product-detail-page'
 import { isContentClientError } from '@amplience/frontend-starter-content'
 
+import { getAudiences } from '../../../../../lib/audiences-request'
 import { resolveCurrency } from '../../../../../lib/currency'
 import { localeForSlug, publicPath } from '../../../../../lib/locales'
 import { siteBasePath } from '../../../../../lib/preview-request'
@@ -86,6 +87,7 @@ export default async function ProductRoute({ params }: RouteProps) {
     return <ContentUnavailableCard error={product} resource={`product:${slug}`} />
   }
 
+  const audiences = await getAudiences()
   // The editorial slots render through the recursive renderer, the same path a
   // page's slots take. `loadPriority: 'lcp'` is spent by ProductDetailPage on the
   // gallery's lead image — its registry entry declares `consumesLoadPriority`,
@@ -98,7 +100,8 @@ export default async function ProductRoute({ params }: RouteProps) {
           localeBasePath: await siteBasePath(locale),
           productSource: productSourceName,
           locale: locale.code,
-          products: await resolveProducts(product.content, registry, locale),
+          audiences,
+          products: await resolveProducts(product.content, registry, locale, audiences),
           links: await resolveLinks(product.content, locale),
         })
 

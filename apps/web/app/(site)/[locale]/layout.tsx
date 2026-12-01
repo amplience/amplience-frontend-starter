@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 
+import { getAudiences } from '../../../lib/audiences-request'
 import { addChildCategories } from '../../../lib/child-categories'
 import { client, siteName } from '../../../lib/content-client'
 import { localeForSlug } from '../../../lib/locales'
@@ -51,6 +52,7 @@ export default async function SiteLayout({
   const ctx = {
     localeBasePath: await siteBasePath(locale),
     locale: locale.code,
+    audiences: await getAudiences(),
     links: await resolveLinks(fetched, locale),
   }
   const header =

@@ -92,6 +92,13 @@ export type Environment = {
    * commercetools when the hub has commercetools settings, else the CMS.
    */
   mainPim?: ProductSourceName
+  /**
+   * The hub's main audience source: which picker Audience-based Content's
+   * audiences get (ADR-0029). Same values as a site's AUDIENCE_SOURCE. Absent
+   * is the CMS (typed keys) — commercetools also needs `view_customer_groups`
+   * on the hub's API client, so it is never inferred.
+   */
+  mainAudienceSource?: ProductSourceName
   /** Registers the Multi-PIM Product Carousel content type (demo hubs). */
   multiPimDemo?: boolean
   /** Optional single group the hub is listed under; absent = ungrouped. */
@@ -100,7 +107,7 @@ export type Environment = {
   icon?: string
 }
 
-/** A product source — a site's PRODUCT_SOURCE, and a hub's main PIM. */
+/** A product or audience source — a site's PRODUCT_SOURCE / AUDIENCE_SOURCE, and a hub's main ones. */
 export type ProductSourceName = 'cms' | 'commercetools'
 
 export type CommercetoolsSettings = {

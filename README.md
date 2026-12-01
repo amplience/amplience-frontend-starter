@@ -2,12 +2,7 @@
 
 An open-source frontend accelerator for Amplience.
 
-> [!NOTE] Status: Lightweight MVP
-> This is a lightweight performant accelerator to get you started. Please fork and build upon this.
->
-> NB: If you are internal staff and want to demo more advanced features, they might be available on [Quadratic](https://github.com/amplience/quadratic), our older private (but more feature-rich) demo frontend.
->
-> Eventually Amplience Frontend Starter will expand to reach feature parity with the older Quadratic codebase, but in the meantime you can still run the original for the features not yet migrated.
+A ready-made Next.js "head" for Amplience's headless CMS. Pages, navigation, layouts and brand styling are all driven from content, rendered by a recursive component engine, so publishing in Amplience is all it takes to change the site. Download it to demo Amplience to stakeholders without building a frontend first, or fork it as a lean, production-minded starting point for your own Amplience build.
 
 ## Prerequisites
 
