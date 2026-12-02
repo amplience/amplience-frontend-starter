@@ -123,6 +123,20 @@ type Props = {
 }
 
 // ---------------------------------------------------------------------------
+// WORKAROUND: empty pushes from the new Amplience UI
+//
+// The unified app's content form can push a body that is only
+// `{ _meta: { deliveryId } }` (no schema, no fields) before the form has loaded,
+// then the real model a moment later. Rendering it flashes a SchemaUnknown card,
+// so it is ignored. Remove this guard once the host stops sending empty pushes.
+// ---------------------------------------------------------------------------
+
+const isEmptyHostPush = (content: unknown): boolean => {
+  const meta = (content as { _meta?: { schema?: unknown } } | null | undefined)?._meta
+  return meta !== undefined && typeof meta.schema !== 'string'
+}
+
+// ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
 
@@ -178,6 +192,7 @@ export function VisualizationClient({
         // when a new model arrives before the previous one finishes painting.
         const unsubscribeForm = sdk.form.changed(
           ({ content }) => {
+            if (isEmptyHostPush(content)) return // WORKAROUND — see isEmptyHostPush
             startTransition(() => {
               setLiveModel(content)
             })
