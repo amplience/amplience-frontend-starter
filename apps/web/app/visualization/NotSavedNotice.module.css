@@ -1,0 +1,32 @@
+/* Tooling chrome, deliberately off-brand so it never reads as part of the site. */
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  color: #1a1a1a;
+}
+
+.card {
+  max-width: 360px;
+  padding: 24px 28px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.message {
+  margin: 0;
+  color: #555;
+}

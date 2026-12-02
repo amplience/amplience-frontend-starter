@@ -73,6 +73,7 @@ import {
 import { hasAudienceContent } from '../../src/renderer/audience-content'
 import { AudiencePicker } from './AudiencePicker'
 import { CustomCssVisualization } from './CustomCssVisualization'
+import { NotSavedNotice } from './NotSavedNotice'
 import { VisualizationClient } from './VisualizationClient'
 
 export const dynamic = 'force-dynamic'
@@ -105,6 +106,9 @@ const DELIVERY_ID_CHARS = new Set('0123456789abcdef-')
 /** Delivery IDs are UUIDs — 36 chars of hex and dashes. Set lookup, no patterns. */
 const isDeliveryId = (value: string): boolean =>
   value.length === 36 && [...value.toLowerCase()].every((char) => DELIVERY_ID_CHARS.has(char))
+
+/** The unified app's temporary id for an item that has never been saved (`draft:<nanoid>`). */
+const isUnsavedDraftId = (value: string): boolean => value.startsWith('draft:')
 
 /** Reject repeated params; return the single value or undefined. */
 const single = (value: string | string[] | undefined): string | undefined =>
@@ -158,6 +162,8 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
       `The vse parameter must be a bare virtual-staging hostname ending in ${VSE_SUFFIX}.`,
     )
   }
+  // Nothing to fetch until the item is saved — say so rather than reporting a misconfigured URL.
+  if (isUnsavedDraftId(contentId)) return <NotSavedNotice />
   if (!isDeliveryId(contentId)) {
     return misconfigured(
       'The content parameter must be a delivery ID (UUID) — Amplience fills it from {{content.sys.id}}.',
