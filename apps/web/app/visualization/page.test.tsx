@@ -181,6 +181,21 @@ describe('Visualization — parameter validation', () => {
   })
 })
 
+describe('Visualization — unsaved items', () => {
+  it('asks the editor to save, rather than reporting a misconfigured URL', async () => {
+    const markup = await render({ vse: VSE, content: 'draft:V1StGXR8_Z5jdHi6B-myT' })
+    expect(markup).toContain('data-visualization-not-saved')
+    expect(markup).toContain('Save this content')
+    expect(markup).not.toContain('visualization-misconfigured')
+    expect(sdkConfigs).toHaveLength(0)
+  })
+
+  it('still validates the vse param first', async () => {
+    const markup = await render({ vse: 'evil.example.com', content: 'draft:V1StGXR8_Z5jdHi6B-myT' })
+    expect(markup).toContain('visualization-misconfigured')
+  })
+})
+
 describe('Visualization — content failures stay loud', () => {
   it('renders the ContentUnavailable card for an unknown id', async () => {
     const markup = await render({ vse: VSE, content: '00000000-0000-4000-8000-000000000000' })
