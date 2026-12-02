@@ -301,6 +301,35 @@ describe('VisualizationClient — live updates', () => {
     )
   })
 
+  // WORKAROUND test — remove alongside isEmptyHostPush in VisualizationClient.tsx.
+  it('ignores an empty push from the host and keeps the last good model', async () => {
+    const sdk = makeMockSdk()
+    mockInit.mockResolvedValue(sdk)
+
+    render(<VisualizationClient initialModel={HERO_MODEL} />)
+    await waitFor(() => {
+      expect(sdk.form.changed).toHaveBeenCalledOnce()
+    })
+
+    // What the unified app pushes before its form has loaded.
+    act(() => {
+      sdk._fire({ content: { _meta: { deliveryId: HERO_MODEL._meta.deliveryId } } })
+    })
+
+    expect(document.querySelector('[data-renderer-failure]')).toBeNull()
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
+      'Build composable sites.',
+    )
+
+    // The real model that follows still renders.
+    act(() => {
+      sdk._fire(UPDATED_HERO_SDK_MODEL)
+    })
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
+      'Updated title from live form.',
+    )
+  })
+
   it('renders a stub failure card for an unresolvable cross-item reference', async () => {
     const sdk = makeMockSdk()
     mockInit.mockResolvedValue(sdk)
