@@ -150,23 +150,11 @@
       "minimum": 1
     },
     "slots": {
-      "title": "Slots",
-      "description": "Ordered slots composing the article body — same pattern as Page.",
+      "title": "Content",
+      "description": "Slots and blocks composing the article body, in order — same pattern as Page.",
       "type": "array",
       "items": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
-          },
-          {
-            "properties": {
-              "contentType": {
-                "enum": ["https://quadratic.amplience.com/v2/slots/slot"]
-              }
-            }
-          }
-        ]
+        "$ref": "https://quadratic.amplience.com/v2/partials/content-blocks"
       }
     },
     "description": {

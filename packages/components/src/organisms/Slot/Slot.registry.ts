@@ -15,6 +15,10 @@ export type SlotSchema = {
  * Registry entry for the slot schema. A container entry: `getChildren` hands
  * the slot's `components` back to the renderer, which renders them
  * recursively and passes the result in as `children`.
+ *
+ * A slot adds no layout, so it passes its parent's layout cues straight
+ * through: blocks in a slot inside a grid or columns render as that
+ * container's own children would.
  */
 export const slotRegistryEntry: ComponentRegistryEntry<SlotSchema, SlotProps> = {
   component: Slot,
@@ -24,4 +28,8 @@ export const slotRegistryEntry: ComponentRegistryEntry<SlotSchema, SlotProps> = 
     return props
   },
   getChildren: (schema) => schema.components ?? [],
+  childContextFromSchema: (_schema, ctx) => ({
+    ...(ctx.bare !== undefined && { bare: ctx.bare }),
+    ...(ctx.slotSizes !== undefined && { slotSizes: ctx.slotSizes }),
+  }),
 }

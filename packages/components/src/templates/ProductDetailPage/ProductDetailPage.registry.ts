@@ -44,6 +44,7 @@ export type ProductSchema = {
   readonly brand?: string
   readonly categories?: readonly string[]
   readonly tags?: readonly string[]
+  /** Slots and blocks, in order. Named before blocks were allowed here. */
   readonly slots?: readonly unknown[]
 }
 

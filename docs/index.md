@@ -26,7 +26,7 @@ It's a composable, flexible Next.js frontend designed to demonstrate the full po
 
 ### The recursive component engine
 
-Pages are content. A page item references slots, slots reference components, and components can nest other components. The renderer walks that tree recursively, dispatching each item on its `_meta.schema` to a registered component — so editors compose pages freely and the frontend keeps up, with no route-per-template code.
+Pages are content. A page item references slots and components, slots group components for reuse, and components can nest other components and slots. The renderer walks that tree recursively, dispatching each item on its `_meta.schema` to a registered component — so editors compose pages freely and the frontend keeps up, with no route-per-template code.
 
 ### Content-driven architecture
 

@@ -223,23 +223,11 @@
       }
     },
     "slots": {
-      "title": "Slots",
-      "description": "Ordered slots composing editorial content below the product detail — same pattern as Page and Blog Article. Optional: a product with none renders just its commerce fields.",
+      "title": "Content",
+      "description": "Slots and blocks composing editorial content below the product detail, in order — same pattern as Page and Blog Article. Optional: a product with none renders just its commerce fields.",
       "type": "array",
       "items": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
-          },
-          {
-            "properties": {
-              "contentType": {
-                "enum": ["https://quadratic.amplience.com/v2/slots/slot"]
-              }
-            }
-          }
-        ]
+        "$ref": "https://quadratic.amplience.com/v2/partials/content-blocks"
       }
     },
     "prices": {

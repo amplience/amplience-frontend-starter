@@ -35,9 +35,9 @@ export type PageRobots = {
 }
 
 /**
- * The page delivery body — an ordered list of slots plus page-level
- * metadata. The metadata fields feed the document `<head>` via
- * `pageMetadataFromSchema`; the template renders only the slots.
+ * The page delivery body — an ordered list of slots and blocks plus
+ * page-level metadata. The metadata fields feed the document `<head>` via
+ * `pageMetadataFromSchema`; the template renders only the slots and blocks.
  */
 export type PageSchema = {
   readonly _meta: unknown
@@ -58,6 +58,7 @@ export type PageSchema = {
   readonly canonicalUrl?: string
   /** Robots directives. Absent means indexable and followable. */
   readonly robots?: PageRobots
+  /** Slots and blocks, in order. Named before blocks were allowed here. */
   readonly slots?: readonly unknown[]
 }
 
