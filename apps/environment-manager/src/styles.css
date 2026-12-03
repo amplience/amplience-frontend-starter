@@ -1276,6 +1276,7 @@ body {
 }
 
 /* Thumbnail checkbox in the site edit row. */
+.site-row .site-row__visualizer,
 .site-row .site-row__thumbnail {
   gap: 0.4rem;
   min-height: var(--target-sm);
@@ -1289,6 +1290,12 @@ body {
 .site-row__label {
   font-weight: 500;
   white-space: nowrap;
+}
+
+/* Sites left out of content-type visualizations. */
+.site-row__label--no-visualizer,
+.site-card__label--no-visualizer {
+  color: var(--color-text-muted);
 }
 
 .site-row__url {

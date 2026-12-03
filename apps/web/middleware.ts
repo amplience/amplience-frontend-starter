@@ -46,7 +46,18 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { AUDIENCE_COOKIE, AUDIENCE_PARAM, parseAudiences } from './lib/audiences'
 import { canonicalLocaleSlug, defaultLocale } from './lib/locales'
 import { isVseHost, PREVIEW_HEADER, PREVIEW_SEGMENT, previewBasePath } from './lib/preview'
+import { HOMEPAGE_DELIVERY_KEY } from './lib/routing'
 import { sameOriginUrl } from './lib/same-origin'
+
+/**
+ * Inside a preview, a bare locale target (`/en-us`) names the homepage
+ * outright: on Vercel a rewrite onto an empty `[[...slug]]` re-reads params
+ * from the original `/preview/<host>` URL and 404s.
+ */
+const previewTarget = (base: string, target: string): string => {
+  if (base === '' || target.split('/').filter(Boolean).length !== 1) return target
+  return `${target.endsWith('/') ? target : `${target}/`}${HOMEPAGE_DELIVERY_KEY}`
+}
 
 /**
  * Route `path` (the site path, after any preview prefix) to its `[locale]`
@@ -75,19 +86,27 @@ const routeLocale = (
         // ADR-0015 308 (Option 1, once the SAST open-redirect finding can be
         // dismissed), replace the return below with:
         //   return NextResponse.redirect(sameOriginUrl(request, `${base}${segments.join('/')}`), 308)
-        return NextResponse.rewrite(sameOriginUrl(request, segments.join('/')), {
-          request: { headers },
-        })
+        return NextResponse.rewrite(
+          sameOriginUrl(request, previewTarget(base, segments.join('/'))),
+          {
+            request: { headers },
+          },
+        )
       }
       if (base === '') return NextResponse.next({ request: { headers } })
-      return NextResponse.rewrite(sameOriginUrl(request, path), { request: { headers } })
+      return NextResponse.rewrite(sameOriginUrl(request, previewTarget(base, path)), {
+        request: { headers },
+      })
     }
   }
 
   // Unprefixed — rewrite to the default locale so `[locale]` is populated.
   // The suffix is the original path (empty at the root, so `/` → `/en-gb`).
   headers.set('x-locale', defaultLocale.slug)
-  const target = sameOriginUrl(request, `/${defaultLocale.slug}${path === '/' ? '' : path}`)
+  const target = sameOriginUrl(
+    request,
+    previewTarget(base, `/${defaultLocale.slug}${path === '/' ? '' : path}`),
+  )
   return NextResponse.rewrite(target, { request: { headers } })
 }
 

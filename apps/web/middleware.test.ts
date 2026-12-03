@@ -103,7 +103,9 @@ describe('preview routing', () => {
     run(path, init).headers.get('x-middleware-request-x-preview-vse')
 
   it.each([
-    [`/preview/${HOST}`, '/en-us'],
+    [`/preview/${HOST}`, '/en-us/homepage'],
+    [`/preview/${HOST}/en-us`, '/en-us/homepage'],
+    [`/preview/${HOST}/EN-US`, '/en-us/homepage'],
     [`/preview/${HOST}/about`, '/en-us/about'],
     [`/preview/${HOST}/en-us/about`, '/en-us/about'],
     [`/preview/${HOST}/blog/hello`, '/en-us/blog/hello'],

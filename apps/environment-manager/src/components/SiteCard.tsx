@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { api } from '../api.js'
-import { thumbnailIndex, withoutThumbnail } from '../site-order.js'
+import { inVisualizer, thumbnailIndex, withoutThumbnail } from '../site-order.js'
 import type { Config, Environment, WebApp } from '../types.js'
 
 type Props = {
@@ -90,7 +90,8 @@ export function SiteCard({ env, site, index, environments, onUpdate }: Props) {
   const isVercel = site.vercelProjectName !== undefined && site.vercelProjectName !== ''
   const movePending = target !== env.name
   // Only worth marking when there's a choice between sites.
-  const isThumbnail = env.webApps.length > 1 && thumbnailIndex(env.webApps) === index
+  const isThumbnail =
+    env.webApps.filter(inVisualizer).length > 1 && thumbnailIndex(env.webApps) === index
   const targetEnvObj = environments.find((e) => e.name === target)
   const targetLabel = targetEnvObj === undefined ? target : targetEnvObj.label || targetEnvObj.name
   // Brand and site name become build-time env vars (NEXT_PUBLIC_BRAND, SITE_NAME),
@@ -247,7 +248,12 @@ export function SiteCard({ env, site, index, environments, onUpdate }: Props) {
           }
         >
           <GlobeIcon thumbnail={isThumbnail} />
-          <span className="site-card__label">{siteDisplayLabel(site, hubLabel)}</span>
+          <span
+            className={`site-card__label${inVisualizer(site) ? '' : ' site-card__label--no-visualizer'}`}
+            title={inVisualizer(site) ? undefined : 'Not used in the visualizer'}
+          >
+            {siteDisplayLabel(site, hubLabel)}
+          </span>
         </div>
         {!editing && (
           <button

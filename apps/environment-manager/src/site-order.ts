@@ -9,14 +9,25 @@ export function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
   return next
 }
 
+/** Whether the site takes part in visualizations. Mirrors `inVisualizer` in visualizations.mjs. */
+export function inVisualizer(site: WebApp): boolean {
+  return site.visualization !== false
+}
+
 /**
  * Index of the hub's thumbnail site — card thumbnails and the default
- * visualization: the flagged site, else the first (-1 with no sites).
- * Mirrors `thumbnailSite` in hub-management's visualizations.mjs.
+ * visualization: among sites in the visualizer, the flagged one, else the
+ * first (-1 with none). Mirrors `thumbnailSite` in visualizations.mjs.
  */
 export function thumbnailIndex(webApps: readonly WebApp[]): number {
-  const flagged = webApps.findIndex((site) => site.thumbnail)
-  return flagged === -1 && webApps.length > 0 ? 0 : flagged
+  const flagged = webApps.findIndex((site) => site.thumbnail && inVisualizer(site))
+  return flagged === -1 ? webApps.findIndex(inVisualizer) : flagged
+}
+
+/** The site opted in or out of the visualizer; opting out drops its thumbnail flag too. */
+export function withVisualizer(site: WebApp, on: boolean): WebApp {
+  const { visualization: _visualization, ...rest } = site
+  return on ? rest : { ...withoutThumbnail(rest), visualization: false }
 }
 
 /** The site without its thumbnail flag. */

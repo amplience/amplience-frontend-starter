@@ -794,6 +794,10 @@ The product and category pickers are the eComm Toolkit extension for the hub's m
 
 [`partials/section-header`](../packages/hub-management/content-type-schemas/schemas/partials_section-header.json) — the optional `title`, `subtitle` and `description` rendered above a block's content, all [localized strings](#localisation). Grouped as one object definition, so the fields stay together in the editor and the delivered object spreads straight into the [`SectionHeader`](https://quadratic-lite-components.vercel.app/?path=/docs/molecules-sectionheader--docs) molecule.
 
+### SEO
+
+[`partials/seo`](../packages/hub-management/content-type-schemas/schemas/partials_seo.json) — the SEO fields shared by every type that owns a URL ([Page](#page), [Blog Article](#blog-article) and [Product](#product)): `title`, `description`, `keywords`, the `social` card, `canonicalUrl` and the `robots` flags, as listed on [Page](#page). Each field is referenced on its own at the body root rather than as one grouped object, so a type can override a single field's title or description, and existing content keeps its shape.
+
 ### Carousel Options
 
 [`partials/carousel-options`](../packages/hub-management/content-type-schemas/schemas/partials_carousel-options.json) — the `Carousel` molecule's presentation contract: `slides-per-view` (with `slides-per-view-mobile`, `-tablet` and `-desktop` variants that add the breakpoint's label, help text and default of 1.2, 3 and 4 slides), `gap`, `scroll-step` (`slide` \| `page`), `show-arrows`, `show-dots`, `show-scrollbar`, `drag-to-scroll`. Each definition carries its own label, help text and default, so a block only adds an override where it differs. Held separately because more than one content type renders through the same molecule (ADR-0020), so a new option is one edit rather than several.

@@ -11,7 +11,14 @@ import {
 } from '../content-rows.js'
 import { hubBrands } from '../hub-brands.js'
 import { defaultBrandName, defaultSiteName } from '../site-defaults.js'
-import { moveItem, replaceSite, thumbnailIndex, withoutThumbnail } from '../site-order.js'
+import {
+  inVisualizer,
+  moveItem,
+  replaceSite,
+  thumbnailIndex,
+  withoutThumbnail,
+  withVisualizer,
+} from '../site-order.js'
 import type {
   Config,
   CreateVercelSiteInput,
@@ -417,14 +424,16 @@ export function EnvironmentCard({
     const brandChanged = (editWebAppForm.brand ?? '').trim() !== (original?.brand ?? '').trim()
     const nameChanged = (editWebAppForm.name ?? '').trim() !== (original?.name ?? '').trim()
     if (isVercelSite && (brandChanged || nameChanged)) {
-      // The redeploy carries the site's stored thumbnail flag, so save a change to it first.
+      // The redeploy carries the site's stored thumbnail/visualizer flags, so save a change to them first.
       if (
         original !== undefined &&
-        (editWebAppForm.thumbnail ?? false) !== (original.thumbnail ?? false)
+        ((editWebAppForm.thumbnail ?? false) !== (original.thumbnail ?? false) ||
+          inVisualizer(editWebAppForm) !== inVisualizer(original))
       ) {
+        const withFlag = withVisualizer(original, inVisualizer(editWebAppForm))
         const flagged = editWebAppForm.thumbnail
-          ? { ...original, thumbnail: true as const }
-          : withoutThumbnail(original)
+          ? { ...withFlag, thumbnail: true as const }
+          : withFlag
         onUpdate(
           await api.update(env.name, {
             ...env,
@@ -667,9 +676,19 @@ export function EnvironmentCard({
     vercelOp?.status !== 'running'
 
   // The site backing card thumbnails and the default visualization — only marked when there's a choice.
-  const thumbIdx = env.webApps.length > 1 ? thumbnailIndex(env.webApps) : -1
-  // With nothing flagged the first site is the thumbnail site by default, so there's nothing to untick.
-  const implicitThumb = !env.webApps.some((s) => s.thumbnail)
+  const thumbIdx = env.webApps.filter(inVisualizer).length > 1 ? thumbnailIndex(env.webApps) : -1
+
+  // The site being edited, judged against the list as it would be saved.
+  const editedSites =
+    editingWebAppIdx === null ? [] : replaceSite(env.webApps, editingWebAppIdx, editWebAppForm)
+  // The thumbnail is only a choice when another site is in the visualizer too.
+  const showEditThumbnail =
+    inVisualizer(editWebAppForm) &&
+    editedSites.some((s, j) => j !== editingWebAppIdx && inVisualizer(s))
+  // With nothing flagged the first visualizer site is the thumbnail site, so there's nothing to untick.
+  const editThumbnailImplicit =
+    !editedSites.some((s) => s.thumbnail && inVisualizer(s)) &&
+    thumbnailIndex(editedSites) === editingWebAppIdx
 
   function handleMoveSite(from: number, to: number) {
     if (to < 0 || to >= env.webApps.length || from === to) return
@@ -1537,24 +1556,38 @@ export function EnvironmentCard({
                         disabled={sitesBusy}
                       />
                     </label>
-                    {env.webApps.length > 1 && (
+                    <label
+                      className="site-row__visualizer"
+                      title="Applies on the next content-type sync."
+                    >
+                      <input
+                        type="checkbox"
+                        checked={inVisualizer(editWebAppForm)}
+                        onChange={(e) =>
+                          setEditWebAppForm((p) => withVisualizer(p, e.target.checked))
+                        }
+                        disabled={sitesBusy}
+                      />
+                      Use in visualizer
+                    </label>
+                    {showEditThumbnail && (
                       <label
                         className="site-row__thumbnail"
                         title={
-                          i === 0 && implicitThumb
+                          editThumbnailImplicit
                             ? 'The first site is used unless another is chosen. Applies on the next content-type sync.'
                             : 'Applies on the next content-type sync.'
                         }
                       >
                         <input
                           type="checkbox"
-                          checked={editWebAppForm.thumbnail === true || (i === 0 && implicitThumb)}
+                          checked={editWebAppForm.thumbnail === true || editThumbnailImplicit}
                           onChange={(e) =>
                             setEditWebAppForm((p) =>
                               e.target.checked ? { ...p, thumbnail: true } : withoutThumbnail(p),
                             )
                           }
-                          disabled={sitesBusy || (i === 0 && implicitThumb)}
+                          disabled={sitesBusy || editThumbnailImplicit}
                         />
                         Use for card thumbnails and as the default visualization
                       </label>
@@ -1631,11 +1664,13 @@ export function EnvironmentCard({
                     onMove={handleMoveSite}
                   >
                     <span
-                      className="site-row__label"
+                      className={`site-row__label${inVisualizer(site) ? '' : ' site-row__label--no-visualizer'}`}
                       title={
                         i === thumbIdx
                           ? 'Used for card thumbnails and as the default visualization'
-                          : undefined
+                          : inVisualizer(site)
+                            ? undefined
+                            : 'Not used in the visualizer'
                       }
                     >
                       {siteDisplayLabel(site)}

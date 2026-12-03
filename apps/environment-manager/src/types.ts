@@ -155,9 +155,15 @@ export type WebApp = {
   /**
    * Marks the hub's thumbnail site: content-type import points card thumbnails
    * at it and makes it the default visualization. At most one per hub; with
-   * none set, the first site plays that role.
+   * none set, the first site plays that role. Only sites in the visualizer
+   * count.
    */
   thumbnail?: true
+  /**
+   * `false` leaves the site out of content-type visualizations on sync, as if
+   * it weren't listed. Absent means it's included.
+   */
+  visualization?: false
 }
 
 export type DiscoveredRepo = {

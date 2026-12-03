@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
-import { moveItem, replaceSite, thumbnailIndex, withoutThumbnail } from './site-order.js'
+import {
+  moveItem,
+  replaceSite,
+  thumbnailIndex,
+  withoutThumbnail,
+  withVisualizer,
+} from './site-order.js'
 import type { WebApp } from './types.js'
 
 const site = (url: string, thumbnail = false): WebApp => ({
@@ -30,6 +36,23 @@ describe('thumbnailIndex', () => {
     expect(thumbnailIndex([site('a'), site('b', true)])).toBe(1)
     expect(thumbnailIndex([site('a'), site('b')])).toBe(0)
     expect(thumbnailIndex([])).toBe(-1)
+  })
+
+  it('skips sites out of the visualizer', () => {
+    const hidden = withVisualizer(site('a'), false)
+    expect(thumbnailIndex([hidden, site('b')])).toBe(1)
+    expect(thumbnailIndex([{ ...hidden, thumbnail: true }, site('b'), site('c', true)])).toBe(2)
+    expect(thumbnailIndex([hidden])).toBe(-1)
+  })
+})
+
+describe('withVisualizer', () => {
+  it('opts out with false and drops the thumbnail flag', () => {
+    expect(withVisualizer(site('a', true), false)).toEqual({ ...site('a'), visualization: false })
+  })
+
+  it('opts back in by dropping the key', () => {
+    expect('visualization' in withVisualizer(withVisualizer(site('a'), false), true)).toBe(false)
   })
 })
 
