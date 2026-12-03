@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://quadratic.amplience.com/v2/partials/content-blocks",
   "title": "Content Block",
-  "description": "A content-link to a renderable block — the union of block types the slot renderer accepts. Referenced by slots, columns, grid, and blog articles so the allowed set is maintained in one place. Locale-based and Audience-based Content are members too: they wrap other blocks and are resolved before rendering, so they never render themselves. Note that the carousel does NOT draw its slides from here: it has its own, narrower partials/carousel-items, because this union contains the carousel itself and a carousel nested inside a carousel puts two horizontal scroll containers in contention (ADR-0020).",
+  "description": "A content-link to a renderable block — the union of block types the slot renderer accepts. Referenced by slots, columns, grid, and blog articles so the allowed set is maintained in one place. Locale-based and Audience-based Content are members too: they wrap other blocks and are resolved before rendering, so they never render themselves. Slots are members too: a reusable group of blocks that adds no layout of its own, so its blocks sit in a grid, columns or page exactly as if placed there directly. Note that the carousel does NOT draw its slides from here: it has its own, narrower partials/carousel-items, because this union contains the carousel itself and a carousel nested inside a carousel puts two horizontal scroll containers in contention (ADR-0020).",
   "type": "object",
   "allOf": [
     {
@@ -23,7 +23,8 @@
             "https://quadratic.amplience.com/v2/content/media",
             "https://quadratic.amplience.com/v2/content/media-card",
             "https://quadratic.amplience.com/v2/content/product-carousel",
-            "https://quadratic.amplience.com/v2/content/multi-pim-product-carousel"
+            "https://quadratic.amplience.com/v2/content/multi-pim-product-carousel",
+            "https://quadratic.amplience.com/v2/slots/slot"
           ]
         }
       }

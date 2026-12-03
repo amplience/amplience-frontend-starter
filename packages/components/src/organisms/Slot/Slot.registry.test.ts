@@ -24,4 +24,16 @@ describe('slotRegistryEntry', () => {
   it('treats a slot with no components as empty', () => {
     expect(slotRegistryEntry.getChildren?.(anonymous)).toEqual([])
   })
+
+  it("passes a container's layout cues through to its children", () => {
+    const ctx = { bare: true, slotSizes: '50vw', locale: 'en-GB' }
+    expect(slotRegistryEntry.childContextFromSchema?.(named, ctx)).toEqual({
+      bare: true,
+      slotSizes: '50vw',
+    })
+  })
+
+  it('adds no layout cues of its own at page level', () => {
+    expect(slotRegistryEntry.childContextFromSchema?.(named, {})).toEqual({})
+  })
 })

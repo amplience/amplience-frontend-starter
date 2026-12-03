@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://quadratic.amplience.com/v2/content/page",
   "title": "Page",
-  "description": "A routable page — head metadata plus an ordered list of slots the renderer composes.",
+  "description": "A routable page — head metadata plus an ordered list of slots and blocks the renderer composes.",
   "allOf": [
     {
       "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/content"
@@ -101,23 +101,11 @@
       ]
     },
     "slots": {
-      "title": "Slots",
-      "description": "Ordered slots composing the page body.",
+      "title": "Content",
+      "description": "Slots and blocks composing the page body, in order.",
       "type": "array",
       "items": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
-          },
-          {
-            "properties": {
-              "contentType": {
-                "enum": ["https://quadratic.amplience.com/v2/slots/slot"]
-              }
-            }
-          }
-        ]
+        "$ref": "https://quadratic.amplience.com/v2/partials/content-blocks"
       }
     },
     "description": {

@@ -68,7 +68,7 @@ Each type's schema URI and repository are in its own section below. The icons ar
 
 ## Blocks
 
-Blocks are the renderable sections of a page. All eight are members of the [Content Block](#content-block) union, which is what [slots](#slot), [columns](#columns-block), [grids](#grid-block) and [blog articles](#blog-article) accept — so any block goes anywhere a block is allowed, and nesting is the editor's choice rather than a per-container list.
+Blocks are the renderable sections of a page. All eight are members of the [Content Block](#content-block) union, which is what [pages](#page), [blog articles](#blog-article), [products](#product), [slots](#slot), [columns](#columns-block) and [grids](#grid-block) accept — so any block goes anywhere a block is allowed, and nesting is the editor's choice rather than a per-container list.
 
 Four fields recur across blocks, and mean the same thing everywhere: `backgroundColor` ([palette](#colour)), `maxWidth` and `gutter` ([container](#container)), and `sectionHeader` ([section header](#section-header)).
 
@@ -286,16 +286,16 @@ Each site renders the list for its own `PRODUCT_SOURCE` and ignores the others, 
 
 ## Pages
 
-Routable content: head metadata plus an ordered list of [slots](#slot) the renderer composes. A URL maps to a delivery key, so launching a page is a publish rather than a deployment.
+Routable content: head metadata plus an ordered list of [slots](#slot) and [blocks](#blocks) the renderer composes. A URL maps to a delivery key, so launching a page is a publish rather than a deployment.
 
 ### Page
 
 ![Page icon](https://cdn.media.amplience.net/i/quadraticdemo/content_page?w=48)
 
-A routable page — head metadata plus an ordered list of slots the renderer composes.
+A routable page — head metadata plus an ordered list of slots and blocks the renderer composes.
 
 - **Schema** [`content/page`](../packages/hub-management/content-type-schemas/schemas/content_page.json) · **Repository** `content`
-- **Components** [`ContentPage`](../packages/components/src/templates/ContentPage) (template) → [`Slot`](#slot) per entry, then whatever each slot holds
+- **Components** [`ContentPage`](../packages/components/src/templates/ContentPage) (template) → each entry in order: a [`Slot`](#slot) (then whatever it holds) or a block
 - **Storybook** [Templates/ContentPage](https://quadratic-lite-components.vercel.app/?path=/docs/templates-contentpage--docs)
 
 | Field                                                  | Label         | Type                              | Req | Notes                                                                                |
@@ -306,17 +306,17 @@ A routable page — head metadata plus an ordered list of slots the renderer com
 | `social.title` / `social.description` / `social.image` | Social card   | string / string / [Media](#media) |     | Open Graph overrides. Unset fields fall back to the page's own title and description |
 | `canonicalUrl`                                         | Canonical URL | string                            |     | Rarely set — defaults to the page's own route path                                   |
 | `robots.noindex` / `robots.nofollow`                   | Robots        | boolean                           |     | Absent flags mean indexable and followable — editors opt out, never in               |
-| `slots`                                                | Slots         | Content link → [Slot](#slot)[]    |     | Ordered slots composing the page body                                                |
+| `slots`                                                | Content       | [Content Block](#content-block)[] |     | Slots and blocks composing the page body, in order                                   |
 | `_meta.deliveryKeys`                                   | Delivery keys | object                            |     | Variant keys namespaced by site: `{site}/{path}` (ADR-0014)                          |
 
 ### Blog Article
 
 ![Blog Article icon](https://cdn.media.amplience.net/i/quadraticdemo/content_blog-article?w=48)
 
-A blog article page — editorial metadata plus an ordered list of slots the renderer composes.
+A blog article page — editorial metadata plus an ordered list of slots and blocks the renderer composes.
 
 - **Schema** [`content/blog-article`](../packages/hub-management/content-type-schemas/schemas/content_blog-article.json) · **Repository** `content`
-- **Components** [`BlogArticlePage`](../packages/components/src/templates/BlogArticlePage) (template) → [`HeroBlock`](#hero-block), `Tags`, `Container`, `Icon`, then [`Slot`](#slot) per entry
+- **Components** [`BlogArticlePage`](../packages/components/src/templates/BlogArticlePage) (template) → [`HeroBlock`](#hero-block), `Tags`, `Container`, `Icon`, then each slot or block in order
 - **Storybook** — no story yet
 
 Shares the head-metadata shape with [Page](#page) (`title`, `description`, `keywords`, `social`, `canonicalUrl`, `robots`, `slots`, `_meta`), and adds:
@@ -336,10 +336,10 @@ Shares the head-metadata shape with [Page](#page) (`title`, `description`, `keyw
 
 ![Product icon](https://cdn.media.amplience.net/i/quadraticdemo/content_product?w=48)
 
-A product page — presentation-grade commerce fields plus optional slots for editorial content. Deliberately a brochure, not a catalogue: no variants, no inventory, no pricing rules. A field belongs here only if a real PIM would overwrite it; anything a PIM would have to be reconciled with — a category taxonomy, a variant graph, a product-type schema — does not (ADR-0018).
+A product page — presentation-grade commerce fields plus optional slots and blocks for editorial content. Deliberately a brochure, not a catalogue: no variants, no inventory, no pricing rules. A field belongs here only if a real PIM would overwrite it; anything a PIM would have to be reconciled with — a category taxonomy, a variant graph, a product-type schema — does not (ADR-0018).
 
 - **Schema** [`content/product`](../packages/hub-management/content-type-schemas/schemas/content_product.json) · **Repository** `content`, or a dedicated products repository when `AMPLIENCE_REPO_PRODUCTS` is set (see [Commands](commands.md))
-- **Components** [`ProductDetailPage`](../packages/components/src/templates/ProductDetailPage) (template) → `Price`, `AttributeList`, `Tags`, `ContentMedia` (or a `Carousel` gallery for several images), then [`Slot`](#slot) per entry. Listings use `ProductListingPage` → `ProductCard`
+- **Components** [`ProductDetailPage`](../packages/components/src/templates/ProductDetailPage) (template) → `Price`, `AttributeList`, `Tags`, `ContentMedia` (or a `Carousel` gallery for several images), then each slot or block in order. Listings use `ProductListingPage` → `ProductCard`
 - **Storybook** [Templates/ProductDetailPage](https://quadratic-lite-components.vercel.app/?path=/docs/templates-productdetailpage--docs)
 
 Only read when `PRODUCT_SOURCE` is `cms` (the default) — with `commercetools` the same pages render from the commerce project instead, and these items are ignored. See [Deploying › Products](deploying.md#products).
@@ -372,7 +372,7 @@ Shares the head-metadata shape with [Page](#page) (`title`, `keywords`, `social`
 
 ![Slot icon](https://cdn.media.amplience.net/i/quadraticdemo/slots_slot?w=48)
 
-An ordered list of component content the renderer recurses into. The join between a page and its blocks, and a DC slot rather than a content item — so the same page can carry different content per edition or variant.
+An ordered list of component content the renderer recurses into. A reusable group of blocks, and a DC slot rather than a content item — so the same page can carry different content per edition or variant. A slot adds no layout of its own: wherever it's placed (a page, another slot, a grid or columns), its blocks sit exactly as if they were placed there directly, so a slot of three cards in a grid fills three cells.
 
 - **Schema** [`slots/slot`](../packages/hub-management/content-type-schemas/schemas/slots_slot.json) · **Repository** `slots`
 - **Components** [`Slot`](../packages/components/src/organisms/Slot) (organism) — dispatches each child on its `_meta.schema`
@@ -804,7 +804,7 @@ The product and category pickers are the eComm Toolkit extension for the hub's m
 
 ### Content Block
 
-[`partials/content-blocks`](../packages/hub-management/content-type-schemas/schemas/partials_content-blocks.json) — a content link narrowed to the renderable [blocks](#blocks): [Announcement Bar](#announcement-bar), [Carousel](#carousel-block), [Columns](#columns-block), [Grid](#grid-block), [Hero](#hero-block), [Rich Text](#rich-text-block), [Media](#media-block), [Card](#card), [Product Carousel](#product-carousel-block) (and its opt-in [multi-PIM](#multi-pim-product-carousel-demo) variant) — and [Locale-based](#locale-based-content) and [Audience-based Content](#audience-based-content), which wrap other blocks rather than rendering anything themselves. Referenced by slots, columns, grids and blog articles, so the allowed set is maintained in one place.
+[`partials/content-blocks`](../packages/hub-management/content-type-schemas/schemas/partials_content-blocks.json) — a content link narrowed to the renderable [blocks](#blocks): [Announcement Bar](#announcement-bar), [Carousel](#carousel-block), [Columns](#columns-block), [Grid](#grid-block), [Hero](#hero-block), [Rich Text](#rich-text-block), [Media](#media-block), [Card](#card), [Product Carousel](#product-carousel-block) (and its opt-in [multi-PIM](#multi-pim-product-carousel-demo) variant) — plus [Locale-based](#locale-based-content) and [Audience-based Content](#audience-based-content), which wrap other blocks rather than rendering anything themselves, and [Slot](#slot), a reusable group of blocks. Referenced by pages, blog articles, products, slots, columns and grids, so the allowed set is maintained in one place.
 
 ### Carousel Item
 
