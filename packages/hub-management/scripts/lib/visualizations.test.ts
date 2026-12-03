@@ -29,6 +29,12 @@ describe('thumbnailSite', () => {
   it('is undefined for no sites', () => {
     expect(thumbnailSite([])).toBeUndefined()
   })
+
+  it('picks from the sites in the visualizer only', () => {
+    const hidden = { ...staging, visualization: false, thumbnail: true }
+    expect(thumbnailSite([hidden, prod])).toBe(prod)
+    expect(thumbnailSite([{ ...staging, visualization: false }])).toBeUndefined()
+  })
 })
 
 describe('withWebAppVisualizations', () => {
@@ -55,6 +61,25 @@ describe('withWebAppVisualizations', () => {
     expect(out.settings.visualizations.filter((v) => v.default).map((v) => v.label)).toEqual([
       'Web',
     ])
+  })
+
+  it('leaves out sites opted out of the visualizer, defaulting within the rest', () => {
+    const out = withWebAppVisualizations(contentType, [
+      { ...staging, visualization: false, thumbnail: true },
+      prod,
+    ])
+    expect(out.settings.cards?.[0]?.templatedUri).toMatch(/^https:\/\/example\.com\//)
+    expect(out.settings.visualizations.map((v) => [v.label, v.default])).toEqual([
+      ['Web', true],
+      ['Web (localhost)', false],
+      ['JSON', false],
+    ])
+  })
+
+  it('leaves a definition alone when every site is opted out', () => {
+    expect(withWebAppVisualizations(contentType, [{ ...prod, visualization: false }])).toEqual(
+      contentType,
+    )
   })
 
   it('gives Site Components types no card thumbnail', () => {

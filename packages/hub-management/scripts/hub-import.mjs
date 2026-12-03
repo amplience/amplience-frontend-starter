@@ -165,7 +165,7 @@ import {
   resolveTokens,
   stripFields,
 } from './lib/resolve-placeholders.mjs'
-import { thumbnailSite, withWebAppVisualizations } from './lib/visualizations.mjs'
+import { inVisualizer, thumbnailSite, withWebAppVisualizations } from './lib/visualizations.mjs'
 import {
   diffWebhooks,
   expandDefinition,
@@ -553,9 +553,12 @@ const importTypes = async () => {
   if (webApps.length > 0) {
     console.log(`\n→ Found ${webApps.length} additional web app(s) for hub "${hubName}":`)
     for (const site of webApps)
-      console.log(`  • ${site.label !== '' ? `Web (${site.label})` : 'Web'} — ${site.url}`)
+      console.log(
+        `  • ${site.label !== '' ? `Web (${site.label})` : 'Web'} — ${site.url}${inVisualizer(site) ? '' : ' (not in visualizer)'}`,
+      )
     const thumb = thumbnailSite(webApps)
-    console.log(`  Card thumbnails and default visualization: ${thumb.url}`)
+    if (thumb !== undefined)
+      console.log(`  Card thumbnails and default visualization: ${thumb.url}`)
   }
 
   const source = path.join(packageRoot, 'content-types')

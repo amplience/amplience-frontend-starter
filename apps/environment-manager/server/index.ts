@@ -100,6 +100,8 @@ type WebApp = {
   vercelScope?: string
   /** At most one per hub — see src/types.ts. */
   thumbnail?: true
+  /** `false` keeps the site out of visualizations — see src/types.ts. */
+  visualization?: false
 }
 
 type Environment = {
@@ -2054,6 +2056,7 @@ app.post('/api/environments/:name/vercel/redeploy-site', async (c) => {
         ...(site.vercelScope ? { vercelScope: site.vercelScope } : {}),
         // The thumbnail flag is per hub, so it stays only when the site does.
         ...(name === targetName && site.thumbnail ? { thumbnail: true as const } : {}),
+        ...(site.visualization === false ? { visualization: false as const } : {}),
       }
       if (name === targetName) {
         if (freshSource.webApps[index] === undefined) {

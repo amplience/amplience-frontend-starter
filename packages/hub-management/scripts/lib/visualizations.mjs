@@ -4,11 +4,18 @@
  */
 import { webAppLabel } from './preview-apps.mjs'
 
+/** Whether a site takes part in visualizations — opted out with `visualization: false`. */
+export const inVisualizer = (site) => site.visualization !== false
+
 /**
- * The site that backs card thumbnails: the one flagged `thumbnail`, else the
- * first. A hand-edited config with several flags resolves to the first of them.
+ * The site that backs card thumbnails, among the sites in the visualizer: the
+ * one flagged `thumbnail`, else the first. A hand-edited config with several
+ * flags resolves to the first of them.
  */
-export const thumbnailSite = (webApps) => webApps.find((site) => site.thumbnail) ?? webApps[0]
+export const thumbnailSite = (webApps) => {
+  const sites = webApps.filter(inVisualizer)
+  return sites.find((site) => site.thumbnail) ?? sites[0]
+}
 
 /**
  * A copy of a content-type definition with the hub's sites wired in: the
@@ -16,11 +23,12 @@ export const thumbnailSite = (webApps) => webApps.find((site) => site.thumbnail)
  * web, i.e. list `Web (localhost)` — one `Web (…)` visualization per site goes
  * just ahead of it, with the thumbnail site as the default. Site Components
  * types (repository `sitestructure`) aren't page content, so they get no card
- * thumbnail. With no sites, the definition is left as is. URLs are expected
- * without a trailing slash.
+ * thumbnail. Sites opted out of the visualizer are left out altogether. With no
+ * sites, the definition is left as is. URLs are expected without a trailing slash.
  */
-export const withWebAppVisualizations = (contentType, webApps) => {
+export const withWebAppVisualizations = (contentType, allWebApps) => {
   const data = JSON.parse(JSON.stringify(contentType))
+  const webApps = allWebApps.filter(inVisualizer)
   const thumb = thumbnailSite(webApps)
   if (thumb === undefined) return data
 
