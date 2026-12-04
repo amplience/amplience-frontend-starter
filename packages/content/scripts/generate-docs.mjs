@@ -20,8 +20,9 @@
  *
  *   The curated top-level pages (see UPDATE_ONLY) are the exception: their heroes
  *   are hand-authored and localized across every hub locale, so the generator
- *   never writes hero text for them — only the page's SEO fields and the
- *   markdown-block body, both of which are single-locale by nature (Markdown).
+ *   never writes hero text for them — only the markdown-block body and the
+ *   en-US value of the page's SEO title/description, leaving any hand-authored
+ *   translations of those in place.
  *
  *   It emits the standard page → slot → [hero, markdown-block] fixture quartet
  *   per doc, with deterministic IDs (stable across runs, so diffs stay clean),
@@ -80,6 +81,16 @@ const localized = (value) => ({
   values: LOCALES.map((locale) => ({ locale, value })),
   _meta: { schema: SCHEMA.localizedValue },
 })
+
+/**
+ * Refresh the generator-owned locales of a localized field, keeping the other
+ * locales — the hand-authored translations — as they are.
+ */
+const refreshLocalized = (field, value) => {
+  const fresh = localized(value)
+  const kept = (field?.values ?? []).filter((v) => !LOCALES.includes(v.locale))
+  return { ...fresh, values: [...fresh.values, ...kept] }
+}
 
 /** A content-link stub referencing another item by id. */
 const link = (id, contentType) => ({ id, contentType, _meta: { schema: SCHEMA.contentLink } })
@@ -275,8 +286,8 @@ const bySlug = new Map(docs.map((d) => [d.slug, d]))
 
 // A few top-level pages are curated fixtures, not fully generated: /docs (from
 // the repo README), /about (from docs/index.md) and /contributing. For these the
-// generator refreshes the page's SEO title/description and the markdown-block
-// body from the source file, and touches nothing else — the hero fixture is
+// generator refreshes the page's en-US SEO title/description and the
+// markdown-block body from the source file, and touches nothing else — the hero fixture is
 // hand-authored in full (text, design, media, colours, CTAs), as are the slot
 // wiring and IDs.
 //
@@ -363,15 +374,11 @@ const writeFixture = (relFromBase, obj, varName) => {
   fileCount++
 }
 
-/** Set a field when the value is truthy, otherwise remove it. */
-const patchText = (obj, key, value) => {
-  if (value) obj[key] = value
-  else delete obj[key]
-}
-
 /**
  * Refresh only the generator-owned text of a curated top-level page (see
- * UPDATE_ONLY): the page's SEO title/description, and the markdown-block body.
+ * UPDATE_ONLY): the en-US value of the page's SEO title/description (other
+ * locales are hand-translated, so en-GB is left to fall back to en-US rather
+ * than carry a copy that would go stale), and the markdown-block body.
  * The hero fixture is not touched at all — its localized copy is hand-authored —
  * and neither are IDs or slot wiring. These files are loaded by the mock loader
  * directly (not via the generated manifest), so they're written here but never
@@ -385,8 +392,9 @@ const updateTopLevel = ({ page, markdown }, title, description, body) => {
     writeFileSync(abs, `${JSON.stringify(json, null, 2)}\n`)
   }
   patch(page, (j) => {
-    j.body.title = title
-    patchText(j.body, 'description', description)
+    j.body.title = refreshLocalized(j.body.title, title)
+    if (description) j.body.description = refreshLocalized(j.body.description, description)
+    else delete j.body.description
   })
   patch(markdown, (j) => {
     j.body.content = localized(body)
@@ -482,8 +490,8 @@ for (const doc of docs) {
         schema: SCHEMA.page,
         deliveryKeys: { values: [{ value: `frontend-starter/${slug}` }] },
       },
-      title,
-      ...(description ? { description } : {}),
+      title: localized(title),
+      ...(description ? { description: localized(description) } : {}),
       slots: [link(slotId, SCHEMA.slot)],
     },
   }

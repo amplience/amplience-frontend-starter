@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "10327c6e-cd33-5bc6-98a9-708ee0ff90bb"
     },
-    "label": "Shopping",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Shopping"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Shopping"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Compras"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Shopping"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Einkaufen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Shopping"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/shopping" },
     "children": [
       {

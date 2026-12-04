@@ -12,7 +12,37 @@
         "position": "ggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Find a store",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Find a store"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Find a store"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Buscar una tienda"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Trouver un magasin"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Filiale finden"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Trova un negozio"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/stores" },
     "icon": "map-pin",
     "visibility": "mobileOnly"

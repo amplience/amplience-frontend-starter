@@ -13,9 +13,91 @@
         ]
       }
     },
-    "title": "Documentation",
-    "description": "Helpful information for installing & using Amplience Frontend Starter",
-    "keywords": ["documentation", "frontend starter", "amplience", "getting started"],
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Documentation"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Documentación"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Documentation"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Dokumentation"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Documentazione"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Helpful information for installing & using Amplience Frontend Starter"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Información útil para instalar y usar Amplience Frontend Starter"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Informations utiles pour installer et utiliser Amplience Frontend Starter"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Hilfreiche Informationen zur Installation und Nutzung von Amplience Frontend Starter"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Informazioni utili per installare e usare Amplience Frontend Starter"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "keywords": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": ["documentation", "frontend starter", "amplience", "getting started"]
+        },
+        {
+          "locale": "en-GB",
+          "value": ["documentation", "frontend starter", "amplience", "getting started"]
+        },
+        {
+          "locale": "es-ES",
+          "value": ["documentación", "frontend starter", "amplience", "primeros pasos"]
+        },
+        {
+          "locale": "fr-FR",
+          "value": ["documentation", "frontend starter", "amplience", "démarrage"]
+        },
+        {
+          "locale": "de-DE",
+          "value": ["Dokumentation", "frontend starter", "amplience", "Erste Schritte"]
+        },
+        {
+          "locale": "it-IT",
+          "value": ["documentazione", "frontend starter", "amplience", "per iniziare"]
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "social": {
       "image": {
         "image": {

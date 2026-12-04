@@ -65,8 +65,15 @@ export type ContentClient = {
    * static hierarchy manifest; the SDK implementation (QL-129) will use the
    * dc-delivery-sdk-js Filter API.
    *
+   * `opts.locale` resolves field-level localization (e.g. item labels) the
+   * same way as `getByKey`, but client-side after assembly — the SDK's
+   * hierarchy request can't carry a locale.
+   *
    * Throws `ContentClientError({ kind: 'not-found' })` if no hierarchy matches
    * the given root key.
    */
-  getHierarchy<T = unknown>(rootKey: string): Promise<ContentItem<T>>
+  getHierarchy<T = unknown>(
+    rootKey: string,
+    opts?: Pick<ContentRequestOptions, 'locale'>,
+  ): Promise<ContentItem<T>>
 }

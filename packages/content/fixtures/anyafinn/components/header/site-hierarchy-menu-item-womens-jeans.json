@@ -12,7 +12,37 @@
         "position": "ggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Jeans",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Jeans"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Jeans"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Vaqueros"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Jeans"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Jeans"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Jeans"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "women-clothing-jeans" }
   }
 }

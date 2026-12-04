@@ -29,8 +29,9 @@
 import { ContentClient as DcContentClient } from 'dc-delivery-sdk-js'
 import type { HierarchyContentItem } from 'dc-delivery-sdk-js'
 
+import { resolveLocalized } from '../localized'
 import type { ContentClient } from '../port'
-import type { ContentItem, ContentRequestOptions } from '../types'
+import type { ContentBody, ContentItem, ContentRequestOptions } from '../types'
 import { ContentClientError } from '../types'
 
 /** The SDK constructor's config union — used to borrow member types. */
@@ -227,7 +228,10 @@ export const makeSdkContentClient = (config: SdkContentClientConfig): ContentCli
       return results
     },
 
-    getHierarchy: async <T = unknown>(rootKey: string): Promise<ContentItem<T>> => {
+    getHierarchy: async <T = unknown>(
+      rootKey: string,
+      opts?: Pick<ContentRequestOptions, 'locale'>,
+    ): Promise<ContentItem<T>> => {
       // Use the SDK's Hierarchy API to fetch the full tree in one request.
       // `sortKey: 'default'` honours the `trait:sortable` position-based order
       // configured on both HierarchyMenu and HierarchyMenuItem schemas, so the
@@ -258,7 +262,13 @@ export const makeSdkContentClient = (config: SdkContentClientConfig): ContentCli
           : { ...body, children: assembledChildren }
       }
 
-      return assemble(tree, true) as ContentItem<T>
+      // Resolved here, not sent upstream: dc-delivery-sdk-js@1.4.0's public
+      // hierarchy request has no `locale`, so passing one would be dropped.
+      const assembled = assemble(tree, true) as ContentBody
+      const locale = opts?.locale ?? config.locale
+      return (
+        locale !== undefined ? resolveLocalized(assembled, locale) : assembled
+      ) as ContentItem<T>
     },
   }
 }

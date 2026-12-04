@@ -12,7 +12,37 @@
         "position": "gggggggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Contributing",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Contributing"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Contributing"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Contribuir"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Contribuer"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Mitwirken"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Contribuire"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

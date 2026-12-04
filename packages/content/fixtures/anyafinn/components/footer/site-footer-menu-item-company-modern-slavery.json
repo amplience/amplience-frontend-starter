@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "4c2f2316-4f03-5e37-a10b-d84948bb77db"
     },
-    "label": "Modern slavery",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Modern slavery"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Modern slavery"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Esclavitud moderna"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Esclavage moderne"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Moderne Sklaverei"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Schiavitù moderna"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/company/modern-slavery" }
   }
 }

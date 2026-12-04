@@ -12,7 +12,37 @@
         "position": "O~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Getting started",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Getting started"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Getting started"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Primeros pasos"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Démarrage"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Erste Schritte"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Per iniziare"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

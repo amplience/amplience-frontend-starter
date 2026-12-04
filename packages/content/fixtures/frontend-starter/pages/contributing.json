@@ -13,8 +13,60 @@
         ]
       }
     },
-    "title": "Contributing Guide",
-    "description": "Thank you for your interest in contributing to this project.",
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Contributing Guide"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Guía de contribución"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Guide de contribution"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Leitfaden für Mitwirkende"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Guida per i contributori"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Thank you for your interest in contributing to this project."
+        },
+        {
+          "locale": "es-ES",
+          "value": "Gracias por tu interés en contribuir a este proyecto."
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Merci de l'intérêt que vous portez à ce projet."
+        },
+        {
+          "locale": "de-DE",
+          "value": "Vielen Dank für Ihr Interesse, zu diesem Projekt beizutragen."
+        },
+        {
+          "locale": "it-IT",
+          "value": "Grazie per il tuo interesse a contribuire a questo progetto."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "slots": [
       {
         "id": "0f8e9a05-ef39-5542-99b3-5fe4850ad19f",

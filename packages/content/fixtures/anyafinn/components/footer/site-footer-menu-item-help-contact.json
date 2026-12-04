@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "8781780b-1a09-58e4-ac22-fecbbb6af568"
     },
-    "label": "Contact us",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Contact us"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Contact us"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Contacto"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Nous contacter"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Kontakt"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Contattaci"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/help/contact" }
   }
 }

@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "3f3ffa62-f355-56bc-8ede-37f0b1dfc406"
     },
-    "label": "Returns & refunds",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Returns & refunds"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Returns & refunds"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Devoluciones y reembolsos"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Retours et remboursements"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Rücksendungen & Erstattungen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Resi e rimborsi"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/delivery/returns" }
   }
 }

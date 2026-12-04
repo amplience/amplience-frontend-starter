@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "8b7e19d2-09d9-57e7-802f-1fe77ca49a94"
     },
-    "label": "Company",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Company"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Company"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Empresa"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Entreprise"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Unternehmen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Azienda"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/company" },
     "children": [
       {

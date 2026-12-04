@@ -298,16 +298,16 @@ A routable page — head metadata plus an ordered list of slots and blocks the r
 - **Components** [`ContentPage`](../packages/components/src/templates/ContentPage) (template) → each entry in order: a [`Slot`](#slot) (then whatever it holds) or a block
 - **Storybook** [Templates/ContentPage](https://quadratic-lite-components.vercel.app/?path=/docs/templates-contentpage--docs)
 
-| Field                                                  | Label         | Type                              | Req | Notes                                                                                |
-| ------------------------------------------------------ | ------------- | --------------------------------- | --- | ------------------------------------------------------------------------------------ |
-| `title`                                                | Title         | string                            |     | Document title — `<title>` and SEO                                                   |
-| `description`                                          | Description   | string                            |     | Meta description — search snippets and social previews                               |
-| `keywords`                                             | Keywords      | string[]                          |     | Low SEO weight today, but cheap to carry                                             |
-| `social.title` / `social.description` / `social.image` | Social card   | string / string / [Media](#media) |     | Open Graph overrides. Unset fields fall back to the page's own title and description |
-| `canonicalUrl`                                         | Canonical URL | string                            |     | Rarely set — defaults to the page's own route path                                   |
-| `robots.noindex` / `robots.nofollow`                   | Robots        | boolean                           |     | Absent flags mean indexable and followable — editors opt out, never in               |
-| `slots`                                                | Content       | [Content Block](#content-block)[] |     | Slots and blocks composing the page body, in order                                   |
-| `_meta.deliveryKeys`                                   | Delivery keys | object                            |     | Variant keys namespaced by site: `{site}/{path}` (ADR-0014)                          |
+| Field                                                  | Label         | Type                                                                                    | Req | Notes                                                                                |
+| ------------------------------------------------------ | ------------- | --------------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------------------------ |
+| `title`                                                | Title         | [Localized string](#localisation)                                                       |     | Document title — `<title>` and SEO                                                   |
+| `description`                                          | Description   | [Localized string](#localisation)                                                       |     | Meta description — search snippets and social previews                               |
+| `keywords`                                             | Keywords      | [Localized](#localisation) string[]                                                     |     | Low SEO weight today, but cheap to carry                                             |
+| `social.title` / `social.description` / `social.image` | Social card   | [Localized string](#localisation) / [Localized string](#localisation) / [Media](#media) |     | Open Graph overrides. Unset fields fall back to the page's own title and description |
+| `canonicalUrl`                                         | Canonical URL | string                                                                                  |     | Rarely set — defaults to the page's own route path                                   |
+| `robots.noindex` / `robots.nofollow`                   | Robots        | boolean                                                                                 |     | Absent flags mean indexable and followable — editors opt out, never in               |
+| `slots`                                                | Content       | [Content Block](#content-block)[]                                                       |     | Slots and blocks composing the page body, in order                                   |
+| `_meta.deliveryKeys`                                   | Delivery keys | object                                                                                  |     | Variant keys namespaced by site: `{site}/{path}` (ADR-0014)                          |
 
 ### Blog Article
 
@@ -564,14 +564,14 @@ A single item in a navigation menu — with an optional link and optional child 
 - **Components** [`MenuItem`](../packages/components/src/molecules/MenuItem) (molecule) → `Link`, `Icon`
 - **Storybook** — no story yet
 
-| Field                 | Label                                | Type                          | Req | Notes                                                                                                                                                                       |
-| --------------------- | ------------------------------------ | ----------------------------- | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`               | Label                                | string                        | ✅  | Display text                                                                                                                                                                |
-| `link`                | Link                                 | [Link](#link)                 |     | Omit for parent-only items                                                                                                                                                  |
-| `showChildCategories` | Show child categories as child items | boolean                       |     | Only for category links. Lists the category's child categories (with products) ahead of `children`. Needs a source with a category tree — commercetools, not the CMS source |
-| `icon`                | Icon                                 | [Icon name](#icon)            |     | Shown alongside the label                                                                                                                                                   |
-| `visibility`          | Visibility                           | `mobileOnly` \| `desktopOnly` |     | Unset shows at all breakpoints                                                                                                                                              |
-| `children`            | Child items                          | Content link → Menu Item[]    |     | Nested items                                                                                                                                                                |
+| Field                 | Label                                | Type                              | Req | Notes                                                                                                                                                                       |
+| --------------------- | ------------------------------------ | --------------------------------- | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`               | Label                                | [Localized string](#localisation) | ✅  | Display text                                                                                                                                                                |
+| `link`                | Link                                 | [Link](#link)                     |     | Omit for parent-only items                                                                                                                                                  |
+| `showChildCategories` | Show child categories as child items | boolean                           |     | Only for category links. Lists the category's child categories (with products) ahead of `children`. Needs a source with a category tree — commercetools, not the CMS source |
+| `icon`                | Icon                                 | [Icon name](#icon)                |     | Shown alongside the label                                                                                                                                                   |
+| `visibility`          | Visibility                           | `mobileOnly` \| `desktopOnly`     |     | Unset shows at all breakpoints                                                                                                                                              |
+| `children`            | Child items                          | Content link → Menu Item[]        |     | Nested items                                                                                                                                                                |
 
 ### Hierarchy Menu
 
@@ -601,13 +601,13 @@ A single node in a Hierarchy Menu. Child items are managed by DC's hierarchy tre
 - **Components** [`MenuItem`](../packages/components/src/molecules/MenuItem) (molecule, shared with [Menu Item](#menu-item)) → `Link`, `Icon`
 - **Storybook** — no story yet
 
-| Field                 | Label                                | Type                          | Req | Notes                                                                                                                                                                                |
-| --------------------- | ------------------------------------ | ----------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `label`               | Label                                | string                        | ✅  |                                                                                                                                                                                      |
-| `link`                | Link                                 | [Link](#link)                 |     | Omit for parent-only category labels                                                                                                                                                 |
-| `showChildCategories` | Show child categories as child items | boolean                       |     | Only for category links. Lists the category's child categories (with products) ahead of the tree's children. Needs a source with a category tree — commercetools, not the CMS source |
-| `icon`                | Icon                                 | [Icon name](#icon)            |     |                                                                                                                                                                                      |
-| `visibility`          | Visibility                           | `mobileOnly` \| `desktopOnly` |     |                                                                                                                                                                                      |
+| Field                 | Label                                | Type                              | Req | Notes                                                                                                                                                                                |
+| --------------------- | ------------------------------------ | --------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `label`               | Label                                | [Localized string](#localisation) | ✅  |                                                                                                                                                                                      |
+| `link`                | Link                                 | [Link](#link)                     |     | Omit for parent-only category labels                                                                                                                                                 |
+| `showChildCategories` | Show child categories as child items | boolean                           |     | Only for category links. Lists the category's child categories (with products) ahead of the tree's children. Needs a source with a category tree — commercetools, not the CMS source |
+| `icon`                | Icon                                 | [Icon name](#icon)                |     |                                                                                                                                                                                      |
+| `visibility`          | Visibility                           | `mobileOnly` \| `desktopOnly`     |     |                                                                                                                                                                                      |
 
 ### Logo
 

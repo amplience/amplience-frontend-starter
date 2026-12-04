@@ -12,7 +12,37 @@
         "position": "gO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Storybook",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Storybook"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Storybook"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Storybook"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Storybook"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Storybook"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Storybook"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

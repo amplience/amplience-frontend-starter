@@ -12,7 +12,37 @@
         "position": "gggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "My account",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "My account"
+        },
+        {
+          "locale": "en-GB",
+          "value": "My account"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Mi cuenta"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Mon compte"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Mein Konto"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Il mio account"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/account" },
     "icon": "user",
     "visibility": "mobileOnly"

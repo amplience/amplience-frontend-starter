@@ -401,6 +401,21 @@ describe('getHierarchy', () => {
     })
   })
 
+  it('resolves a requested locale after assembly, matching the mock', async () => {
+    // The SDK's hierarchy request can't carry a locale, so the adapter
+    // resolves the assembled tree itself.
+    const key = 'frontend-starter/site/hierarchy-menu-main'
+    const locale = 'de-DE,en-US,*'
+    const fromSdk = await makeClient().getHierarchy<Record<string, unknown>>(key, { locale })
+    const fromMock = await makeMockContentClient().getHierarchy<Record<string, unknown>>(key, {
+      locale,
+    })
+
+    const { deliveryKeys: _dropped, ...mockMeta } = fromMock._meta as Record<string, unknown>
+    expect(fromSdk).toEqual({ ...fromMock, _meta: mockMeta })
+    expect(JSON.stringify(fromSdk)).not.toContain('localized-value')
+  })
+
   it('nests the root under `items` and descendants under `children`', async () => {
     const menu = await makeClient().getHierarchy<{
       items: { children?: unknown[] }[]

@@ -12,7 +12,37 @@
         "position": "ggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Blog",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Blog"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Blog"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Blog"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Blog"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Blog"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Blog"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/blog" }
   }
 }

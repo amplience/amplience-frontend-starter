@@ -69,7 +69,8 @@ export const client: ContentClient = {
     (await active()).getById<T>(id, opts),
   listBySchema: async <T>(schemaId: string, opts?: Pick<ContentRequestOptions, 'locale'>) =>
     (await active()).listBySchema<T>(schemaId, opts),
-  getHierarchy: async <T>(rootKey: string) => (await active()).getHierarchy<T>(rootKey),
+  getHierarchy: async <T>(rootKey: string, opts?: Pick<ContentRequestOptions, 'locale'>) =>
+    (await active()).getHierarchy<T>(rootKey, opts),
 }
 
 /**

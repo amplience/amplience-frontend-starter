@@ -12,7 +12,37 @@
         "position": "gggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Shoes",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Shoes"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Shoes"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Zapatos"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Chaussures"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Schuhe"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Scarpe"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "men-shoes" }
   }
 }

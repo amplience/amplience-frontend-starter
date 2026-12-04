@@ -12,7 +12,37 @@
         "position": "ggggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Theming",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Theming"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Theming"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Temas"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Thématisation"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Themes"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Temi"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

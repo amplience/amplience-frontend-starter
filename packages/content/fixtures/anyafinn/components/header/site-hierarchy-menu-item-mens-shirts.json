@@ -12,7 +12,37 @@
         "position": "ggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Shirts",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Shirts"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Shirts"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Camisas"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Chemises"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Hemden"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Camicie"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "men-clothing-shirts" }
   }
 }

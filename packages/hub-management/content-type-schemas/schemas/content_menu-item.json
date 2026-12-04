@@ -11,9 +11,10 @@
   "type": "object",
   "properties": {
     "label": {
-      "type": "string",
-      "title": "Label",
-      "description": "Display text for this menu item."
+      "allOf": [
+        { "$ref": "http://bigcontent.io/cms/schema/v1/localization#/definitions/localized-string" },
+        { "title": "Label", "description": "Display text for this menu item." }
+      ]
     },
     "link": {
       "allOf": [

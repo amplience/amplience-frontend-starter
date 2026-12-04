@@ -42,6 +42,9 @@ export const makeFailingContentClient = (
       _schemaId: string,
       _opts?: Pick<ContentRequestOptions, 'locale'>,
     ): Promise<readonly ContentItem<T>[]> => fail(),
-    getHierarchy: <T = unknown>(_rootKey: string): Promise<ContentItem<T>> => fail(),
+    getHierarchy: <T = unknown>(
+      _rootKey: string,
+      _opts?: Pick<ContentRequestOptions, 'locale'>,
+    ): Promise<ContentItem<T>> => fail(),
   }
 }

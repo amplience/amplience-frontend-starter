@@ -13,8 +13,68 @@
         ]
       }
     },
-    "title": "Home",
-    "description": "Content coming soon.",
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Home"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Home"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Inicio"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Accueil"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Startseite"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Home"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Content coming soon."
+        },
+        {
+          "locale": "en-GB",
+          "value": "Content coming soon."
+        },
+        {
+          "locale": "es-ES",
+          "value": "Contenido próximamente."
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Contenu à venir."
+        },
+        {
+          "locale": "de-DE",
+          "value": "Inhalte folgen in Kürze."
+        },
+        {
+          "locale": "it-IT",
+          "value": "Contenuti in arrivo."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "robots": {
       "nofollow": false,
       "noindex": false

@@ -73,7 +73,7 @@
     "title": {
       "allOf": [
         {
-          "$ref": "https://quadratic.amplience.com/v2/partials/seo#/definitions/title"
+          "$ref": "https://quadratic.amplience.com/v2/partials/seo#/definitions/localized-title"
         },
         {
           "description": "Document title — <title> and SEO."
@@ -83,7 +83,7 @@
     "social": {
       "allOf": [
         {
-          "$ref": "https://quadratic.amplience.com/v2/partials/seo#/definitions/social"
+          "$ref": "https://quadratic.amplience.com/v2/partials/seo#/definitions/localized-social"
         },
         {
           "description": "Open Graph overrides. Unset fields fall back to the page's own title and description."
@@ -111,14 +111,14 @@
     "description": {
       "allOf": [
         {
-          "$ref": "https://quadratic.amplience.com/v2/partials/seo#/definitions/description"
+          "$ref": "https://quadratic.amplience.com/v2/partials/seo#/definitions/localized-description"
         }
       ]
     },
     "keywords": {
       "allOf": [
         {
-          "$ref": "https://quadratic.amplience.com/v2/partials/seo#/definitions/keywords"
+          "$ref": "https://quadratic.amplience.com/v2/partials/seo#/definitions/localized-keywords"
         }
       ]
     },

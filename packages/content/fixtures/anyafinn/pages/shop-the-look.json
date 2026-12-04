@@ -13,9 +13,99 @@
         ]
       }
     },
-    "title": "Shop the look — Anya Finn",
-    "description": "Three ways to wear the season, styled end to end.",
-    "keywords": ["anya finn", "shop the look", "styling"],
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Shop the look — Anya Finn"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Shop the look — Anya Finn"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Compra el look — Anya Finn"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Shoppez le look — Anya Finn"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Den Look shoppen — Anya Finn"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Acquista il look — Anya Finn"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Three ways to wear the season, styled end to end."
+        },
+        {
+          "locale": "en-GB",
+          "value": "Three ways to wear the season, styled end to end."
+        },
+        {
+          "locale": "es-ES",
+          "value": "Tres formas de llevar la temporada, con estilo de pies a cabeza."
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Trois façons de porter la saison, stylées de la tête aux pieds."
+        },
+        {
+          "locale": "de-DE",
+          "value": "Drei Arten, die Saison zu tragen – von Kopf bis Fuß gestylt."
+        },
+        {
+          "locale": "it-IT",
+          "value": "Tre modi di indossare la stagione, con uno styling completo."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "keywords": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": ["anya finn", "shop the look", "styling"]
+        },
+        {
+          "locale": "en-GB",
+          "value": ["anya finn", "shop the look", "styling"]
+        },
+        {
+          "locale": "es-ES",
+          "value": ["anya finn", "compra el look", "estilismo"]
+        },
+        {
+          "locale": "fr-FR",
+          "value": ["anya finn", "shoppez le look", "stylisme"]
+        },
+        {
+          "locale": "de-DE",
+          "value": ["anya finn", "Look shoppen", "Styling"]
+        },
+        {
+          "locale": "it-IT",
+          "value": ["anya finn", "acquista il look", "styling"]
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "robots": {
       "nofollow": false,
       "noindex": false

@@ -79,7 +79,7 @@ type HierarchyMenuStub = {
    * the context has to be handed across the boundary explicitly.
    */
   readonly localeBasePath?: string
-  /** Active locale code, for resolving the tree's page and product links. */
+  /** Active locale code, for resolving the tree's labels, page and product links. */
   readonly locale?: string
   readonly [key: string]: unknown
 }
@@ -95,7 +95,10 @@ export async function HierarchyMenuServer(props: HierarchyMenuStub) {
   const locale = locales.find((l) => l.code === props.locale) ?? defaultLocale
   let assembled: unknown
   try {
-    assembled = await addChildCategories(await client.getHierarchy(rootKey), locale)
+    assembled = await addChildCategories(
+      await client.getHierarchy(rootKey, { locale: locale.delivery }),
+      locale,
+    )
   } catch {
     // `getHierarchy` rejects if the key doesn't exist or the fetch fails.
     // Degrade silently — a broken nav should not crash every page.

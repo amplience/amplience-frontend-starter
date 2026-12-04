@@ -13,12 +13,162 @@
         ]
       }
     },
-    "title": "Anya Finn — Autumn / Winter 2026",
-    "description": "Leather, lambswool and everything you reach for when the light goes early.",
-    "keywords": ["anya finn", "fashion", "autumn winter 2026"],
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Anya Finn — Autumn / Winter 2026"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Anya Finn — Autumn / Winter 2026"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Anya Finn — Otoño / Invierno 2026"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Anya Finn — Automne / Hiver 2026"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Anya Finn — Herbst / Winter 2026"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Anya Finn — Autunno / Inverno 2026"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Leather, lambswool and everything you reach for when the light goes early."
+        },
+        {
+          "locale": "en-GB",
+          "value": "Leather, lambswool and everything you reach for when the light goes early."
+        },
+        {
+          "locale": "es-ES",
+          "value": "Cuero, lana de cordero y todo lo que buscas cuando oscurece temprano."
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Cuir, laine d'agneau et tout ce que l'on attrape quand la nuit tombe tôt."
+        },
+        {
+          "locale": "de-DE",
+          "value": "Leder, Lammwolle und all die Lieblingsteile, nach denen wir greifen, wenn es früh dunkel wird."
+        },
+        {
+          "locale": "it-IT",
+          "value": "Pelle, lana d'agnello e tutto ciò che cerchi quando fa buio presto."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "keywords": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": ["anya finn", "fashion", "autumn winter 2026"]
+        },
+        {
+          "locale": "en-GB",
+          "value": ["anya finn", "fashion", "autumn winter 2026"]
+        },
+        {
+          "locale": "es-ES",
+          "value": ["anya finn", "moda", "otoño invierno 2026"]
+        },
+        {
+          "locale": "fr-FR",
+          "value": ["anya finn", "mode", "automne hiver 2026"]
+        },
+        {
+          "locale": "de-DE",
+          "value": ["anya finn", "Mode", "Herbst Winter 2026"]
+        },
+        {
+          "locale": "it-IT",
+          "value": ["anya finn", "moda", "autunno inverno 2026"]
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "social": {
-      "title": "Anya Finn — Autumn / Winter 2026",
-      "description": "Layers for the long way round.",
+      "title": {
+        "values": [
+          {
+            "locale": "en-US",
+            "value": "Anya Finn — Autumn / Winter 2026"
+          },
+          {
+            "locale": "en-GB",
+            "value": "Anya Finn — Autumn / Winter 2026"
+          },
+          {
+            "locale": "es-ES",
+            "value": "Anya Finn — Otoño / Invierno 2026"
+          },
+          {
+            "locale": "fr-FR",
+            "value": "Anya Finn — Automne / Hiver 2026"
+          },
+          {
+            "locale": "de-DE",
+            "value": "Anya Finn — Herbst / Winter 2026"
+          },
+          {
+            "locale": "it-IT",
+            "value": "Anya Finn — Autunno / Inverno 2026"
+          }
+        ],
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+        }
+      },
+      "description": {
+        "values": [
+          {
+            "locale": "en-US",
+            "value": "Layers for the long way round."
+          },
+          {
+            "locale": "en-GB",
+            "value": "Layers for the long way round."
+          },
+          {
+            "locale": "es-ES",
+            "value": "Capas para el camino largo."
+          },
+          {
+            "locale": "fr-FR",
+            "value": "Des couches pour le chemin des écoliers."
+          },
+          {
+            "locale": "de-DE",
+            "value": "Lagenlooks für schöne Herbstspaziergänge."
+          },
+          {
+            "locale": "it-IT",
+            "value": "Strati per la strada più lunga."
+          }
+        ],
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+        }
+      },
       "image": {
         "mediaType": "ManualImage",
         "image": {

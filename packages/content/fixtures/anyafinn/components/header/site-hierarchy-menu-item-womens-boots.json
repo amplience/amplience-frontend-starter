@@ -12,7 +12,37 @@
         "position": "gggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Boots",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Boots"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Boots"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Botas"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Bottes"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Stiefel"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Stivali"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "women-shoes-boots" }
   }
 }

@@ -32,6 +32,7 @@ vi.mock('../../lib/content-client', () => ({
 
 // Import after the mock is registered.
 const { HierarchyMenuServer } = await import('./HierarchyMenuServer')
+const { defaultLocale } = await import('../../lib/locales')
 
 /** A two-level assembled nav: one top item with one child, both linked. */
 const assembledNav = {
@@ -94,6 +95,14 @@ describe('HierarchyMenuServer', () => {
     const out = await renderServer(stub('/fr-fr'))
     expect(getByIdMock).toHaveBeenCalledWith('page-1')
     expect(out).toContain('href="/fr-fr/about"')
+  })
+
+  it('fetches the tree in the delivery locale, so item labels arrive localized', async () => {
+    getHierarchyMock.mockResolvedValue(assembledNav)
+    await renderServer(stub(''))
+    expect(getHierarchyMock).toHaveBeenCalledWith('test/site/nav', {
+      locale: defaultLocale.delivery,
+    })
   })
 
   it('renders nothing when the stub carries no delivery key', async () => {

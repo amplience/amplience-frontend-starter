@@ -13,12 +13,162 @@
         ]
       }
     },
-    "title": "Welcome to Amplience Frontend Starter",
-    "description": "A clean starting point for an Amplience-backed site.",
-    "keywords": ["amplience", "accelerator", "next.js", "composable content"],
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Welcome to Amplience Frontend Starter"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Welcome to Amplience Frontend Starter"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Bienvenido a Amplience Frontend Starter"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Bienvenue sur Amplience Frontend Starter"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Willkommen bei Amplience Frontend Starter"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Benvenuto in Amplience Frontend Starter"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "A clean starting point for an Amplience-backed site."
+        },
+        {
+          "locale": "en-GB",
+          "value": "A clean starting point for an Amplience-backed site."
+        },
+        {
+          "locale": "es-ES",
+          "value": "Un punto de partida limpio para un sitio basado en Amplience."
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Un point de départ épuré pour un site propulsé par Amplience."
+        },
+        {
+          "locale": "de-DE",
+          "value": "Ein sauberer Ausgangspunkt für eine Website auf Basis von Amplience."
+        },
+        {
+          "locale": "it-IT",
+          "value": "Un punto di partenza pulito per un sito basato su Amplience."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "keywords": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": ["amplience", "accelerator", "next.js", "composable content"]
+        },
+        {
+          "locale": "en-GB",
+          "value": ["amplience", "accelerator", "next.js", "composable content"]
+        },
+        {
+          "locale": "es-ES",
+          "value": ["amplience", "acelerador", "next.js", "contenido componible"]
+        },
+        {
+          "locale": "fr-FR",
+          "value": ["amplience", "accélérateur", "next.js", "contenu composable"]
+        },
+        {
+          "locale": "de-DE",
+          "value": ["amplience", "Accelerator", "next.js", "Composable Content"]
+        },
+        {
+          "locale": "it-IT",
+          "value": ["amplience", "acceleratore", "next.js", "contenuti componibili"]
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "social": {
-      "title": "Amplience Frontend Starter — composable sites without the boilerplate",
-      "description": "An open-source Amplience accelerator: recursive renderer, atomic component library, automation CLI.",
+      "title": {
+        "values": [
+          {
+            "locale": "en-US",
+            "value": "Amplience Frontend Starter — composable sites without the boilerplate"
+          },
+          {
+            "locale": "en-GB",
+            "value": "Amplience Frontend Starter — composable sites without the boilerplate"
+          },
+          {
+            "locale": "es-ES",
+            "value": "Amplience Frontend Starter — sitios componibles sin código repetitivo"
+          },
+          {
+            "locale": "fr-FR",
+            "value": "Amplience Frontend Starter — des sites composables sans code répétitif"
+          },
+          {
+            "locale": "de-DE",
+            "value": "Amplience Frontend Starter — Composable Sites ohne Boilerplate"
+          },
+          {
+            "locale": "it-IT",
+            "value": "Amplience Frontend Starter — siti componibili senza codice ripetitivo"
+          }
+        ],
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+        }
+      },
+      "description": {
+        "values": [
+          {
+            "locale": "en-US",
+            "value": "An open-source Amplience accelerator: recursive renderer, atomic component library, automation CLI."
+          },
+          {
+            "locale": "en-GB",
+            "value": "An open-source Amplience accelerator: recursive renderer, atomic component library, automation CLI."
+          },
+          {
+            "locale": "es-ES",
+            "value": "Un acelerador de Amplience de código abierto: renderizador recursivo, biblioteca de componentes atómicos y CLI de automatización."
+          },
+          {
+            "locale": "fr-FR",
+            "value": "Un accélérateur Amplience open source : moteur de rendu récursif, bibliothèque de composants atomiques, CLI d'automatisation."
+          },
+          {
+            "locale": "de-DE",
+            "value": "Ein Open-Source-Accelerator für Amplience: rekursiver Renderer, atomare Komponentenbibliothek, Automatisierungs-CLI."
+          },
+          {
+            "locale": "it-IT",
+            "value": "Un acceleratore Amplience open source: renderer ricorsivo, libreria di componenti atomici, CLI di automazione."
+          }
+        ],
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+        }
+      },
       "image": {
         "mediaType": "ManualImage",
         "image": {

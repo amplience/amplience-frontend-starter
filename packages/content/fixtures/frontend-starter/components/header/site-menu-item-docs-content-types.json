@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "da4be63c-9a1b-5945-bb51-afe8064c7917"
     },
-    "label": "Content types",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Content types"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Content types"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Tipos de contenido"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Types de contenu"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Inhaltstypen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Tipi di contenuto"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

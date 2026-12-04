@@ -12,7 +12,37 @@
         "position": "gO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Knitwear",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Knitwear"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Knitwear"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Punto"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Maille"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Strick"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Maglieria"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "women-clothing-knitwear" }
   }
 }
