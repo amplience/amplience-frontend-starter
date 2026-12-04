@@ -12,8 +12,9 @@
  *     variant that loses never has its SKUs fetched (ADR-0027).
  *
  * Both wrappers resolve in one pass, so either can nest inside the other.
- * Pure and synchronous: the selection is just the render's `locale` and
- * `audiences`.
+ * Items whose locale or audience visibility rules exclude the visitor are
+ * dropped in the same pass (./visibility). Pure and synchronous: the selection
+ * is just the render's `locale` and `audiences`.
  */
 
 import type { RenderContext } from '@amplience/frontend-starter-types'
@@ -24,6 +25,7 @@ import {
   type AudienceContentNode,
 } from './audience-content'
 import { isLocaleContent, selectLocaleContent, type LocaleContentNode } from './locale-content'
+import { isVisible } from './visibility'
 
 /** What a wrapper selects by — the render's whole-tree locale and audiences. */
 export type VariantSelection = Pick<RenderContext, 'locale' | 'audiences'>
@@ -43,19 +45,21 @@ export const selectVariantContent = (
 
 /**
  * Replace every wrapper in `nodes` with the blocks it selects, recursively, so a
- * wrapper nested in a wrapper's content resolves too.
+ * wrapper nested in a wrapper's content resolves too, and drop every item the
+ * visitor isn't allowed to see.
  *
- * Returns `nodes` itself when it holds no wrapper, so the common case — every
- * array on every page — costs one scan and allocates nothing.
+ * Returns `nodes` itself when there is nothing to change, so the common case —
+ * every array on every page — costs one scan and allocates nothing.
  */
 export const resolveVariantContent = (
   nodes: readonly unknown[],
   selection: VariantSelection,
 ): readonly unknown[] => {
-  if (!nodes.some(isVariantContent)) return nodes
-  return nodes.flatMap((node) =>
-    isVariantContent(node)
-      ? resolveVariantContent(selectVariantContent(node, selection), selection)
-      : [node],
-  )
+  if (!nodes.some((node) => isVariantContent(node) || !isVisible(node, selection))) return nodes
+  return nodes.flatMap((node) => {
+    if (isVariantContent(node)) {
+      return resolveVariantContent(selectVariantContent(node, selection), selection)
+    }
+    return isVisible(node, selection) ? [node] : []
+  })
 }

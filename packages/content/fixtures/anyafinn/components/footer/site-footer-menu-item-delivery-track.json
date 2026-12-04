@@ -38,6 +38,7 @@
         "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
       }
     },
-    "link": { "type": "url", "url": "/delivery/track" }
+    "link": { "type": "url", "url": "/delivery/track" },
+    "audienceVisibility": { "rule": "hide", "audiences": ["new-customer"] }
   }
 }

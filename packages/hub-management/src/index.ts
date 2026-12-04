@@ -55,6 +55,7 @@ import partialsMedia from '../content-type-schemas/schemas/partials_media.json'
 import partialsRichMedia from '../content-type-schemas/schemas/partials_rich-media.json'
 import partialsSectionHeader from '../content-type-schemas/schemas/partials_section-header.json'
 import partialsSeo from '../content-type-schemas/schemas/partials_seo.json'
+import partialsVisibility from '../content-type-schemas/schemas/partials_visibility.json'
 import sitestructureAudiences from '../content-type-schemas/schemas/sitestructure_audiences.json'
 import sitestructureCustomCss from '../content-type-schemas/schemas/sitestructure_custom-css.json'
 import slotsSlot from '../content-type-schemas/schemas/slots_slot.json'
@@ -99,6 +100,7 @@ export const schemaManifest: readonly SchemaManifestEntry[] = [
   entry(partialsIcon, 'PARTIAL'),
   entry(partialsBlockCss, 'PARTIAL'),
   entry(partialsSeo, 'PARTIAL'),
+  entry(partialsVisibility, 'PARTIAL'),
   entry(contentPage, 'CONTENT_TYPE'),
   entry(contentBlogArticle, 'CONTENT_TYPE'),
   entry(contentProduct, 'CONTENT_TYPE'),

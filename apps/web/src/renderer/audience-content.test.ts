@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest'
 
 import {
   AUDIENCE_CONTENT_SCHEMA,
-  hasAudienceContent,
   isAudienceContent,
   selectAudienceContent,
+  variesByAudience,
 } from './audience-content'
 
 const block = (name: string) => ({ _meta: { schema: 'test/block' }, name })
@@ -91,16 +91,21 @@ describe('selectAudienceContent', () => {
   })
 })
 
-describe('hasAudienceContent', () => {
+describe('variesByAudience', () => {
+  it('counts an item with an audience visibility rule', () => {
+    const rule = { audienceVisibility: { rule: 'only', audiences: ['vip'] } }
+    expect(variesByAudience({ items: [{ ...block('a'), ...rule }] })).toBe(true)
+  })
+
   it('finds a wrapper at any depth', () => {
-    expect(hasAudienceContent(wrapper(DEFAULT))).toBe(true)
-    expect(hasAudienceContent({ slots: [{ content: [block('a'), wrapper(DEFAULT)] }] })).toBe(true)
+    expect(variesByAudience(wrapper(DEFAULT))).toBe(true)
+    expect(variesByAudience({ slots: [{ content: [block('a'), wrapper(DEFAULT)] }] })).toBe(true)
   })
 
   it('is false for a tree without one, including a self-referencing one', () => {
     const tree: Record<string, unknown> = { content: [block('a')] }
     tree.self = tree
-    expect(hasAudienceContent(tree)).toBe(false)
-    expect(hasAudienceContent(null)).toBe(false)
+    expect(variesByAudience(tree)).toBe(false)
+    expect(variesByAudience(null)).toBe(false)
   })
 })

@@ -38,6 +38,7 @@
         "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
       }
     },
-    "link": { "type": "url", "url": "/shopping/black-friday" }
+    "link": { "type": "url", "url": "/shopping/black-friday" },
+    "localeVisibility": { "rule": "only", "locales": ["en-US", "en-GB"] }
   }
 }

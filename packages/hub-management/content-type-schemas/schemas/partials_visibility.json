@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://quadratic.amplience.com/v2/partials/visibility",
+  "title": "Visibility",
+  "description": "Who sees an item: by device, by locale and by audience. Each rule is optional — its list appears once a rule is chosen — and they combine, so an item shows only where every rule it sets allows it. The show-or-hide counterpart to Locale-based and Audience-based Content, for places a wrapper can't go — navigation, and hierarchy menus in particular. Referenced per field, at property level, like partials/seo.",
+  "type": "object",
+  "definitions": {
+    "device": {
+      "type": "string",
+      "title": "Device visibility",
+      "description": "Leave empty to show this item on every device.",
+      "oneOf": [
+        {
+          "const": "mobileOnly",
+          "title": "Only show on mobile"
+        },
+        {
+          "const": "desktopOnly",
+          "title": "Only show on desktop"
+        }
+      ]
+    },
+    "locales": {
+      "type": "object",
+      "title": "Locale visibility",
+      "description": "Leave empty to show this item in every locale.",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "title": "Rule",
+          "oneOf": [
+            {
+              "const": "only",
+              "title": "Only show in these locales"
+            },
+            {
+              "const": "hide",
+              "title": "Hide in these locales"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "rule": {
+            "enum": ["only", "hide"]
+          }
+        },
+        "required": ["rule"]
+      },
+      "then": {
+        "properties": {
+          "locales": {
+            "type": "array",
+            "title": "Locales",
+            "description": "Amplience locale codes, e.g. fr-FR or de-DE, matched exactly — fr does not cover fr-CA.",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "title": "Locale code",
+              "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+            }
+          }
+        },
+        "required": ["locales"]
+      },
+      "propertyOrder": ["rule", "locales"]
+    },
+    "audiences": {
+      "type": "object",
+      "title": "Audience visibility",
+      "description": "Leave empty to show this item to every visitor. Visitors with no audience count as not matching.",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "title": "Rule",
+          "oneOf": [
+            {
+              "const": "only",
+              "title": "Only show to these audiences"
+            },
+            {
+              "const": "hide",
+              "title": "Hide from these audiences"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "rule": {
+            "enum": ["only", "hide"]
+          }
+        },
+        "required": ["rule"]
+      },
+      "then": {
+        "properties": {
+          "audiences": {
+            "type": "array",
+            "title": "Audiences",
+            "description": "Audience keys, e.g. vip or new-customer, as in the site's Audiences item. Case doesn't matter.",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "title": "Audience key",
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "maxLength": 64
+            }
+          }
+        },
+        "required": ["audiences"]
+      },
+      "propertyOrder": ["rule", "audiences"]
+    }
+  }
+}

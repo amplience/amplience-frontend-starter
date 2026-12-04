@@ -22,6 +22,10 @@
           {
             "label": "⚙️ Options",
             "pointers": ["/useMobileLayout", "/display"]
+          },
+          {
+            "label": "👁️ Visibility",
+            "pointers": ["/localeVisibility", "/audienceVisibility"]
           }
         ]
       }
@@ -59,7 +63,17 @@
       "title": "Display mode",
       "description": "Controls how the menu renders: dropdownOnHover (default top-nav), megaMenuOnHover (wide panel on hover), or megaMenu (always expanded, for footers).",
       "default": "dropdownOnHover"
+    },
+    "localeVisibility": {
+      "allOf": [
+        { "$ref": "https://quadratic.amplience.com/v2/partials/visibility#/definitions/locales" }
+      ]
+    },
+    "audienceVisibility": {
+      "allOf": [
+        { "$ref": "https://quadratic.amplience.com/v2/partials/visibility#/definitions/audiences" }
+      ]
     }
   },
-  "propertyOrder": ["items", "useMobileLayout", "display"]
+  "propertyOrder": ["items", "useMobileLayout", "display", "localeVisibility", "audienceVisibility"]
 }

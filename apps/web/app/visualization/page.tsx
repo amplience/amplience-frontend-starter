@@ -70,7 +70,7 @@ import {
   renderContent,
   uniqueProducts,
 } from '../../src/renderer'
-import { hasAudienceContent } from '../../src/renderer/audience-content'
+import { variesByAudience } from '../../src/renderer/audience-content'
 import { AudiencePicker } from './AudiencePicker'
 import { CustomCssVisualization } from './CustomCssVisualization'
 import { NotSavedNotice } from './NotSavedNotice'
@@ -292,7 +292,7 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
   // "Viewing as", for content that personalises (or a pane already showing an
   // audience). The list is read only then, so other items pay nothing for it.
   let audiencePicker: ReactNode = null
-  if (hasAudienceContent(item) || audiences.length > 0) {
+  if (variesByAudience(item) || audiences.length > 0) {
     audiencePicker = (
       <AudiencePicker
         audiences={await listAudiences(client, config.siteName)}

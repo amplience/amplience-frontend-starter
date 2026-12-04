@@ -6,6 +6,7 @@ export declare const PRODUCT_CAROUSEL_SCHEMA: string
 export declare const MULTI_PIM_PRODUCT_CAROUSEL_SCHEMA: string
 export declare const MULTI_PIM_CONTENT_TYPE_FILE: string
 export declare const AUDIENCE_CONTENT_SCHEMA: string
+export declare const VISIBILITY_SCHEMA: string
 
 /** A hub's entry in amplience.config.json — only the fields read here. */
 export type HubEntry = {

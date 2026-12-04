@@ -67,13 +67,18 @@ export const selectAudienceContent = (
   return asNodes(node.defaultContent)
 }
 
-/** Whether an Audience-based Content wrapper appears anywhere in `tree`. */
-export const hasAudienceContent = (tree: unknown): boolean => {
+/**
+ * Whether anything in `tree` varies by audience — an Audience-based Content
+ * wrapper or an item with an audience visibility rule.
+ */
+export const variesByAudience = (tree: unknown): boolean => {
   const seen = new WeakSet<object>()
   const visit = (node: unknown): boolean => {
     if (node === null || typeof node !== 'object' || seen.has(node)) return false
     seen.add(node)
-    return isAudienceContent(node) || Object.values(node).some(visit)
+    return (
+      isAudienceContent(node) || 'audienceVisibility' in node || Object.values(node).some(visit)
+    )
   }
   return visit(tree)
 }

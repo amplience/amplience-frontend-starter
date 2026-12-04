@@ -424,7 +424,7 @@ How it resolves: a visitor can be in several audiences, so an override applies w
 Where a visitor's audiences come from:
 
 - **On the site**, the `afs-audiences` cookie. Visit any page with `?audience=vip` (or `?audience=vip,loyalty-member`) to set it, and `?audience=` to clear it — a shareable way to demo each audience without the helper extension. A real deployment would derive audiences from the signed-in customer or a CDP instead; `getAudiences()` in [`apps/web/lib/audiences-request.ts`](../apps/web/lib/audiences-request.ts) is the one function to change.
-- **In the visualisation pane**, the `?audience=` param, set by the **Viewing as** picker that appears above content holding this wrapper. The picker lists the site's [Audiences](#audiences).
+- **In the visualisation pane**, the `?audience=` param, set by the **Viewing as** picker that appears above content holding this wrapper or an [audience visibility](#visibility) rule. The picker lists the site's [Audiences](#audiences).
 
 An override naming a key no visitor has is simply never selected.
 
@@ -483,10 +483,12 @@ A single horizontal row within the header — contains logos, menus, and icon bu
 - **Components** [`HeaderRow`](../packages/components/src/organisms/HeaderBlock/HeaderRow.tsx) (organism) → `Container`
 - **Storybook** — no story yet
 
-| Field             | Label             | Type               | Req | Notes                                                                                                                                 |
-| ----------------- | ----------------- | ------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`           | Items             | Content link[]     |     | [Logo](#logo), [Menu](#menu), [Icon Button](#icon-button), [Menu Toggle Button](#menu-toggle-button) or [Header Group](#header-group) |
-| `backgroundColor` | Background colour | [Palette](#colour) |     |                                                                                                                                       |
+| Field                | Label               | Type                      | Req | Notes                                                                                                                                 |
+| -------------------- | ------------------- | ------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`              | Items               | Content link[]            |     | [Logo](#logo), [Menu](#menu), [Icon Button](#icon-button), [Menu Toggle Button](#menu-toggle-button) or [Header Group](#header-group) |
+| `backgroundColor`    | Background colour   | [Palette](#colour)        |     |                                                                                                                                       |
+| `localeVisibility`   | Locale visibility   | [Visibility](#visibility) |     | Only show in, or hide in, the listed locales                                                                                          |
+| `audienceVisibility` | Audience visibility | [Visibility](#visibility) |     | Only show to, or hide from, the listed audiences                                                                                      |
 
 ### Header Group
 
@@ -548,11 +550,13 @@ A navigation menu — a hierarchy of menu items.
 - **Components** [`Menu`](../packages/components/src/organisms/Menu) (organism) → [`MenuItem`](#menu-item) per entry
 - **Storybook** — no story yet
 
-| Field             | Label                                   | Type                                                 | Req | Notes                                                                                   |
-| ----------------- | --------------------------------------- | ---------------------------------------------------- | --- | --------------------------------------------------------------------------------------- |
-| `items`           | Menu items                              | Content link → [Menu Item](#menu-item)[]             |     |                                                                                         |
-| `useMobileLayout` | Use mobile menu layout on small screens | boolean                                              |     | Collapses into a hamburger drawer — pair with [Menu Toggle Button](#menu-toggle-button) |
-| `display`         | Display mode                            | `dropdownOnHover` \| `megaMenuOnHover` \| `megaMenu` |     | Default top-nav, wide panel on hover, or always-open panel                              |
+| Field                | Label                                   | Type                                                 | Req | Notes                                                                                   |
+| -------------------- | --------------------------------------- | ---------------------------------------------------- | --- | --------------------------------------------------------------------------------------- |
+| `items`              | Menu items                              | Content link → [Menu Item](#menu-item)[]             |     |                                                                                         |
+| `useMobileLayout`    | Use mobile menu layout on small screens | boolean                                              |     | Collapses into a hamburger drawer — pair with [Menu Toggle Button](#menu-toggle-button) |
+| `display`            | Display mode                            | `dropdownOnHover` \| `megaMenuOnHover` \| `megaMenu` |     | Default top-nav, wide panel on hover, or always-open panel                              |
+| `localeVisibility`   | Locale visibility                       | [Visibility](#visibility)                            |     | Only show in, or hide in, the listed locales                                            |
+| `audienceVisibility` | Audience visibility                     | [Visibility](#visibility)                            |     | Only show to, or hide from, the listed audiences                                        |
 
 ### Menu Item
 
@@ -566,11 +570,13 @@ A single item in a navigation menu — with an optional link and optional child 
 
 | Field                 | Label                                | Type                              | Req | Notes                                                                                                                                                                       |
 | --------------------- | ------------------------------------ | --------------------------------- | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icon`                | Icon                                 | [Icon name](#icon)                |     | Shown alongside the label                                                                                                                                                   |
 | `label`               | Label                                | [Localized string](#localisation) | ✅  | Display text                                                                                                                                                                |
 | `link`                | Link                                 | [Link](#link)                     |     | Omit for parent-only items                                                                                                                                                  |
 | `showChildCategories` | Show child categories as child items | boolean                           |     | Only for category links. Lists the category's child categories (with products) ahead of `children`. Needs a source with a category tree — commercetools, not the CMS source |
-| `icon`                | Icon                                 | [Icon name](#icon)                |     | Shown alongside the label                                                                                                                                                   |
-| `visibility`          | Visibility                           | `mobileOnly` \| `desktopOnly`     |     | Unset shows at all breakpoints                                                                                                                                              |
+| `visibility`          | Device visibility                    | `mobileOnly` \| `desktopOnly`     |     | Unset shows on every device                                                                                                                                                 |
+| `localeVisibility`    | Locale visibility                    | [Visibility](#visibility)         |     | Only show in, or hide in, the listed locales                                                                                                                                |
+| `audienceVisibility`  | Audience visibility                  | [Visibility](#visibility)         |     | Only show to, or hide from, the listed audiences                                                                                                                            |
 | `children`            | Child items                          | Content link → Menu Item[]        |     | Nested items                                                                                                                                                                |
 
 ### Hierarchy Menu
@@ -583,11 +589,13 @@ A navigation menu managed as an Amplience hierarchy — editors get a native tre
 - **Components** [`Menu`](../packages/components/src/organisms/Menu) (organism, shared with [Menu](#menu)) → [`MenuItem`](#hierarchy-menu-item) per node
 - **Storybook** — no story yet
 
-| Field                | Label                                   | Type                                                 | Req | Notes |
-| -------------------- | --------------------------------------- | ---------------------------------------------------- | --- | ----- |
-| `useMobileLayout`    | Use mobile menu layout on small screens | boolean                                              |     |       |
-| `display`            | Display mode                            | `dropdownOnHover` \| `megaMenuOnHover` \| `megaMenu` |     |       |
-| `_meta.deliveryKeys` | Delivery keys                           | object                                               |     |       |
+| Field                | Label                                   | Type                                                 | Req | Notes                                            |
+| -------------------- | --------------------------------------- | ---------------------------------------------------- | --- | ------------------------------------------------ |
+| `useMobileLayout`    | Use mobile menu layout on small screens | boolean                                              |     |                                                  |
+| `display`            | Display mode                            | `dropdownOnHover` \| `megaMenuOnHover` \| `megaMenu` |     |                                                  |
+| `_meta.deliveryKeys` | Delivery keys                           | object                                               |     |                                                  |
+| `localeVisibility`   | Locale visibility                       | [Visibility](#visibility)                            |     | Only show in, or hide in, the listed locales     |
+| `audienceVisibility` | Audience visibility                     | [Visibility](#visibility)                            |     | Only show to, or hide from, the listed audiences |
 
 No `items` array — children come from the hierarchy tree.
 
@@ -603,11 +611,13 @@ A single node in a Hierarchy Menu. Child items are managed by DC's hierarchy tre
 
 | Field                 | Label                                | Type                              | Req | Notes                                                                                                                                                                                |
 | --------------------- | ------------------------------------ | --------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `icon`                | Icon                                 | [Icon name](#icon)                |     |                                                                                                                                                                                      |
 | `label`               | Label                                | [Localized string](#localisation) | ✅  |                                                                                                                                                                                      |
 | `link`                | Link                                 | [Link](#link)                     |     | Omit for parent-only category labels                                                                                                                                                 |
 | `showChildCategories` | Show child categories as child items | boolean                           |     | Only for category links. Lists the category's child categories (with products) ahead of the tree's children. Needs a source with a category tree — commercetools, not the CMS source |
-| `icon`                | Icon                                 | [Icon name](#icon)                |     |                                                                                                                                                                                      |
-| `visibility`          | Visibility                           | `mobileOnly` \| `desktopOnly`     |     |                                                                                                                                                                                      |
+| `visibility`          | Device visibility                    | `mobileOnly` \| `desktopOnly`     |     | Unset shows on every device                                                                                                                                                          |
+| `localeVisibility`    | Locale visibility                    | [Visibility](#visibility)         |     | Only show in, or hide in, the listed locales                                                                                                                                         |
+| `audienceVisibility`  | Audience visibility                  | [Visibility](#visibility)         |     | Only show to, or hide from, the listed audiences                                                                                                                                     |
 
 ### Logo
 
@@ -798,6 +808,18 @@ The product and category pickers are the eComm Toolkit extension for the hub's m
 
 [`partials/seo`](../packages/hub-management/content-type-schemas/schemas/partials_seo.json) — the SEO fields shared by every type that owns a URL ([Page](#page), [Blog Article](#blog-article) and [Product](#product)): `title`, `description`, `keywords`, the `social` card, `canonicalUrl` and the `robots` flags, as listed on [Page](#page). Each field is referenced on its own at the body root rather than as one grouped object, so a type can override a single field's title or description, and existing content keeps its shape.
 
+### Visibility
+
+[`partials/visibility`](../packages/hub-management/content-type-schemas/schemas/partials_visibility.json) — who sees an item, on the 👁️ Visibility tab of [Menu](#menu), [Menu Item](#menu-item), [Hierarchy Menu](#hierarchy-menu), [Hierarchy Menu Item](#hierarchy-menu-item) and [Header Row](#header-row). The show-or-hide counterpart to [Locale-based](#locale-based-content) and [Audience-based Content](#audience-based-content), for navigation, where a wrapper can't go: a hierarchy menu's tree can only hold hierarchy items.
+
+| Field                | Label               | Type                                          | Notes                                                                                 |
+| -------------------- | ------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `visibility`         | Device visibility   | `mobileOnly` \| `desktopOnly`                 | Menu items only. Applied in CSS by the component                                      |
+| `localeVisibility`   | Locale visibility   | `{ rule: only \| hide, locales: string[] }`   | Locale codes matched exactly and case-insensitively, as in Locale-based Content       |
+| `audienceVisibility` | Audience visibility | `{ rule: only \| hide, audiences: string[] }` | Audience keys, matched case-insensitively. A visitor with no audience matches nothing |
+
+Each rule is optional, and an item shows only where every rule it sets allows it. Locale and audience rules are applied by [`resolveVariantContent`](../apps/web/src/renderer/variant-content.ts) in the same pass as the wrappers, so a hidden item is dropped before render — a menu item whose children are all hidden renders as a plain link, not an empty dropdown.
+
 ### Carousel Options
 
 [`partials/carousel-options`](../packages/hub-management/content-type-schemas/schemas/partials_carousel-options.json) — the `Carousel` molecule's presentation contract: `slides-per-view` (with `slides-per-view-mobile`, `-tablet` and `-desktop` variants that add the breakpoint's label, help text and default of 1.2, 3 and 4 slides), `gap`, `scroll-step` (`slide` \| `page`), `show-arrows`, `show-dots`, `show-scrollbar`, `drag-to-scroll`. Each definition carries its own label, help text and default, so a block only adds an override where it differs. Held separately because more than one content type renders through the same molecule (ADR-0020), so a new option is one edit rather than several.
@@ -814,7 +836,7 @@ The product and category pickers are the eComm Toolkit extension for the hub's m
 
 Fields typed "localized string" use Amplience's `localization` core schema: one value per locale, resolved at the content-client boundary. Delivery returns the value for the requested locale, so components receive a plain string.
 
-That only covers _what a field says_. When a locale should see different _blocks_ — a promotion for one market, a legal notice for another — use [Locale-based Content](#locale-based-content) instead; the two compose, so a block inside an override is still field-localised as normal.
+That only covers _what a field says_. When a locale should see different _blocks_ — a promotion for one market, a legal notice for another — use [Locale-based Content](#locale-based-content) instead; the two compose, so a block inside an override is still field-localised as normal. In navigation, where wrappers can't go, a [locale visibility](#visibility) rule shows or hides an item instead.
 
 ## Adding a content type
 

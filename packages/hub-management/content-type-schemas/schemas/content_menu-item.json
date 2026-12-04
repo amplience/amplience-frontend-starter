@@ -8,8 +8,37 @@
       "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/content"
     }
   ],
+  "ui:component": {
+    "name": "tabs",
+    "params": {
+      "tabs": {
+        "defaultTab": "📝 Content",
+        "variant": "outline",
+        "items": [
+          {
+            "label": "📝 Content",
+            "pointers": ["/icon", "/label", "/link", "/showChildCategories", "/children"]
+          },
+          {
+            "label": "👁️ Visibility",
+            "pointers": ["/visibility", "/localeVisibility", "/audienceVisibility"]
+          }
+        ]
+      }
+    }
+  },
   "type": "object",
   "properties": {
+    "icon": {
+      "allOf": [
+        {
+          "$ref": "https://quadratic.amplience.com/v2/partials/icon#/definitions/icon-name"
+        },
+        {
+          "description": "Optional icon from the design system's icon set, shown alongside the label."
+        }
+      ]
+    },
     "label": {
       "allOf": [
         { "$ref": "http://bigcontent.io/cms/schema/v1/localization#/definitions/localized-string" },
@@ -22,21 +51,20 @@
         { "title": "Link", "description": "Where this item goes. Omit for parent-only items." }
       ]
     },
-    "icon": {
+    "visibility": {
       "allOf": [
-        {
-          "$ref": "https://quadratic.amplience.com/v2/partials/icon#/definitions/icon-name"
-        },
-        {
-          "description": "Optional icon from the design system's icon set, shown alongside the label."
-        }
+        { "$ref": "https://quadratic.amplience.com/v2/partials/visibility#/definitions/device" }
       ]
     },
-    "visibility": {
-      "type": "string",
-      "title": "Visibility",
-      "description": "Restrict this item to a single breakpoint. Leave unset to show it at all breakpoints.",
-      "enum": ["mobileOnly", "desktopOnly"]
+    "localeVisibility": {
+      "allOf": [
+        { "$ref": "https://quadratic.amplience.com/v2/partials/visibility#/definitions/locales" }
+      ]
+    },
+    "audienceVisibility": {
+      "allOf": [
+        { "$ref": "https://quadratic.amplience.com/v2/partials/visibility#/definitions/audiences" }
+      ]
     },
     "children": {
       "title": "Child items",
@@ -77,6 +105,15 @@
       }
     }
   },
-  "propertyOrder": ["label", "link", "showChildCategories", "icon", "visibility", "children"],
+  "propertyOrder": [
+    "icon",
+    "label",
+    "link",
+    "showChildCategories",
+    "children",
+    "visibility",
+    "localeVisibility",
+    "audienceVisibility"
+  ],
   "required": ["label"]
 }

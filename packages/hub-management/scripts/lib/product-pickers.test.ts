@@ -32,6 +32,15 @@ const linkField = (schema: typeof link, field: string) =>
   schema.oneOf.find((option) => field in option.properties)?.properties[field]
 const multi = schemaFile('content_multi-pim-product-carousel.json')
 const audienceContent = schemaFile('content_audience-content.json')
+const visibility = JSON.parse(
+  readFileSync(
+    path.join(here, '../../content-type-schemas/schemas/partials_visibility.json'),
+    'utf8',
+  ),
+) as {
+  $id: string
+  definitions: Record<string, { then: { properties: Record<string, Record<string, unknown>> } }>
+}
 const listsOf = (schema: typeof multi) =>
   (schema.properties.products as { properties: Record<string, Record<string, unknown>> }).properties
 
@@ -241,6 +250,21 @@ describe('withProductPickers', () => {
     expect(withProductPickers(audienceContent, { mainPim: 'cms', commercetools: true })).toBe(
       audienceContent,
     )
+  })
+
+  it('gives the audience visibility rule the customer-group picker for a commercetools audience source', () => {
+    const audiencesOf = (schema: typeof visibility) =>
+      schema.definitions.audiences?.then.properties.audiences
+    const picked = withProductPickers(visibility, {
+      mainPim: 'cms',
+      commercetools: true,
+      mainAudienceSource: 'commercetools',
+    })
+    expect(audiencesOf(picked)?.['ui:extension']).toMatchObject({
+      name: 'ecomm-toolkit-commercetools',
+    })
+    expect(audiencesOf(picked)?.title).toBe('Audiences (commercetools)')
+    expect(withProductPickers(visibility, { mainPim: 'cms', commercetools: true })).toBe(visibility)
   })
 
   it('returns every other schema unchanged', () => {
