@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "b5599a1b-3b62-5ac7-9110-43614be45c86"
     },
-    "label": "Our stores",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Our stores"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Our stores"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Nuestras tiendas"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Nos magasins"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Unsere Filialen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "I nostri negozi"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/help/stores" }
   }
 }

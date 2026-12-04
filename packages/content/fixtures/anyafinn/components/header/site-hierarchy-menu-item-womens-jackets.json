@@ -12,7 +12,37 @@
         "position": "O~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Coats & Jackets",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Coats & Jackets"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Coats & Jackets"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Abrigos y chaquetas"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Manteaux et vestes"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Mäntel & Jacken"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Cappotti e giacche"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "women-clothing-jackets" }
   }
 }

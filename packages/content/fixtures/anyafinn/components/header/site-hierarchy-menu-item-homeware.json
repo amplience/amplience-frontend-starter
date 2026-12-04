@@ -12,7 +12,37 @@
         "position": "ggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Homeware",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Homeware"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Homeware"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Hogar"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Maison"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Wohnen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Casa"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "home" },
     "showChildCategories": true
   }

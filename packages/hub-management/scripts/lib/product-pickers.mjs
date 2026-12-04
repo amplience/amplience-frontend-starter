@@ -42,6 +42,7 @@ export const LINK_SCHEMA = 'https://quadratic.amplience.com/v2/partials/link'
 export const MULTI_PIM_PRODUCT_CAROUSEL_SCHEMA =
   'https://quadratic.amplience.com/v2/content/multi-pim-product-carousel'
 export const AUDIENCE_CONTENT_SCHEMA = 'https://quadratic.amplience.com/v2/content/audience-content'
+export const VISIBILITY_SCHEMA = 'https://quadratic.amplience.com/v2/partials/visibility'
 
 /** The content-type file that only opted-in hubs register. */
 export const MULTI_PIM_CONTENT_TYPE_FILE = 'content_multi-pim-product-carousel.json'
@@ -193,9 +194,10 @@ export const seedsContentType = (file, hubEntry) =>
  *     its commercetools list the commercetools one — or is removed on a hub
  *     without commercetools, along with the per-source tabs, which would
  *     otherwise hold a single list;
- *   - audience-based content: with commercetools as the main audience source,
- *     each override's audiences get the customer-group picker (otherwise they
- *     stay typed keys).
+ *   - audience-based content and the visibility partial: with commercetools as
+ *     the main audience source, each override's audiences, and the audience
+ *     visibility rule's, get the customer-group picker (otherwise they stay
+ *     typed keys).
  *
  * Every other schema is returned unchanged.
  */
@@ -216,6 +218,18 @@ export const withProductPickers = (
     }
     const audienceOverrides = { ...overrides, items }
     return { ...schema, properties: { ...schema.properties, audienceOverrides } }
+  }
+  if (schema?.$id === VISIBILITY_SCHEMA && mainAudienceSource === 'commercetools') {
+    // The list sits in the rule's `then`, so it only appears once a rule is chosen.
+    const rule = schema.definitions.audiences
+    const audiences = {
+      ...rule.then.properties.audiences,
+      title: 'Audiences (commercetools)',
+      'ui:extension': CUSTOMER_GROUP_PICKER,
+    }
+    const then = { ...rule.then, properties: { ...rule.then.properties, audiences } }
+    const definitions = { ...schema.definitions, audiences: { ...rule, then } }
+    return { ...schema, definitions }
   }
   if (schema?.$id === LINK_SCHEMA) {
     const name = toolkitName(mainPim)

@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "c384d265-430d-5676-9442-652837023244"
     },
-    "label": "Deploying a site",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Deploying a site"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Deploying a site"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Desplegar un sitio"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Déployer un site"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Eine Website bereitstellen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Distribuire un sito"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

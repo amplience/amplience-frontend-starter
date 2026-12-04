@@ -8,7 +8,9 @@ import { makeMockContentClient } from './MockContentClient'
 describe('MockContentClient', () => {
   it('returns the home page body by delivery key', async () => {
     const client = makeMockContentClient()
-    const home = await client.getByKey<{ title: string }>('frontend-starter/homepage')
+    const home = await client.getByKey<{ title: string }>('frontend-starter/homepage', {
+      locale: 'en-US,*',
+    })
     expect(home._meta.schema).toBe('https://quadratic.amplience.com/v2/content/page')
     expect(home.title).toBe('Welcome to Amplience Frontend Starter')
   })
@@ -215,6 +217,17 @@ describe('MockContentClient', () => {
           fixtureIdFor('anyafinn', 'components/header/site-hierarchy-menu-item-mens'),
       )
       expect(mens?.children).toHaveLength(6)
+    })
+
+    it('leaves item labels raw without a locale, and resolves them with one', async () => {
+      // Same contract as getByKey: the tree is localized only on request.
+      const client = makeMockContentClient()
+      const key = 'frontend-starter/site/hierarchy-menu-main'
+      type Menu = { items: { label: unknown }[] }
+      const raw = await client.getHierarchy<Menu>(key)
+      const resolved = await client.getHierarchy<Menu>(key, { locale: 'fr-FR,en-US,*' })
+      expect(raw.items.every((i) => typeof i.label === 'object')).toBe(true)
+      expect(resolved.items.every((i) => typeof i.label === 'string')).toBe(true)
     })
 
     it('returns leaf nodes with no children key at all', async () => {

@@ -13,6 +13,8 @@ import {
   createRegistry,
   HERO_BLOCK_SCHEMA,
   heroBlockRegistryEntry,
+  MENU_ITEM_SCHEMA,
+  menuItemRegistryEntry,
 } from '@amplience/frontend-starter-components/registry'
 import { CONTENT_LINK_SCHEMA } from '@amplience/frontend-starter-content'
 import type {
@@ -718,5 +720,34 @@ describe('renderContent — Audience-based Content', () => {
     })
     const page = node(BOX_SCHEMA, { name: 'page', items: [slot] })
     expect(asAudiences(page, ['vip'])).toContain('<span data-bare="true">vip</span>')
+  })
+})
+
+describe('renderContent — visibility rules', () => {
+  // Dropped before render, so a parent whose children are all hidden gets no
+  // children at all — a plain link, not an empty dropdown.
+  const registry = createRegistry([[MENU_ITEM_SCHEMA, menuItemRegistryEntry]])
+  const item = (label: string, extra: Record<string, unknown> = {}) => ({
+    _meta: { schema: MENU_ITEM_SCHEMA },
+    label,
+    link: { type: 'url', url: `/${label}` },
+    ...extra,
+  })
+  const parent = item('parent', {
+    children: [item('vip', { audienceVisibility: { rule: 'only', audiences: ['vip'] } })],
+  })
+  const render = (audiences?: readonly string[]) =>
+    renderToStaticMarkup(
+      <>{renderContent(parent, registry, { locale: 'en-GB', ...(audiences && { audiences }) })}</>,
+    )
+
+  it('renders a parent with every child hidden as a plain link', () => {
+    expect(render()).not.toContain('data-has-children')
+    expect(render()).not.toContain('href="/vip"')
+  })
+
+  it('renders the child for a visitor its rule allows', () => {
+    expect(render(['vip'])).toContain('data-has-children')
+    expect(render(['vip'])).toContain('href="/vip"')
   })
 })

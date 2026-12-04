@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "59fc873a-992c-54ef-bc53-400908a1cc71"
     },
-    "label": "Editor setup",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Editor setup"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Editor setup"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Configuración del editor"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Configuration de l'éditeur"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Editor-Einrichtung"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Configurazione dell'editor"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

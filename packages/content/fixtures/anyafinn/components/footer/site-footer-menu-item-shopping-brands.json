@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "82624205-09aa-53bd-b226-bc2b341debf2"
     },
-    "label": "Shop by brand",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Shop by brand"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Shop by brand"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Comprar por marca"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Acheter par marque"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Nach Marke shoppen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Acquista per marca"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/shopping/brands" }
   }
 }

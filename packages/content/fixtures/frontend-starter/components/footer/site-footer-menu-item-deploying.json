@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "eebf8468-ca4f-56f7-8908-e3e2c1f3c5d3"
     },
-    "label": "Deploying",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Deploying"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Deploying"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Despliegue"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Déploiement"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Bereitstellung"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Distribuzione"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

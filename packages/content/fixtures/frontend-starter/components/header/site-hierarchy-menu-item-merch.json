@@ -12,7 +12,37 @@
         "position": "gggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Merch",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Merch"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Merch"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Merchandising"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Boutique"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Merch"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Merchandising"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "merchandise" }
   }
 }

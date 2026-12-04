@@ -13,8 +13,28 @@
         ]
       }
     },
-    "title": "Storybook",
-    "description": "The shared component library has its own Storybook for browsing or building components in isolation from the app.",
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Storybook"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "The shared component library has its own Storybook for browsing or building components in isolation from the app."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "slots": [
       {
         "id": "a2b57da6-3581-5d82-b0ac-8c374892f77e",

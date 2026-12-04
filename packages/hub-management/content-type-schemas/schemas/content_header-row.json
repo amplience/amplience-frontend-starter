@@ -22,6 +22,10 @@
           {
             "label": "⚙️ Options",
             "pointers": ["/backgroundColor", "/customCss"]
+          },
+          {
+            "label": "👁️ Visibility",
+            "pointers": ["/localeVisibility", "/audienceVisibility"]
           }
         ]
       }
@@ -70,7 +74,23 @@
           "$ref": "https://quadratic.amplience.com/v2/partials/block-css#/definitions/css"
         }
       ]
+    },
+    "localeVisibility": {
+      "allOf": [
+        { "$ref": "https://quadratic.amplience.com/v2/partials/visibility#/definitions/locales" }
+      ]
+    },
+    "audienceVisibility": {
+      "allOf": [
+        { "$ref": "https://quadratic.amplience.com/v2/partials/visibility#/definitions/audiences" }
+      ]
     }
   },
-  "propertyOrder": ["items", "backgroundColor", "customCss"]
+  "propertyOrder": [
+    "items",
+    "backgroundColor",
+    "localeVisibility",
+    "audienceVisibility",
+    "customCss"
+  ]
 }

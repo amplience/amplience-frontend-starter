@@ -12,7 +12,37 @@
         "position": "O~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Jackets",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Jackets"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Jackets"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Chaquetas"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Vestes"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Jacken"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Giacche"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "men-clothing-jackets" }
   }
 }

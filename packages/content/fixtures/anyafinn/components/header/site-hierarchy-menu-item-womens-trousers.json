@@ -12,7 +12,37 @@
         "position": "gggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Trousers",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Trousers"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Trousers"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Pantalones"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Pantalons"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Hosen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Pantaloni"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "women-clothing-trouser" }
   }
 }

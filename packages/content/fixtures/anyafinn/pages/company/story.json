@@ -13,9 +13,99 @@
         ]
       }
     },
-    "title": "Our story",
-    "description": "How a rail of second-hand coats at a Saturday market became a brand built to last.",
-    "keywords": ["anya finn", "our story", "about", "sustainability"],
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Our story"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Our story"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Nuestra historia"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Notre histoire"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Unsere Geschichte"
+        },
+        {
+          "locale": "it-IT",
+          "value": "La nostra storia"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "How a rail of second-hand coats at a Saturday market became a brand built to last."
+        },
+        {
+          "locale": "en-GB",
+          "value": "How a rail of second-hand coats at a Saturday market became a brand built to last."
+        },
+        {
+          "locale": "es-ES",
+          "value": "Cómo un perchero de abrigos de segunda mano en un mercadillo de sábado se convirtió en una marca hecha para durar."
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Comment un portant de manteaux de seconde main sur un marché du samedi est devenu une marque faite pour durer."
+        },
+        {
+          "locale": "de-DE",
+          "value": "Wie aus einer Kleiderstange mit Second-Hand-Mänteln auf einem Samstagsmarkt eine Marke wurde, die auf Dauer angelegt ist."
+        },
+        {
+          "locale": "it-IT",
+          "value": "Come un appendiabiti di cappotti di seconda mano a un mercatino del sabato è diventato un marchio fatto per durare."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "keywords": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": ["anya finn", "our story", "about", "sustainability"]
+        },
+        {
+          "locale": "en-GB",
+          "value": ["anya finn", "our story", "about", "sustainability"]
+        },
+        {
+          "locale": "es-ES",
+          "value": ["anya finn", "nuestra historia", "sobre nosotros", "sostenibilidad"]
+        },
+        {
+          "locale": "fr-FR",
+          "value": ["anya finn", "notre histoire", "à propos", "développement durable"]
+        },
+        {
+          "locale": "de-DE",
+          "value": ["anya finn", "Unsere Geschichte", "Über uns", "Nachhaltigkeit"]
+        },
+        {
+          "locale": "it-IT",
+          "value": ["anya finn", "la nostra storia", "chi siamo", "sostenibilità"]
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "robots": {
       "nofollow": false,
       "noindex": false

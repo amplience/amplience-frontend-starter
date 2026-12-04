@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "a9510b9e-3603-5afd-b2fe-94d0d6358528"
     },
-    "label": "International orders",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "International orders"
+        },
+        {
+          "locale": "en-GB",
+          "value": "International orders"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Pedidos internacionales"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Commandes internationales"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Internationale Bestellungen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Ordini internazionali"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/delivery/international" }
   }
 }

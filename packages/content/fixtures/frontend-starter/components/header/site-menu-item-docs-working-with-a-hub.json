@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "9f95b5d7-5e96-57b6-a7d1-ddcb6c7ce097"
     },
-    "label": "Working with a hub",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Working with a hub"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Working with a hub"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Trabajar con un hub"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Utiliser un hub"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Arbeiten mit einem Hub"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Lavorare con un hub"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

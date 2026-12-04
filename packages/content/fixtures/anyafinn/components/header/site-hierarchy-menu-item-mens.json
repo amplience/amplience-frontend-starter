@@ -12,7 +12,37 @@
         "position": "O~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Mens",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Mens"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Mens"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Hombre"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Homme"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Herren"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Uomo"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "men" }
   }
 }

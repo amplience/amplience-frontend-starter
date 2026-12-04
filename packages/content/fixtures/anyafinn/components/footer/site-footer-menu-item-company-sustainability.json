@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "875b0558-333e-5827-b751-d69362c6424b"
     },
-    "label": "Sustainability",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Sustainability"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Sustainability"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Sostenibilidad"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Développement durable"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Nachhaltigkeit"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Sostenibilità"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/company/sustainability" }
   }
 }

@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "9e5a7243-2e36-573f-b719-ffe8f8becdbc"
     },
-    "label": "Terms & conditions",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Terms & conditions"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Terms & conditions"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Términos y condiciones"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Conditions générales"
+        },
+        {
+          "locale": "de-DE",
+          "value": "AGB"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Termini e condizioni"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/shopping/terms" }
   }
 }

@@ -12,7 +12,37 @@
         "position": "ggggggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Troubleshooting",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Troubleshooting"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Troubleshooting"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Solución de problemas"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Dépannage"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Fehlerbehebung"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Risoluzione dei problemi"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

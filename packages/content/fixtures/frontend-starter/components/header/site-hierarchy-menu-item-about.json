@@ -12,7 +12,37 @@
         "position": "O~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "About",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "About"
+        },
+        {
+          "locale": "en-GB",
+          "value": "About"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Acerca de"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "À propos"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Über uns"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Informazioni"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

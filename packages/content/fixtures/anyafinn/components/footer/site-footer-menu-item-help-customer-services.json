@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "7a0bdcf7-7844-5e4e-b1b2-c2fc23d60d30"
     },
-    "label": "Customer services",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Customer services"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Customer services"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Atención al cliente"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Service client"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Kundenservice"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Servizio clienti"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/help/customer-services" }
   }
 }

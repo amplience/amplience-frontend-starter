@@ -12,7 +12,37 @@
         "position": "ggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Command reference",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Command reference"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Command reference"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Referencia de comandos"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Référence des commandes"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Befehlsreferenz"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Riferimento dei comandi"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "553925eb-76a2-574a-b611-d27a9b2fd40c"
     },
-    "label": "Delivery",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Delivery"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Delivery"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Envíos"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Livraison"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Lieferung"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Consegna"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/delivery" },
     "children": [
       {

@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "3f6b8463-fa1e-5745-a422-c274b64ab222"
     },
-    "label": "Delivery & collection",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Delivery & collection"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Delivery & collection"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Envío y recogida"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Livraison et retrait"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Lieferung & Abholung"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Consegna e ritiro"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/delivery/collection" }
   }
 }

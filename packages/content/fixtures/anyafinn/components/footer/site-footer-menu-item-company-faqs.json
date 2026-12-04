@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "ab0e222e-5b35-5847-a086-c9c89bc0d6fe"
     },
-    "label": "FAQs",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "FAQs"
+        },
+        {
+          "locale": "en-GB",
+          "value": "FAQs"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Preguntas frecuentes"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "FAQ"
+        },
+        {
+          "locale": "de-DE",
+          "value": "FAQ"
+        },
+        {
+          "locale": "it-IT",
+          "value": "FAQ"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/company/faqs" }
   }
 }

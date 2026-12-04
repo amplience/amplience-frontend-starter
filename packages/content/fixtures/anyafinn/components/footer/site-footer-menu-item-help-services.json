@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "444bb5b9-c1d0-51be-8e86-abb8c1a0e741"
     },
-    "label": "Our services",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Our services"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Our services"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Nuestros servicios"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Nos services"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Unsere Services"
+        },
+        {
+          "locale": "it-IT",
+          "value": "I nostri servizi"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/help/services" }
   }
 }

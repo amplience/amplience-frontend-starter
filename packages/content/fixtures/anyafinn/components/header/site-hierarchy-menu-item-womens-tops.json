@@ -12,7 +12,37 @@
         "position": "ggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Tops",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Tops"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Tops"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Tops"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Hauts"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Oberteile"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Top"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "women-clothing-tops" }
   }
 }

@@ -27,7 +27,7 @@
 
 import { resolveLocalized } from '../localized'
 import type { ContentClient } from '../port'
-import type { ContentItem, ContentRequestOptions, EnrichedContentItem } from '../types'
+import type { ContentBody, ContentItem, ContentRequestOptions, EnrichedContentItem } from '../types'
 import { ContentClientError } from '../types'
 import { DEFAULT_FIXTURE_SET, resolveFixtureSet } from './loader'
 import { resolveDeep } from './resolver'
@@ -146,7 +146,10 @@ export const makeMockContentClient = (
       return Promise.resolve(matches)
     },
 
-    getHierarchy: <T = unknown>(rootKey: string): Promise<ContentItem<T>> => {
+    getHierarchy: <T = unknown>(
+      rootKey: string,
+      opts?: Pick<ContentRequestOptions, 'locale'>,
+    ): Promise<ContentItem<T>> => {
       const manifest = hierarchies[rootKey]
       if (!manifest) {
         return Promise.reject(
@@ -167,7 +170,10 @@ export const makeMockContentClient = (
           ),
         )
       }
-      return Promise.resolve(assembled as ContentItem<T>)
+      const body = assembled as ContentBody
+      return Promise.resolve(
+        (opts?.locale !== undefined ? resolveLocalized(body, opts.locale) : body) as ContentItem<T>,
+      )
     },
   }
 }

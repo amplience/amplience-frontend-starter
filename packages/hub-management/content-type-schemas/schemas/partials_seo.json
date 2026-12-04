@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://quadratic.amplience.com/v2/partials/seo",
   "title": "SEO Metadata",
-  "description": "The shared SEO block — <title>, meta description, keywords, Open Graph overrides, canonical URL and robots flags, for any content type that owns a URL (page, blog article, product). One definition per field, $ref'd individually by the consuming type, rather than a single grouped object like section-header: these fields sit at the body root, so grouping them would nest the data and is a migration of existing content, not a schema tidy-up. Per-field refs are also what lets a type override an individual title or description alongside the $ref — copy here stays type-agnostic for that reason. Consumed at property level, never via a root-level allOf: the form builder picks controls from the type's own properties and ignores root branches, which renders half the block as errors and the other half not at all.",
+  "description": "The shared SEO block — <title>, meta description, keywords, Open Graph overrides, canonical URL and robots flags, for any content type that owns a URL (page, blog article, product). One definition per field, $ref'd individually by the consuming type, rather than a single grouped object like section-header: these fields sit at the body root, so grouping them would nest the data and is a migration of existing content, not a schema tidy-up. Per-field refs are also what lets a type override an individual title or description alongside the $ref — copy here stays type-agnostic for that reason. Consumed at property level, never via a root-level allOf: the form builder picks controls from the type's own properties and ignores root branches, which renders half the block as errors and the other half not at all. The localized-* definitions are the same text fields with field-level localization (ADR-0015), so a type opts in per field by referencing those instead.",
   "type": "object",
   "definitions": {
     "title": {
@@ -70,6 +70,89 @@
           "title": "No follow"
         }
       }
+    },
+    "localized-title": {
+      "allOf": [
+        { "$ref": "http://bigcontent.io/cms/schema/v1/localization#/definitions/localized-string" },
+        { "title": "Title", "description": "Title used for <title> and SEO." }
+      ]
+    },
+    "localized-description": {
+      "allOf": [
+        { "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value" },
+        {
+          "title": "Description",
+          "description": "Meta description — search snippets and social previews."
+        }
+      ],
+      "properties": {
+        "values": {
+          "items": {
+            "properties": {
+              "value": { "type": "string", "title": "Description", "ui:component": "text-area" }
+            }
+          }
+        }
+      }
+    },
+    "localized-keywords": {
+      "allOf": [
+        { "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value" },
+        {
+          "title": "Keywords",
+          "description": "Meta keywords. Low SEO weight today, but cheap to carry."
+        }
+      ],
+      "properties": {
+        "values": {
+          "items": {
+            "properties": {
+              "value": { "type": "array", "title": "Keywords", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "localized-social": {
+      "type": "object",
+      "title": "Social card",
+      "description": "Open Graph overrides. Unset fields fall back to this item's own title and description.",
+      "properties": {
+        "title": {
+          "allOf": [
+            {
+              "$ref": "http://bigcontent.io/cms/schema/v1/localization#/definitions/localized-string"
+            },
+            { "title": "Social title" }
+          ]
+        },
+        "description": {
+          "allOf": [
+            { "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value" },
+            { "title": "Social description" }
+          ],
+          "properties": {
+            "values": {
+              "items": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "title": "Social description",
+                    "ui:component": "text-area"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "image": {
+          "allOf": [
+            { "$ref": "https://quadratic.amplience.com/v2/partials/media" },
+            { "title": "Social image" }
+          ]
+        }
+      },
+      "propertyOrder": ["title", "description", "image"]
     }
   }
 }

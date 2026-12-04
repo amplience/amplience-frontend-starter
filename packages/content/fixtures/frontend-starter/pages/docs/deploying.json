@@ -13,8 +13,28 @@
         ]
       }
     },
-    "title": "Deploying a site",
-    "description": "`apps/web` is a standard Next.js app — host it anywhere. (e.g. Vercel)",
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Deploying a site"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "`apps/web` is a standard Next.js app — host it anywhere. (e.g. Vercel)"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "slots": [
       {
         "id": "3368967c-2292-5c4c-a87e-be376be8c3bf",

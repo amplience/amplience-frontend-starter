@@ -12,7 +12,37 @@
         "position": "gO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Docs",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Docs"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Docs"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Documentación"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Documentation"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Dokumentation"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Documentazione"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

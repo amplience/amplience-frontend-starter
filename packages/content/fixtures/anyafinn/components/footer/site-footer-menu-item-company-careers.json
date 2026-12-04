@@ -7,7 +7,37 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "d4c0f845-feba-5747-a7d3-8a45fffde9a4"
     },
-    "label": "Careers",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Careers"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Careers"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Empleo"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Carrières"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Karriere"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Lavora con noi"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "url", "url": "/company/careers" }
   }
 }

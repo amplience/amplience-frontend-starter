@@ -13,8 +13,28 @@
         ]
       }
     },
-    "title": "Troubleshooting",
-    "description": "Common gotchas and how to resolve them. This page grows as issues surface.",
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Troubleshooting"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Common gotchas and how to resolve them. This page grows as issues surface."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "slots": [
       {
         "id": "e943a583-fc73-5a8c-9505-175c599b9c48",

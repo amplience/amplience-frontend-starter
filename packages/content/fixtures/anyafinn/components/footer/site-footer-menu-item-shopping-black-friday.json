@@ -7,7 +7,38 @@
       "schema": "https://quadratic.amplience.com/v2/content/menu-item",
       "deliveryId": "ea295510-673c-50cd-885e-448970b973fa"
     },
-    "label": "Black Friday",
-    "link": { "type": "url", "url": "/shopping/black-friday" }
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Black Friday"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Black Friday"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Black Friday"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Black Friday"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Black Friday"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Black Friday"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "link": { "type": "url", "url": "/shopping/black-friday" },
+    "localeVisibility": { "rule": "only", "locales": ["en-US", "en-GB"] }
   }
 }

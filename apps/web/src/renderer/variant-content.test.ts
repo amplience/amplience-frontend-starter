@@ -36,6 +36,20 @@ describe('isVariantContent', () => {
 })
 
 describe('resolveVariantContent', () => {
+  it('drops items whose visibility rules exclude the visitor, keeping the rest in order', () => {
+    const vipOnly = { ...block('vip'), audienceVisibility: { rule: 'only', audiences: ['vip'] } }
+    const nodes = [block('a'), vipOnly, block('b')]
+    expect(resolveVariantContent(nodes, {})).toEqual([block('a'), block('b')])
+    expect(resolveVariantContent(nodes, { audiences: ['vip'] })).toBe(nodes)
+  })
+
+  it('applies visibility rules to the blocks a wrapper selects', () => {
+    const hidden = { ...block('fr'), localeVisibility: { rule: 'hide', locales: ['fr-FR'] } }
+    expect(resolveVariantContent([wrapper([hidden, block('kept')])], { locale: 'fr-FR' })).toEqual([
+      block('kept'),
+    ])
+  })
+
   it('returns the same array, untouched, when it holds no wrapper', () => {
     const nodes = [block('a'), block('b')]
     expect(resolveVariantContent(nodes, { locale: 'fr-FR' })).toBe(nodes)

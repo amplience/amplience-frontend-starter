@@ -12,7 +12,37 @@
         "position": "ggggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Shop the Look",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Shop the Look"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Shop the Look"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Compra el look"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Shoppez le look"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Den Look shoppen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Acquista il look"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": {
       "type": "page",
       "page": {

@@ -426,6 +426,24 @@ describe('block CSS (ADR-0026)', () => {
   })
 })
 
+describe('visibility rules', () => {
+  // The list only applies, and is only required, once a rule is chosen.
+  const validate = ajv.getSchema('https://quadratic.amplience.com/v2/content/menu-item')
+  const item = { _meta: { schema: 'x' }, label: 'Item' }
+
+  it('accepts an item with no rule, or with an empty rule group', () => {
+    expect(validate?.(item)).toBe(true)
+    expect(validate?.({ ...item, localeVisibility: {}, audienceVisibility: {} })).toBe(true)
+  })
+
+  it('requires the list once a rule is chosen', () => {
+    expect(validate?.({ ...item, localeVisibility: { rule: 'only' } })).toBe(false)
+    expect(validate?.({ ...item, audienceVisibility: { rule: 'hide', audiences: ['vip'] } })).toBe(
+      true,
+    )
+  })
+})
+
 describe('partials are consumed at property level, not at the schema root', () => {
   // A root-level `allOf` to a partial validates fine and renders a broken form:
   // Amplience's form builder picks a control from the type's *own* properties

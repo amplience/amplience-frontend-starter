@@ -12,7 +12,37 @@
         "position": "gggO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Sale",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Sale"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Sale"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Rebajas"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Soldes"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Sale"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Saldi"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "sale" },
     "showChildCategories": true
   }

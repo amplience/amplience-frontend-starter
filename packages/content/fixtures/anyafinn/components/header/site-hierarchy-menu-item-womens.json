@@ -12,7 +12,37 @@
         "position": "gO~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
       }
     },
-    "label": "Womens",
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Womens"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Womens"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Mujer"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Femme"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Damen"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Donna"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
     "link": { "type": "category", "category": "women" }
   }
 }
