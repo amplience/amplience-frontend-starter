@@ -1,6 +1,6 @@
 {
-  "name": "automated-alt-text",
-  "label": "Automated Alt-Text",
+  "name": "automatic-alt-text",
+  "label": "Automatic Alt Text",
   "description": "Extension to automatically pull in available alt text for an image from the Amplience Content Hub for Compliance",
   "url": "https://automatic-alt-text.extensions.content.amplience.net",
   "height": 200,

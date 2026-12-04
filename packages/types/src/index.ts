@@ -327,7 +327,7 @@ export type DynamicImageData = {
   readonly mediaType: 'DynamicImage'
   /** Full image-poi field — base image-link plus pre-baked DI transforms. */
   readonly image: TransformedImageField
-  /** Alt text pre-populated from DAM by automated-alt-text extension, author-overridable */
+  /** Alt text pre-populated from DAM by automatic-alt-text extension, author-overridable */
   readonly imageAltText?: string
 }
 
