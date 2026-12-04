@@ -25,9 +25,9 @@
  *
  * Registry choice: defaultRegistry (not the deployment registry). The
  * deployment registry's HierarchyMenuServer override is an async RSC that
- * fetches from the hierarchy API — it cannot run client-side. HierarchyMenu
- * never appears inside an editable page-body item, so defaultRegistry is
- * equivalent for all content types the form can push.
+ * fetches from the hierarchy API — it cannot run client-side. Instead the
+ * route fetches each hierarchy menu's tree and passes its items in
+ * (`hierarchyMenus`), and they're put back into the model before rendering.
  *
  * Model shape: the SDK is called with { format: 'inlined', depth: 'all' }
  * so the pushed model is fully inlined — the same shape as the VSE fetch with
@@ -50,6 +50,7 @@ import type {
 
 import { collectSkus, productMap, renderContent, withChildCategories } from '../../src/renderer'
 import { fillLocaleGaps } from './fill-locale-gaps'
+import { withHierarchyMenus } from './hierarchy-menus'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -88,6 +89,11 @@ type Props = {
    * on the next reload.
    */
   initialChildCategories?: readonly (readonly [string, readonly ChildCategory[]])[]
+  /**
+   * The items of each hierarchy menu in `initialModel`, fetched by the server
+   * as `[deliveryId, items]` pairs. Edits to the tree show on the next reload.
+   */
+  hierarchyMenus?: readonly (readonly [string, readonly unknown[]])[]
   /**
    * BCP 47 code for the pane's locale (e.g. `de-DE`). Sent to `/api/products`
    * so live-resolved products carry the same prices and copy as the server's.
@@ -148,6 +154,7 @@ export function VisualizationClient({
   initialProducts,
   initialLinks,
   initialChildCategories,
+  hierarchyMenus,
   localeCode,
   audiences,
   productSource,
@@ -283,8 +290,12 @@ export function VisualizationClient({
 
   const links = useMemo(() => new Map(initialLinks ?? []), [initialLinks])
   const withCategories = useMemo(
-    () => withChildCategories(resolvedModel, new Map(initialChildCategories ?? [])),
-    [resolvedModel, initialChildCategories],
+    () =>
+      withChildCategories(
+        withHierarchyMenus(resolvedModel, new Map(hierarchyMenus ?? [])),
+        new Map(initialChildCategories ?? []),
+      ),
+    [resolvedModel, hierarchyMenus, initialChildCategories],
   )
 
   const ctx: RenderContext = {

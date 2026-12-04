@@ -73,6 +73,7 @@ import {
 import { variesByAudience } from '../../src/renderer/audience-content'
 import { AudiencePicker } from './AudiencePicker'
 import { CustomCssVisualization } from './CustomCssVisualization'
+import { findHierarchyMenus } from './hierarchy-menus'
 import { NotSavedNotice } from './NotSavedNotice'
 import { VisualizationClient } from './VisualizationClient'
 
@@ -204,7 +205,26 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
   const previewProducts = uniqueProducts(
     await resolveProducts(item, visualizationRegistry, locale, audiences),
   )
-  const previewLinks = [...(await resolveLinks(item, locale))]
+  // A hierarchy menu's items live in its tree, not in the item, so fetch each
+  // tree here; the client puts them back into the live model by delivery ID.
+  const hierarchyMenus = (
+    await Promise.all(
+      findHierarchyMenus(item).map(async ([id, key]) => {
+        try {
+          const tree = await client.getHierarchy<{ items?: unknown[] }>(key, {
+            locale: locale.delivery,
+          })
+          const withCategories = await addChildCategories(tree, locale)
+          return [[id, withCategories.items ?? []] as const]
+        } catch {
+          return [] // A missing or failing tree leaves the menu empty, as before.
+        }
+      }),
+    )
+  ).flat()
+  const previewLinks = [
+    ...(await resolveLinks([item, ...hierarchyMenus.map(([, items]) => items)], locale)),
+  ]
   // Unticked too, so ticking "Show child categories" in the form shows them live.
   const previewChildCategories = [
     ...(await resolveChildCategories(item, locale, { includeUnticked: true })),
@@ -280,6 +300,7 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
             initialProducts={previewProducts}
             initialLinks={previewLinks}
             initialChildCategories={previewChildCategories}
+            hierarchyMenus={hierarchyMenus}
             productSource={productSourceName}
             localeCode={locale.code}
             audiences={audiences}
@@ -314,6 +335,7 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
           initialProducts={previewProducts}
           initialLinks={previewLinks}
           initialChildCategories={previewChildCategories}
+          hierarchyMenus={hierarchyMenus}
           productSource={productSourceName}
           localeCode={locale.code}
           audiences={audiences}
@@ -377,6 +399,7 @@ export default async function VisualizationRoute({ searchParams }: RouteProps) {
           initialProducts={previewProducts}
           initialLinks={previewLinks}
           initialChildCategories={previewChildCategories}
+          hierarchyMenus={hierarchyMenus}
           productSource={productSourceName}
           localeCode={locale.code}
           audiences={audiences}

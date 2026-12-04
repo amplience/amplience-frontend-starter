@@ -111,6 +111,18 @@ describe('Visualization — audiences (ADR-0029)', () => {
   })
 })
 
+describe('Visualization — hierarchy menus', () => {
+  // A hierarchy menu's items live in its tree, not in the edited item, so the
+  // route fetches the tree for the client to render.
+  const HEADER_ROW_ID = fixtureIdFor('frontend-starter', 'components/header/site-header-row-1')
+
+  it('renders a header row with its hierarchy menu items', async () => {
+    const markup = await render({ vse: VSE, content: HEADER_ROW_ID })
+    expect(markup).toContain('data-has-children')
+    expect(markup).not.toContain('data-renderer-failure')
+  })
+})
+
 describe('Visualization — thumbnail', () => {
   it('gives the item a real width, so container-sized media does not collapse', async () => {
     const markup = await render({ vse: VSE, content: HERO_ID, isThumbnail: 'true' })
