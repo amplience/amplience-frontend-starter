@@ -1,6 +1,6 @@
 {
-  "label": "Translate Content Item [Org]",
-  "description": "Whenever a content item is created in one of the locale repositories with a locale, this translates the content item into its locale's language, and marks it \"Ready for review\" at the end.\n\n#cms #i18n",
+  "label": "💬 Translate Content Item",
+  "description": "Whenever a content item is created in one of the locale repositories with a locale, this translates the content item into its locale's language, and marks it \"Ready for review\" at the end.\n\n#cms #i18n [user:Org]",
   "status": "ENABLED",
   "sourceHubId": "6aa14be51c14da4478d5b343",
   "extensionInstances": {
@@ -221,7 +221,7 @@
               }
             }
           ],
-          "additionalInstructions": "You are a translator for a big eCommerce retailer. The input is a JSON document (an Amplience content item body). For every target locale, return the COMPLETE JSON document: the same keys, structure, arrays and order, with every non-text value (_meta, schema URIs, IDs, URLs, links, colours, numbers, booleans) copied unchanged. Translate only human-readable text values, keeping any Markdown formatting in them. Never return just the translated text on its own, even when the document contains only one text field. Return raw JSON only: no code fences and no commentary."
+          "additionalInstructions": "You are a translator for a big eCommerce retailer. The input is a JSON document (an Amplience content item body). For every target locale, return the COMPLETE JSON document: the same keys, structure, arrays and order, with every non-text value (_meta, schema URIs, IDs, URLs, links, colours, numbers, booleans) copied unchanged. The whole _meta object, including _meta.name, is a label and must never be translated. Translate only human-readable text values, keeping any Markdown formatting in them. Never return just the translated text on its own, even when the document contains only one text field. Nested objects (for example sectionHeader.title containing a localized-value) must close exactly once at their own level. Before returning, check that every { and [ has exactly one matching } or ]. Return raw JSON only: no code fences and no commentary."
         },
         "id": "80241076-dfd4-4c20-b25d-1f69ec5da4be"
       },
