@@ -7,3 +7,14 @@
 .picture {
   display: contents;
 }
+
+/* POI per source (set inline). 768px mirrors the mobileMaxWidth default. */
+.picture > img {
+  object-position: var(--adm-poi, 50% 50%);
+}
+
+@media (max-width: 768px) {
+  .picture > img {
+    object-position: var(--adm-poi-mobile, var(--adm-poi, 50% 50%));
+  }
+}

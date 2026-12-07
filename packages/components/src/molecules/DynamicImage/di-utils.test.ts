@@ -12,6 +12,7 @@ import {
   amplienceDiLoader,
   buildDiBaseUrl,
   contentMediaUrl,
+  diObjectPosition,
   resolveContentMediaAspectRatio,
   resolveDiAspectRatio,
 } from './di-utils'
@@ -221,5 +222,22 @@ describe('resolveContentMediaAspectRatio — video', () => {
         title: 'x',
       }),
     ).toBe('16 / 9')
+  })
+})
+
+describe('diObjectPosition', () => {
+  const field = (poi?: { x: number; y: number }): TransformedImageField => ({
+    image: sampleLink,
+    ...(poi && { poi }),
+  })
+
+  it('maps the POI fractions to percentages', () => {
+    expect(diObjectPosition(field({ x: 0.40818363, y: 0.5053 }))).toBe('40.82% 50.53%')
+  })
+
+  it('returns undefined when POI is unset (-1,-1) or absent', () => {
+    expect(diObjectPosition(field({ x: -1, y: -1 }))).toBeUndefined()
+    expect(diObjectPosition(field())).toBeUndefined()
+    expect(diObjectPosition(undefined)).toBeUndefined()
   })
 })

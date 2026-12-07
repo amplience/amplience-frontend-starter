@@ -141,6 +141,20 @@ export function resolveDiAspectRatio(field: TransformedImageField): string | und
 }
 
 /**
+ * Maps the extension's point of interest to a CSS `object-position`, so
+ * object-fit: cover keeps the focal point in frame when a box crops the image.
+ * Returns undefined when POI is unset (the extension writes -1,-1) or invalid.
+ */
+export function diObjectPosition(field: TransformedImageField | undefined): string | undefined {
+  const poi = field?.poi
+  if (!poi) return undefined
+  const { x, y } = poi
+  const inRange = (n: unknown): n is number => typeof n === 'number' && n >= 0 && n <= 1
+  if (!inRange(x) || !inRange(y)) return undefined
+  return `${+(x * 100).toFixed(2)}% ${+(y * 100).toFixed(2)}%`
+}
+
+/**
  * Resolves the CSS aspect-ratio for any ContentMedia value, from the delivery
  * payload alone (no network). The single entry point both HeroBlock (to size
  * its ::before spacer) and ArtDirectedMedia (to reserve <source>/<img> boxes)

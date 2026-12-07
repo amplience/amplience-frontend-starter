@@ -248,3 +248,19 @@ describe('DynamicImage', () => {
     })
   })
 })
+
+describe('DynamicImage POI', () => {
+  it('sets object-position from the POI so object-fit: cover keeps it in frame', () => {
+    const withPoi: DynamicImageData = {
+      ...sampleImage,
+      image: { ...sampleImage.image, poi: { x: 0.25, y: 0.75 } },
+    }
+    render(<DynamicImage image={withPoi} />)
+    expect(screen.getByRole('img').style.objectPosition).toBe('25% 75%')
+  })
+
+  it('leaves object-position alone when no POI is set', () => {
+    render(<DynamicImage image={sampleImage} />)
+    expect(screen.getByRole('img').style.objectPosition).toBe('')
+  })
+})

@@ -1,4 +1,5 @@
 import { getImageProps } from 'next/image'
+import type { CSSProperties } from 'react'
 
 import type { ContentImageData } from '@amplience/frontend-starter-types'
 
@@ -6,6 +7,7 @@ import {
   amplienceDiLoader,
   buildDiBaseUrl,
   cssRatioToNumber,
+  diObjectPosition,
   resolveContentMediaAspectRatio,
 } from '../DynamicImage/di-utils'
 import styles from './ArtDirectedMedia.module.css'
@@ -95,6 +97,12 @@ function toImageArgs(
   return null
 }
 
+/** CSS object-position for a DynamicImage's POI; centre for anything else. */
+function poiOf(media: ContentImageData): string {
+  const position = media.mediaType === 'DynamicImage' ? diObjectPosition(media.image) : undefined
+  return position ?? '50% 50%'
+}
+
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
@@ -143,6 +151,12 @@ export function ArtDirectedMedia({
   const { props: desktopProps } = getImageProps(desktopArgs)
   const mobileProps = mobileArgs !== null ? getImageProps(mobileArgs).props : null
 
+  // Each source's POI as a custom property; the CSS module picks per breakpoint.
+  const poiStyle = {
+    '--adm-poi': poiOf(desktop),
+    ...(mobileProps !== null && { '--adm-poi-mobile': poiOf(mobile) }),
+  } as CSSProperties
+
   const mobileMedia = `(max-width: ${mobileMaxWidth}px)`
   const desktopMedia = `(min-width: ${mobileMaxWidth + 1}px)`
 
@@ -186,6 +200,7 @@ export function ArtDirectedMedia({
         <img
           {...desktopProps}
           alt={desktopArgs.alt}
+          style={{ ...desktopProps.style, ...poiStyle }}
           {...(className !== undefined && { className })}
         />
       </picture>

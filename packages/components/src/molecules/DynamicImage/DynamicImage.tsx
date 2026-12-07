@@ -6,7 +6,12 @@ import type { CSSProperties } from 'react'
 
 import type { DynamicImageData } from '@amplience/frontend-starter-types'
 
-import { amplienceDiLoader, buildDiBaseUrl, resolveDiAspectRatio } from './di-utils'
+import {
+  amplienceDiLoader,
+  buildDiBaseUrl,
+  diObjectPosition,
+  resolveDiAspectRatio,
+} from './di-utils'
 import styles from './DynamicImage.module.css'
 
 export type DynamicImageProps = {
@@ -75,6 +80,7 @@ export function DynamicImage({
   // with `aspect-ratio: auto` — impossible against an inline declaration.
   const cssAspect = resolveDiAspectRatio(image.image)
   const containerStyle = (cssAspect ? { '--di-aspect-ratio': cssAspect } : {}) as CSSProperties
+  const objectPosition = diObjectPosition(image.image)
 
   return (
     <div className={clsx('DynamicImage', styles.root, className)} style={containerStyle}>
@@ -94,6 +100,7 @@ export function DynamicImage({
         {...(fetchPriority !== undefined && { fetchPriority })}
         {...(loading !== undefined && { loading })}
         className={styles.img}
+        {...(objectPosition !== undefined && { style: { objectPosition } })}
       />
     </div>
   )
