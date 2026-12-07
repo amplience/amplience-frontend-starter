@@ -25,6 +25,7 @@ import contentGrid from '../content-type-schemas/schemas/content_grid.json'
 import contentHeaderGroup from '../content-type-schemas/schemas/content_header-group.json'
 import contentHeaderRow from '../content-type-schemas/schemas/content_header-row.json'
 import contentHeader from '../content-type-schemas/schemas/content_header.json'
+import contentHeroNoLocale from '../content-type-schemas/schemas/content_hero_nolocale.json'
 import contentHero from '../content-type-schemas/schemas/content_hero.json'
 import contentHierarchyMenuItem from '../content-type-schemas/schemas/content_hierarchy-menu-item.json'
 import contentHierarchyMenu from '../content-type-schemas/schemas/content_hierarchy-menu.json'
@@ -105,6 +106,7 @@ export const schemaManifest: readonly SchemaManifestEntry[] = [
   entry(contentBlogArticle, 'CONTENT_TYPE'),
   entry(contentProduct, 'CONTENT_TYPE'),
   entry(contentHero, 'CONTENT_TYPE'),
+  entry(contentHeroNoLocale, 'CONTENT_TYPE'),
   entry(contentMarkdownBlock, 'CONTENT_TYPE'),
   entry(contentLocaleContent, 'CONTENT_TYPE'),
   entry(contentAudienceContent, 'CONTENT_TYPE'),

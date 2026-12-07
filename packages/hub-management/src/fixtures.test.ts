@@ -143,8 +143,9 @@ describe('schema manifest', () => {
   it('exposes content types as the non-partial subset', () => {
     // A deliberate tripwire: bump this when a content type is added, so the
     // count is a decision rather than something derived from the thing it
-    // checks. 31 as of Audience-based Content and the Audiences list.
-    expect(contentTypeSchemas).toHaveLength(31)
+    // checks. 32 as of the Hero Block (No locale) variant, on top of
+    // Audience-based Content and the Audiences list.
+    expect(contentTypeSchemas).toHaveLength(32)
     expect(contentTypeSchemas.every((e) => e.validationLevel !== 'PARTIAL')).toBe(true)
     expect(findSchema('https://quadratic.amplience.com/v2/partials/media')?.validationLevel).toBe(
       'PARTIAL',
@@ -363,6 +364,7 @@ describe('block CSS (ADR-0026)', () => {
     'https://quadratic.amplience.com/v2/content/header',
     'https://quadratic.amplience.com/v2/content/header-row',
     'https://quadratic.amplience.com/v2/content/hero',
+    'https://quadratic.amplience.com/v2/content/hero_nolocale',
     'https://quadratic.amplience.com/v2/content/markdown-block',
     'https://quadratic.amplience.com/v2/content/media',
     'https://quadratic.amplience.com/v2/content/media-card',

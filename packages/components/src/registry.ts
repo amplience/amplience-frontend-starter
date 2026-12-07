@@ -87,6 +87,10 @@ import {
 } from './organisms/HeaderBlock/HeaderRow.registry'
 import { HERO_BLOCK_SCHEMA, heroBlockRegistryEntry } from './organisms/HeroBlock/HeroBlock.registry'
 import {
+  HERO_BLOCK_NOLOCALE_SCHEMA,
+  heroBlockNoLocaleRegistryEntry,
+} from './organisms/HeroBlock/HeroBlockNoLocale.registry'
+import {
   MARKDOWN_BLOCK_SCHEMA,
   markdownBlockRegistryEntry,
 } from './organisms/MarkdownBlock/MarkdownBlock.registry'
@@ -177,6 +181,7 @@ export const defaultRegistry: Registry = createRegistry([
   [PRODUCT_SCHEMA, productRegistryEntry],
   [SLOT_SCHEMA, slotRegistryEntry],
   [HERO_BLOCK_SCHEMA, heroBlockRegistryEntry],
+  [HERO_BLOCK_NOLOCALE_SCHEMA, heroBlockNoLocaleRegistryEntry],
   [MEDIA_BLOCK_SCHEMA, mediaBlockRegistryEntry],
   [MARKDOWN_BLOCK_SCHEMA, markdownBlockRegistryEntry],
   [ANNOUNCEMENT_BAR_SCHEMA, announcementBarRegistryEntry],
@@ -216,6 +221,8 @@ export {
   gridBlockRegistryEntry,
   HERO_BLOCK_SCHEMA,
   heroBlockRegistryEntry,
+  HERO_BLOCK_NOLOCALE_SCHEMA,
+  heroBlockNoLocaleRegistryEntry,
   MEDIA_BLOCK_SCHEMA,
   mediaBlockRegistryEntry,
   ANNOUNCEMENT_BAR_SCHEMA,
