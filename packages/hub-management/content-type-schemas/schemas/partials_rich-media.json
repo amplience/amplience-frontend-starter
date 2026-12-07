@@ -86,8 +86,8 @@
           "minLength": 0,
           "maxLength": 200,
           "ui:extension": {
-            "name": "automated-alt-text",
-            "params": { "image": "/image" }
+            "name": "automatic-alt-text",
+            "params": { "image": "1/image/image" }
           }
         }
       }

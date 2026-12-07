@@ -152,3 +152,28 @@ describe('ArtDirectedMedia', () => {
     expect(container.querySelector('source')).toBeNull()
   })
 })
+
+describe('ArtDirectedMedia POI', () => {
+  const withPoi = (x: number, y: number): ContentImageData => ({
+    mediaType: 'DynamicImage',
+    image: {
+      image: { name: 'hero', endpoint: 'my-store', defaultHost: 'cdn.media.amplience.net' },
+      poi: { x, y },
+    },
+  })
+
+  it('exposes each source POI as a custom property, centring non-POI images', () => {
+    const { container } = render(
+      <ArtDirectedMedia desktop={withPoi(0.2, 0.3)} mobile={manualMobile} />,
+    )
+    const style = container.querySelector('img')?.style
+    expect(style?.getPropertyValue('--adm-poi')).toBe('20% 30%')
+    expect(style?.getPropertyValue('--adm-poi-mobile')).toBe('50% 50%')
+  })
+
+  it('omits the mobile POI when the mobile payload is unresolvable', () => {
+    const broken = { mediaType: 'DynamicImage', image: {} } as unknown as ContentImageData
+    const { container } = render(<ArtDirectedMedia desktop={withPoi(0.2, 0.3)} mobile={broken} />)
+    expect(container.querySelector('img')?.style.getPropertyValue('--adm-poi-mobile')).toBe('')
+  })
+})

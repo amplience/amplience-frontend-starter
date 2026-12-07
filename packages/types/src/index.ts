@@ -275,10 +275,11 @@ export type AmplienceImageLink = {
  * The renderer only needs image (for base URL), query (for transforms), and
  * width/height/aspectRatio (for CSS box sizing — all describing the
  * DELIVERED image, crop applied when one is drawn).
- * Other fields the extension stores (crop coordinates, poi coordinates, rot,
- * hue, aspectLock, etc.) are present in the delivery payload but are already
- * encoded into `query` or reflected in the delivered dimensions, and do not
- * need to be read by the renderer.
+ * `poi` is the exception: DI only honours it when a request fixes both
+ * width and height, so the renderer also maps it to CSS `object-position`
+ * for object-fit: cover boxes. Other fields the extension stores (crop
+ * coordinates, rot, hue, aspectLock, etc.) are already encoded into `query`
+ * or reflected in the delivered dimensions, and do not need to be read.
  */
 export type TransformedImageField = {
   readonly image: AmplienceImageLink
@@ -296,6 +297,8 @@ export type TransformedImageField = {
    * fields.
    */
   readonly aspectRatio?: number
+  /** Point of interest as 0–1 fractions of the image; `{ x: -1, y: -1 }` when unset. */
+  readonly poi?: { readonly x: number; readonly y: number }
 }
 
 /**
@@ -327,7 +330,7 @@ export type DynamicImageData = {
   readonly mediaType: 'DynamicImage'
   /** Full image-poi field — base image-link plus pre-baked DI transforms. */
   readonly image: TransformedImageField
-  /** Alt text pre-populated from DAM by automated-alt-text extension, author-overridable */
+  /** Alt text pre-populated from DAM by automatic-alt-text extension, author-overridable */
   readonly imageAltText?: string
 }
 
