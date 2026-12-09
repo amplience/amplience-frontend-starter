@@ -68,7 +68,9 @@ export const DEFAULT_DAM_VIDEO_PROFILES: readonly DamVideoProfile[] = [
 
 /** https://{defaultHost}/v/{endpoint}/{encodedName} */
 export function buildDamVideoBaseUrl(video: AmplienceVideoLink): string {
-  return `https://${video.defaultHost}/v/${video.endpoint}/${encodeURIComponent(video.name)}`
+  // TEMP: Unified App writes the wrong endpoint on christiandemo (support #90379) - remove once fixed
+  const endpoint = video.endpoint === 'democore320' ? 'christiandemo' : video.endpoint
+  return `https://${video.defaultHost}/v/${endpoint}/${encodeURIComponent(video.name)}`
 }
 
 /** `<source>` list for a DAM video. */

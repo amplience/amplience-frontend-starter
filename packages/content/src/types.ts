@@ -207,5 +207,8 @@ export const isMediaImageLink = (value: unknown): value is MediaImageLink => {
  * (width, format, crop …) are the caller's concern — append a query string
  * where needed.
  */
-export const mediaImageUrl = (link: MediaImageLink): string =>
-  `https://${link.defaultHost}/i/${link.endpoint}/${encodeURIComponent(link.name)}`
+export const mediaImageUrl = (link: MediaImageLink): string => {
+  // TEMP: Unified App writes the wrong endpoint on christiandemo (support #90379) - remove once fixed
+  const endpoint = link.endpoint === 'democore320' ? 'christiandemo' : link.endpoint
+  return `https://${link.defaultHost}/i/${endpoint}/${encodeURIComponent(link.name)}`
+}

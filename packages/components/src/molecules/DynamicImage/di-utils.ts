@@ -29,7 +29,9 @@ export type DiBreakpoint = (typeof DI_BREAKPOINTS)[number]
 
 /** https://{defaultHost}/i/{endpoint}/{encodedName} */
 export function buildDiBaseUrl(image: AmplienceImageLink): string {
-  return `https://${image.defaultHost}/i/${image.endpoint}/${encodeURIComponent(image.name)}`
+  // TEMP: Unified App writes the wrong endpoint on christiandemo (support #90379) - remove once fixed
+  const endpoint = image.endpoint === 'democore320' ? 'christiandemo' : image.endpoint
+  return `https://${image.defaultHost}/i/${endpoint}/${encodeURIComponent(image.name)}`
 }
 
 /**
