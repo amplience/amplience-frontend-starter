@@ -44,6 +44,7 @@
           ]
         }
       },
+      "ui:component": { "params": { "collapsed": true } },
       "propertyOrder": ["title", "subtitle", "description"]
     }
   }
