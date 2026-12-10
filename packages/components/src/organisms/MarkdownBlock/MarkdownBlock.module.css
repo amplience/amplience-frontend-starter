@@ -6,8 +6,12 @@
  * Brands override via --markdown-block-* tokens under [data-brand].
  */
 
+.root {
+  --markdown-block-padding-y: calc(var(--spacing) * 10);
+}
+
 .container {
-  padding-block: var(--spacing-10);
+  padding-block: var(--markdown-block-padding-y);
 }
 
 /* CTA row — rendered below the markdown content in both bare and wrapped modes */

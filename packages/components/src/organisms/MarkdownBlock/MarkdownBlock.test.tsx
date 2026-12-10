@@ -53,4 +53,17 @@ describe('MarkdownBlock', () => {
       expect(container.querySelector('[data-background-color="light"]')).toBeTruthy()
     })
   })
+
+  describe('vertical padding', () => {
+    it('sets --markdown-block-padding-y when verticalPadding is provided', () => {
+      const { container } = render(<MarkdownBlock content="Test" verticalPadding={24} />)
+      const style = container.querySelector('section')?.getAttribute('style') ?? ''
+      expect(style).toContain('--markdown-block-padding-y: 24px')
+    })
+
+    it('does not set style when verticalPadding is omitted', () => {
+      const { container } = render(<MarkdownBlock content="Test" />)
+      expect(container.querySelector('section')?.getAttribute('style')).toBeNull()
+    })
+  })
 })

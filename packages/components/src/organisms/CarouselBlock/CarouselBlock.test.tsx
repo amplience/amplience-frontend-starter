@@ -126,6 +126,19 @@ describe('CarouselBlock', () => {
     })
   })
 
+  describe('vertical padding', () => {
+    it('sets --carousel-block-padding-y when verticalPadding is provided', () => {
+      const { container } = render(<CarouselBlock verticalPadding={24} />)
+      const style = container.querySelector('section')?.getAttribute('style') ?? ''
+      expect(style).toContain('--carousel-block-padding-y: 24px')
+    })
+
+    it('does not set style when verticalPadding is omitted', () => {
+      const { container } = render(<CarouselBlock />)
+      expect(container.querySelector('section')?.getAttribute('style')).toBeNull()
+    })
+  })
+
   describe('forwarding to the carousel', () => {
     it('forwards the slide counts as CSS custom properties', () => {
       const { container } = render(

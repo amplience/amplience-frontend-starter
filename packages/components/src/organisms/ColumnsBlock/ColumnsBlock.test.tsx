@@ -63,6 +63,12 @@ describe('ColumnsBlock', () => {
       expect(style).toContain('--columns-block-gap: 32px')
     })
 
+    it('sets --columns-block-padding-y when verticalPadding is provided', () => {
+      const { container } = render(<ColumnsBlock verticalPadding={24} />)
+      const style = container.querySelector('section')?.getAttribute('style') ?? ''
+      expect(style).toContain('--columns-block-padding-y: 24px')
+    })
+
     it('does not set style when gap is omitted', () => {
       const { container } = render(<ColumnsBlock />)
       expect(container.querySelector('section')?.getAttribute('style')).toBeNull()

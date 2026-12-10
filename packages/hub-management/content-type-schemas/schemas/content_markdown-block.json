@@ -21,7 +21,13 @@
           },
           {
             "label": "⚙️ Options",
-            "pointers": ["/backgroundColor", "/maxWidth", "/gutter", "/customCss"]
+            "pointers": [
+              "/backgroundColor",
+              "/maxWidth",
+              "/gutter",
+              "/verticalPadding",
+              "/customCss"
+            ]
           }
         ]
       }
@@ -91,6 +97,13 @@
         }
       ]
     },
+    "verticalPadding": {
+      "allOf": [
+        {
+          "$ref": "https://quadratic.amplience.com/v2/partials/container#/definitions/vertical-padding"
+        }
+      ]
+    },
     "customCss": {
       "allOf": [
         {
@@ -99,6 +112,14 @@
       ]
     }
   },
-  "propertyOrder": ["content", "ctas", "backgroundColor", "maxWidth", "gutter", "customCss"],
+  "propertyOrder": [
+    "content",
+    "ctas",
+    "backgroundColor",
+    "maxWidth",
+    "gutter",
+    "verticalPadding",
+    "customCss"
+  ],
   "required": ["content"]
 }

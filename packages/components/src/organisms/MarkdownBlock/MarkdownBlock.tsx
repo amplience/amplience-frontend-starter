@@ -39,6 +39,11 @@ export type MarkdownBlockProps = MarkdownProps & {
    */
   gutter?: ContainerProps['gutter']
   /**
+   * Padding above and below the section, in px. Ignored when `bare`.
+   * Defaults to --markdown-block-padding-y (40px at the base scale).
+   */
+  verticalPadding?: number
+  /**
    * When true, strips the outer `<section>` and `<Container>` wrapper —
    * renders only the Markdown molecule. Use when MarkdownBlock is nested
    * inside a layout component (ColumnsBlock, GridBlock) that already provides
@@ -105,6 +110,7 @@ export function MarkdownBlock({
   backgroundColor,
   maxWidth = 'default',
   gutter = false,
+  verticalPadding,
   bare = false,
   ctas,
   localeBasePath,
@@ -122,10 +128,14 @@ export function MarkdownBlock({
     )
   }
 
+  const cssVars: Record<string, string> | undefined =
+    verticalPadding != null ? { '--markdown-block-padding-y': `${verticalPadding}px` } : undefined
+
   return (
     <section
       className={clsx('MarkdownBlock', styles.root, className)}
       data-background-color={backgroundColor}
+      style={cssVars}
     >
       <Container className={styles.container ?? ''} maxWidth={maxWidth} gutter={gutter}>
         <Markdown content={content} {...localeProps} />

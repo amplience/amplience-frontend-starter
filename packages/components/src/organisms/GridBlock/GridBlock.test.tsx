@@ -101,6 +101,18 @@ describe('GridBlock', () => {
       expect(style).not.toContain('--grid-block-gap:')
     })
 
+    it('sets --grid-block-padding-y from verticalPadding', () => {
+      const { container } = render(<GridBlock verticalPadding={0} />)
+      const style = container.querySelector('section')?.getAttribute('style') ?? ''
+      expect(style).toContain('--grid-block-padding-y: 0px')
+    })
+
+    it('does not set --grid-block-padding-y when verticalPadding is omitted', () => {
+      const { container } = render(<GridBlock />)
+      const style = container.querySelector('section')?.getAttribute('style') ?? ''
+      expect(style).not.toContain('--grid-block-padding-y:')
+    })
+
     it('applies default column values', () => {
       const { container } = render(<GridBlock />)
       const style = container.querySelector('section')?.getAttribute('style') ?? ''

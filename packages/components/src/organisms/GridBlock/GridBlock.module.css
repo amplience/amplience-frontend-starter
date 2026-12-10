@@ -12,6 +12,9 @@
  * GAP:
  *   --grid-block-gap — overrides --gap token when set via prop
  *
+ * VERTICAL PADDING:
+ *   --grid-block-padding-y — overrides the default when set via verticalPadding
+ *
  * BACKGROUND:
  *   data-background-color — primary / secondary / tertiary / white / light / dark / black
  *
