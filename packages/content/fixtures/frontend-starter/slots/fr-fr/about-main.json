@@ -1,0 +1,26 @@
+{
+  "id": "93ff3068-6ad5-53dc-9f3f-e0847178cf95",
+  "label": "About — main slot (fr-FR)",
+  "body": {
+    "_meta": {
+      "name": "About — main slot (fr-FR)",
+      "schema": "https://quadratic.amplience.com/v2/slots/slot"
+    },
+    "components": [
+      {
+        "id": "ad88b690-0773-58cc-a94a-d83e1272d891",
+        "contentType": "https://quadratic.amplience.com/v2/content/hero",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      },
+      {
+        "id": "5d92974c-04de-5119-aaa1-130950a28b78",
+        "contentType": "https://quadratic.amplience.com/v2/content/markdown-block",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      }
+    ]
+  }
+}

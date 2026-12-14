@@ -29,6 +29,7 @@ import { isContentClientError } from '@amplience/frontend-starter-content'
 
 import { getAudiences } from '../../../../../lib/audiences-request'
 import { client, siteName } from '../../../../../lib/content-client'
+import { getLocalized } from '../../../../../lib/locale-variants'
 import { localeForSlug, publicPath } from '../../../../../lib/locales'
 import { siteBasePath } from '../../../../../lib/preview-request'
 import { productSourceName } from '../../../../../lib/product-source'
@@ -51,9 +52,8 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   if (locale === undefined) notFound()
   const key = `${siteName}/blog/${slug}`
   try {
-    const article = await client.getByKey<BlogArticleSchema>(key, {
+    const article = await getLocalized<BlogArticleSchema>(client, siteName, key, locale, {
       depth: 'root',
-      locale: locale.delivery,
     })
     // The canonical path is the URL, not the key — the site prefix never
     // surfaces in public URLs (ADR-0014); the locale prefix does, except for
@@ -72,7 +72,7 @@ export default async function BlogArticleRoute({ params }: RouteProps) {
   const key = `${siteName}/blog/${slug}`
   let article: unknown
   try {
-    article = await client.getByKey(key, { depth: 'all', locale: locale.delivery })
+    article = await getLocalized(client, siteName, key, locale, { depth: 'all' })
   } catch (error) {
     if (!isContentClientError(error)) throw error
     if (error.kind === 'not-found') notFound()

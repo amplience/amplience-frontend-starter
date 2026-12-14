@@ -28,7 +28,7 @@
 import { resolveLocalized } from '../localized'
 import type { ContentClient } from '../port'
 import type { ContentBody, ContentItem, ContentRequestOptions, EnrichedContentItem } from '../types'
-import { ContentClientError } from '../types'
+import { assertFetchSize, ContentClientError } from '../types'
 import { DEFAULT_FIXTURE_SET, resolveFixtureSet } from './loader'
 import { resolveDeep } from './resolver'
 import { indexSet, type FixtureSet, type HierarchyManifest } from './set'
@@ -112,6 +112,18 @@ export const makeMockContentClient = (
       }
       return Promise.resolve(toContentItem<T>(item, opts, findById))
     },
+
+    getByKeys: <T = unknown>(
+      keys: readonly string[],
+      opts?: ContentRequestOptions,
+    ): Promise<readonly (ContentItem<T> | undefined)[]> =>
+      Promise.resolve().then(() => {
+        assertFetchSize(keys)
+        return keys.map((key) => {
+          const item = findByKey(key)
+          return item ? toContentItem<T>(item, opts, findById) : undefined
+        })
+      }),
 
     getById: <T = unknown>(id: string, opts?: ContentRequestOptions): Promise<ContentItem<T>> => {
       const item = findById(id)

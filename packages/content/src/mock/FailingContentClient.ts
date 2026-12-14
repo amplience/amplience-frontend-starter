@@ -36,6 +36,10 @@ export const makeFailingContentClient = (
   return {
     getByKey: <T = unknown>(_key: string, _opts?: ContentRequestOptions): Promise<ContentItem<T>> =>
       fail(),
+    getByKeys: <T = unknown>(
+      _keys: readonly string[],
+      _opts?: ContentRequestOptions,
+    ): Promise<readonly (ContentItem<T> | undefined)[]> => fail(),
     getById: <T = unknown>(_id: string, _opts?: ContentRequestOptions): Promise<ContentItem<T>> =>
       fail(),
     listBySchema: <T = unknown>(

@@ -34,6 +34,7 @@ describeProductSource('CmsProductSource', () => ({
 /** A client returning exactly the items given, for scoping tests. */
 const clientOf = (items: readonly unknown[]): ContentClient => ({
   getByKey: () => Promise.reject(new Error('not used')),
+  getByKeys: () => Promise.reject(new Error('not used')),
   getById: () => Promise.reject(new Error('not used')),
   listBySchema: <T>() => Promise.resolve(items as readonly ContentItem<T>[]),
   getHierarchy: () => Promise.reject(new Error('not used')),

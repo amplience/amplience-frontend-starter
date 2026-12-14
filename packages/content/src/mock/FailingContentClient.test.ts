@@ -28,6 +28,13 @@ describe('makeFailingContentClient', () => {
     expect((failure as ContentClientError).kind).toBe('network')
   })
 
+  it('rejects getByKeys the same way', async () => {
+    const client = makeFailingContentClient('unauthorised')
+    const failure = await client.getByKeys(['home', 'about']).catch((e: unknown) => e)
+    expect(failure).toBeInstanceOf(ContentClientError)
+    expect((failure as ContentClientError).kind).toBe('unauthorised')
+  })
+
   it('uses a custom message when provided', async () => {
     const client = makeFailingContentClient('network', 'ECONNREFUSED 127.0.0.1:443')
     const failure = await client.getByKey('home').catch((e: unknown) => e)

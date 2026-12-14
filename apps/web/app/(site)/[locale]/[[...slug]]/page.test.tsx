@@ -36,6 +36,7 @@ vi.mock('@amplience/frontend-starter-content/mock', async (importOriginal) => {
 /** A ContentClient whose every call resolves/rejects with the given impl. */
 const makeStubClient = (impl: Partial<ContentClient>): ContentClient => ({
   getByKey: () => Promise.reject(new Error('stub: getByKey not implemented')),
+  getByKeys: () => Promise.reject(new Error('stub: getByKeys not implemented')),
   getById: () => Promise.reject(new Error('stub: getById not implemented')),
   listBySchema: () => Promise.reject(new Error('stub: listBySchema not implemented')),
   getHierarchy: () => Promise.reject(new Error('stub: getHierarchy not implemented')),

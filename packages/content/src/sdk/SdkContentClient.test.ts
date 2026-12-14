@@ -170,6 +170,13 @@ describe('SdkContentClient ↔ MockContentClient parity', () => {
     }
   }
 
+  it('getByKeys matches the mock, misses included, at both depths', async () => {
+    const keys = ['frontend-starter/homepage', 'frontend-starter/no-such-page']
+    for (const opts of depths) {
+      await expect(sdk.getByKeys(keys, opts)).resolves.toEqual(await mock.getByKeys(keys, opts))
+    }
+  })
+
   it('getById matches the mock at both depths', async () => {
     const fixture = first(setFixtures)
     for (const opts of depths) {
@@ -188,6 +195,22 @@ describe('request shaping', () => {
     const payload = parsePayload(first(capture.configs))
     expect(payload.parameters).toMatchObject({ depth: 'root', format: 'inlined' })
     expect(payload.requests).toEqual([{ key: 'frontend-starter/homepage' }])
+  })
+
+  it('sends every getByKeys key in one request, in order', async () => {
+    const capture = { configs: [] as AxiosishConfig[] }
+    const keys = ['frontend-starter/fr-fr/homepage', 'frontend-starter/homepage']
+    await makeClient({}, capture).getByKeys(keys, { depth: 'all', locale: 'fr-FR,*' })
+    expect(capture.configs).toHaveLength(1)
+    const payload = parsePayload(first(capture.configs))
+    expect(payload.requests).toEqual(keys.map((key) => ({ key })))
+    expect(payload.parameters).toMatchObject({ depth: 'all', locale: 'fr-FR,*' })
+  })
+
+  it('makes no request for an empty getByKeys', async () => {
+    const capture = { configs: [] as AxiosishConfig[] }
+    await expect(makeClient({}, capture).getByKeys([])).resolves.toEqual([])
+    expect(capture.configs).toHaveLength(0)
   })
 
   it('omits locale when none is configured', async () => {
@@ -258,6 +281,15 @@ describe('error mapping', () => {
       )
       await expectKind(client.getByKey('homepage'), 'unauthorised')
     }
+  })
+
+  it('rejects the whole getByKeys call on a request-level failure', async () => {
+    const client = failingClient((config) =>
+      Promise.reject(
+        Object.assign(new Error('HTTP 401'), { config, response: { status: 401, data: {} } }),
+      ),
+    )
+    await expectKind(client.getByKeys(['fr-fr/homepage', 'homepage']), 'unauthorised')
   })
 
   it('maps an endpoint-level 404 to not-found', async () => {

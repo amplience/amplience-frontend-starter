@@ -32,7 +32,7 @@ import type { HierarchyContentItem } from 'dc-delivery-sdk-js'
 import { resolveLocalized } from '../localized'
 import type { ContentClient } from '../port'
 import type { ContentBody, ContentItem, ContentRequestOptions } from '../types'
-import { ContentClientError } from '../types'
+import { assertFetchSize, ContentClientError } from '../types'
 
 /** The SDK constructor's config union — used to borrow member types. */
 type DcClientConfig = ConstructorParameters<typeof DcContentClient>[0]
@@ -125,11 +125,12 @@ export const makeSdkContentClient = (config: SdkContentClientConfig): ContentCli
     ...(config.adaptor !== undefined && { adaptor: config.adaptor }),
   })
 
-  const fetchOne = async <T>(
-    request: { key: string } | { id: string },
+  /** One `content/fetch` call; the response entries in request order. */
+  const fetchEntries = async (
+    requests: readonly ({ key: string } | { id: string })[],
     opts: ContentRequestOptions | undefined,
     subject: string,
-  ): Promise<ContentItem<T>> => {
+  ): Promise<readonly FetchResponseEntry[]> => {
     let response: unknown
     try {
       // `content/fetch` rather than `getContentItemByKey/ById`: it honours
@@ -145,7 +146,7 @@ export const makeSdkContentClient = (config: SdkContentClientConfig): ContentCli
       // wins over the deployment default.
       const locale = opts?.locale ?? config.locale
       response = await sdk.fetchContentItems({
-        requests: [request],
+        requests: [...requests],
         parameters: {
           depth: opts?.depth ?? 'root',
           format: 'inlined',
@@ -162,7 +163,15 @@ export const makeSdkContentClient = (config: SdkContentClientConfig): ContentCli
         `${subject}: delivery API returned an unrecognisable response shape.`,
       )
     }
-    const [entry] = response.responses
+    return response.responses
+  }
+
+  const fetchOne = async <T>(
+    request: { key: string } | { id: string },
+    opts: ContentRequestOptions | undefined,
+    subject: string,
+  ): Promise<ContentItem<T>> => {
+    const [entry] = await fetchEntries([request], opts, subject)
     if (!entry || !('content' in entry)) {
       throw new ContentClientError('not-found', `${subject}: no content matches.`)
     }
@@ -172,6 +181,22 @@ export const makeSdkContentClient = (config: SdkContentClientConfig): ContentCli
   return {
     getByKey: <T = unknown>(key: string, opts?: ContentRequestOptions) =>
       fetchOne<T>({ key }, opts, `getByKey("${key}")`),
+
+    getByKeys: async <T = unknown>(keys: readonly string[], opts?: ContentRequestOptions) => {
+      assertFetchSize(keys)
+      if (keys.length === 0) return []
+      const subject = `getByKeys(${keys.map((k) => `"${k}"`).join(', ')})`
+      const entries = await fetchEntries(
+        keys.map((key) => ({ key })),
+        opts,
+        subject,
+      )
+      // A per-item `{ error }` entry is a miss, the same as getByKey's not-found.
+      return keys.map((_, i) => {
+        const entry = entries[i]
+        return entry && 'content' in entry ? (entry.content as ContentItem<T>) : undefined
+      })
+    },
 
     getById: <T = unknown>(id: string, opts?: ContentRequestOptions) =>
       fetchOne<T>({ id }, opts, `getById("${id}")`),

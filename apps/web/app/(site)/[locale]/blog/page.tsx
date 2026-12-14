@@ -36,6 +36,7 @@ import type { BlogArticleSchema } from '@amplience/frontend-starter-components/r
 
 import { blogArchiveFromItems, warnOnDuplicateSlugs } from '../../../../lib/blog-archive'
 import { client, siteName } from '../../../../lib/content-client'
+import { readsVariants } from '../../../../lib/locale-variants'
 import { localeForSlug, publicPath } from '../../../../lib/locales'
 import { siteBasePath } from '../../../../lib/preview-request'
 
@@ -106,7 +107,11 @@ export default async function BlogArchiveRoute({ params }: RouteProps) {
 
   // Site scoping (ADR-0014), newest-first ordering and one-entry-per-slug all
   // live in `blogArchiveFromItems`, shared with `/blog/[slug]`.
-  const { entries: articles, duplicateSlugs } = blogArchiveFromItems(all, siteName)
+  const { entries: articles, duplicateSlugs } = blogArchiveFromItems(
+    all,
+    siteName,
+    readsVariants(locale) ? locale.slug : undefined,
+  )
   warnOnDuplicateSlugs(duplicateSlugs)
   const basePath = await siteBasePath(locale)
 

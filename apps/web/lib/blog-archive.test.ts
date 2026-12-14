@@ -103,6 +103,37 @@ describe('blogArchiveFromItems', () => {
   })
 })
 
+describe('blogArchiveFromItems — locale variants (ADR-0030)', () => {
+  const items = [
+    item('site/blog/shared-only', '2026-01-03', 'id-1'),
+    item('site/blog/both', '2026-01-02', 'id-2'),
+    item('site/fr-fr/blog/both', '2026-01-01', 'id-3'),
+    item('site/fr-fr/blog/french-only', '2026-01-04', 'id-4'),
+    item('site/de-de/blog/german-only', '2026-01-05', 'id-5'),
+  ]
+
+  it('leaves variants out when no locale slug is given', () => {
+    expect(slugs(blogArchiveFromItems(items, 'site'))).toEqual(['shared-only', 'both'])
+  })
+
+  it('lets a variant replace its shared article, ordered by the variant’s date', () => {
+    const archive = blogArchiveFromItems(items, 'site', 'fr-fr')
+    expect(slugs(archive)).toEqual(['french-only', 'shared-only', 'both'])
+    const both = archive.entries.find((entry) => entry.slug === 'both')
+    expect(deliveryKeyFromMeta(both?.article._meta)).toBe('site/fr-fr/blog/both')
+    expect(archive.duplicateSlugs).toEqual([])
+  })
+
+  it('still reports two variants claiming one slug', () => {
+    const archive = blogArchiveFromItems(
+      [...items, item('site/fr-fr/blog/both', '2026-01-01', 'id-6')],
+      'site',
+      'fr-fr',
+    )
+    expect(archive.duplicateSlugs).toEqual(['both'])
+  })
+})
+
 describe('warnOnDuplicateSlugs', () => {
   afterEach(() => {
     vi.restoreAllMocks()

@@ -39,6 +39,9 @@ import siteFooterMenuItemWorkingWithAHub from '../../../fixtures/frontend-starte
 import siteFooterMenuProject from '../../../fixtures/frontend-starter/components/footer/site-footer-menu-project.json' with { type: 'json' }
 import siteFooterRow1 from '../../../fixtures/frontend-starter/components/footer/site-footer-row-1.json' with { type: 'json' }
 import siteFooter from '../../../fixtures/frontend-starter/components/footer/site-footer.json' with { type: 'json' }
+import aboutHeroFrFr from '../../../fixtures/frontend-starter/components/fr-fr/about-hero.json' with { type: 'json' }
+import siteHeaderRow1FrFr from '../../../fixtures/frontend-starter/components/fr-fr/site-header-row-1.json' with { type: 'json' }
+import siteHeaderFrFr from '../../../fixtures/frontend-starter/components/fr-fr/site-header.json' with { type: 'json' }
 import siteHeaderGroupIcons from '../../../fixtures/frontend-starter/components/header/site-header-group-icons.json' with { type: 'json' }
 import siteHeaderRow1 from '../../../fixtures/frontend-starter/components/header/site-header-row-1.json' with { type: 'json' }
 import siteHeader from '../../../fixtures/frontend-starter/components/header/site-header.json' with { type: 'json' }
@@ -113,6 +116,7 @@ import blogGettingStartedPage from '../../../fixtures/frontend-starter/pages/blo
 import blogQuadraticAcceleratorPage from '../../../fixtures/frontend-starter/pages/blog/quadratic-accelerator.json' with { type: 'json' }
 import contributingPage from '../../../fixtures/frontend-starter/pages/contributing.json' with { type: 'json' }
 import docsPage from '../../../fixtures/frontend-starter/pages/docs.json' with { type: 'json' }
+import aboutPageFrFr from '../../../fixtures/frontend-starter/pages/fr-fr/about.json' with { type: 'json' }
 import homePage from '../../../fixtures/frontend-starter/pages/home.json' with { type: 'json' }
 import productAmplienceBaseballCap from '../../../fixtures/frontend-starter/pages/products/amplience-baseball-cap.json' with { type: 'json' }
 import productAmplienceBeanie from '../../../fixtures/frontend-starter/pages/products/amplience-beanie.json' with { type: 'json' }
@@ -127,6 +131,7 @@ import blogGettingStartedMainSlot from '../../../fixtures/frontend-starter/slots
 import blogQuadraticAcceleratorMainSlot from '../../../fixtures/frontend-starter/slots/blog-quadratic-accelerator-main.json' with { type: 'json' }
 import contributingMainSlot from '../../../fixtures/frontend-starter/slots/contributing-main.json' with { type: 'json' }
 import docsMainSlot from '../../../fixtures/frontend-starter/slots/docs-main.json' with { type: 'json' }
+import aboutMainSlotFrFr from '../../../fixtures/frontend-starter/slots/fr-fr/about-main.json' with { type: 'json' }
 import homeMainSlot from '../../../fixtures/frontend-starter/slots/home-main.json' with { type: 'json' }
 import notFoundMainSlot from '../../../fixtures/frontend-starter/slots/not-found-main.json' with { type: 'json' }
 import type { EnrichedContentItem } from '../../types'
@@ -240,6 +245,12 @@ const fixtures: readonly EnrichedContentItem[] = [
   aboutAudienceContentDefault,
   aboutAudienceContentVip,
   aboutAudienceContentNewCustomer,
+  // fr-FR locale variants (ADR-0030): About page and header.
+  aboutPageFrFr,
+  aboutMainSlotFrFr,
+  aboutHeroFrFr,
+  siteHeaderFrFr,
+  siteHeaderRow1FrFr,
   contributingPage,
   contributingMainSlot,
   contributingHero,

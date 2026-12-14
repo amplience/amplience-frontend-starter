@@ -1,0 +1,126 @@
+{
+  "id": "ad88b690-0773-58cc-a94a-d83e1272d891",
+  "label": "About — hero (fr-FR)",
+  "body": {
+    "_meta": {
+      "name": "About — hero (fr-FR)",
+      "schema": "https://quadratic.amplience.com/v2/content/hero",
+      "deliveryId": "ad88b690-0773-58cc-a94a-d83e1272d891"
+    },
+    "preTitle": {
+      "values": [
+        {
+          "locale": "fr-FR",
+          "value": "Version France"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "title": {
+      "values": [
+        {
+          "locale": "fr-FR",
+          "value": "La tête pour votre CMS sans tête"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "fr-FR",
+          "value": "Cette page est la variante française de « À propos » : un élément à part, avec sa propre clé de livraison, qui remplace la page partagée pour fr-FR uniquement."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "media": {
+      "mediaType": "ManualImage",
+      "image": {
+        "src": "/placeholders/about-a-head-for-the-headless-hero.jpeg",
+        "alt": "The top-half of a man's head looking up in amazement at some floating website graphics.",
+        "width": 2752,
+        "height": 1536
+      }
+    },
+    "mobileOverride": true,
+    "mobileMedia": {
+      "mediaType": "ManualImage",
+      "image": {
+        "src": "/placeholders/about-a-head-for-the-headless-hero-mobile.jpeg",
+        "alt": "The top-half of a man's head looking up in amazement at some floating website graphics.",
+        "width": 2752,
+        "height": 1536
+      }
+    },
+    "contentWidth": 40,
+    "contentPositionMobile": "above",
+    "contentPositionDesktop": "overlay",
+    "heightBehaviour": "flexible",
+    "maxWidth": "default",
+    "maxHeight": 600,
+    "overlayColor": "black",
+    "overlayIntensity": 0,
+    "overlayStyle": "gradient",
+    "verticalPosition": "center",
+    "backgroundColor": "black",
+    "ctas": [
+      {
+        "label": {
+          "values": [
+            {
+              "locale": "fr-FR",
+              "value": "← Accueil"
+            }
+          ],
+          "_meta": {
+            "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+          }
+        },
+        "href": {
+          "type": "page",
+          "page": {
+            "_meta": {
+              "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-reference"
+            },
+            "contentType": "https://quadratic.amplience.com/v2/content/page",
+            "id": "8df2c1a3-8b31-5e34-896a-424c65a478c0"
+          }
+        },
+        "variant": "outlined",
+        "color": "white"
+      },
+      {
+        "label": {
+          "values": [
+            {
+              "locale": "fr-FR",
+              "value": "Lire la documentation"
+            }
+          ],
+          "_meta": {
+            "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+          }
+        },
+        "href": {
+          "type": "page",
+          "page": {
+            "_meta": {
+              "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-reference"
+            },
+            "contentType": "https://quadratic.amplience.com/v2/content/page",
+            "id": "a4071dd6-cd9c-5de8-8fa2-eb9e6522c395"
+          }
+        },
+        "variant": "solid",
+        "color": "primary"
+      }
+    ]
+  }
+}

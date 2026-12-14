@@ -68,6 +68,7 @@ import { categoryIdForSlug, categoryTitle } from '../../../../lib/categories'
 import { client, siteName } from '../../../../lib/content-client'
 import { resolveCurrency } from '../../../../lib/currency'
 import { listingLimit } from '../../../../lib/listing'
+import { getLocalized } from '../../../../lib/locale-variants'
 import { localeForSlug, publicPath } from '../../../../lib/locales'
 import type { Locale } from '../../../../lib/locales'
 import { siteBasePath } from '../../../../lib/preview-request'
@@ -134,11 +135,12 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   try {
     // depth: 'root' — metadata lives on the page item itself; no need to
     // resolve the slot tree just for the <head>.
-    const page = await client.getByKey<PageSchema>(key, { depth: 'root', locale: locale.delivery })
+    const page = await getLocalized<PageSchema>(client, siteName, key, locale, { depth: 'root' })
     // `path` feeds the self-referencing canonical default; it resolves
     // absolute against the layout's metadataBase (SITE_URL). The locale
     // prefix is folded in here so a localized page canonicalizes to itself
-    // (the default locale stays unprefixed).
+    // (the default locale stays unprefixed). Built from the shared key, so a
+    // locale variant canonicalizes to its public URL, not its own key.
     const metadata = pageMetadataFromSchema(page, {
       path: publicPath(locale, pathForDeliveryKey(siteName, key)),
     })
@@ -175,7 +177,7 @@ export default async function ContentRoute({ params }: RouteProps) {
   if (key === null) notFound()
   let page: unknown
   try {
-    page = await client.getByKey(key, { depth: 'all', locale: locale.delivery })
+    page = await getLocalized(client, siteName, key, locale, { depth: 'all' })
   } catch (error) {
     if (!isContentClientError(error)) throw error
     // ⚠️ Only a genuine miss continues to the category branch. Any other

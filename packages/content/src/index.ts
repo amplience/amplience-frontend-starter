@@ -33,6 +33,7 @@ export {
   isContentClientError,
   isContentLink,
   isMediaImageLink,
+  MAX_KEYS_PER_FETCH,
   mediaImageUrl,
 } from './types'
 export type {

@@ -32,6 +32,7 @@ import { headers } from 'next/headers'
 
 import { getAudiences } from '../../../lib/audiences-request'
 import { client, siteName } from '../../../lib/content-client'
+import { getLocalized } from '../../../lib/locale-variants'
 import { defaultLocale, localeForSlug } from '../../../lib/locales'
 import { siteBasePath } from '../../../lib/preview-request'
 import { registry } from '../../../lib/registry'
@@ -56,9 +57,8 @@ export default async function NotFound() {
     audiences: await getAudiences(),
   }
   try {
-    const slot = await client.getByKey(`${siteName}/site/not-found`, {
+    const slot = await getLocalized(client, siteName, `${siteName}/site/not-found`, locale, {
       depth: 'all',
-      locale: locale.delivery,
     })
     return renderContent(slot, registry, { ...ctx, links: await resolveLinks(slot, locale) })
   } catch {

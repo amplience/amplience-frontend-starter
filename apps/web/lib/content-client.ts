@@ -65,6 +65,8 @@ const active = async (): Promise<ContentClient> => {
 export const client: ContentClient = {
   getByKey: async <T>(key: string, opts?: ContentRequestOptions) =>
     (await active()).getByKey<T>(key, opts),
+  getByKeys: async <T>(keys: readonly string[], opts?: ContentRequestOptions) =>
+    (await active()).getByKeys<T>(keys, opts),
   getById: async <T>(id: string, opts?: ContentRequestOptions) =>
     (await active()).getById<T>(id, opts),
   listBySchema: async <T>(schemaId: string, opts?: Pick<ContentRequestOptions, 'locale'>) =>
