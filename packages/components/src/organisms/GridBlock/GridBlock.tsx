@@ -60,6 +60,11 @@ export type GridBlockProps = {
    */
   gap?: number
   /**
+   * Padding above and below the section, in px.
+   * Defaults to --grid-block-padding-y (40px at the base scale).
+   */
+  verticalPadding?: number
+  /**
    * Optional heading group rendered above the grid — title, subtitle and
    * description spread straight into SectionHeader. See the `section-header`
    * CMS partial, which delivers this same grouped shape.
@@ -120,6 +125,7 @@ export function GridBlock({
   columnsDesktop = 3,
   minItemWidth = 250,
   gap,
+  verticalPadding,
   backgroundColor,
   sectionHeader,
   maxWidth = 'default',
@@ -133,6 +139,7 @@ export function GridBlock({
     '--grid-block-min-item-width': `${minItemWidth}px`,
   }
   if (gap != null) cssVars['--grid-block-gap'] = `${gap}px`
+  if (verticalPadding != null) cssVars['--grid-block-padding-y'] = `${verticalPadding}px`
 
   return (
     <section

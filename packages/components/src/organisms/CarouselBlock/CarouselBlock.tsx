@@ -37,6 +37,11 @@ export type CarouselBlockProps = {
    * Defaults to the --gap token (16px at the base scale).
    */
   gap?: number
+  /**
+   * Padding above and below the section, in px.
+   * Defaults to --carousel-block-padding-y (40px at the base scale).
+   */
+  verticalPadding?: number
   /** Show the previous/next arrows. Defaults to true. */
   showArrows?: boolean
   /** Show the pagination dots. Defaults to true. */
@@ -121,6 +126,7 @@ export function CarouselBlock({
   slidesTablet,
   slidesDesktop,
   gap,
+  verticalPadding,
   showArrows,
   showDots,
   showScrollbar,
@@ -149,10 +155,14 @@ export function CarouselBlock({
     ...(sectionHeader?.title?.trim() && { label: sectionHeader.title }),
   }
 
+  const cssVars: Record<string, string> | undefined =
+    verticalPadding != null ? { '--carousel-block-padding-y': `${verticalPadding}px` } : undefined
+
   return (
     <section
       className={clsx('CarouselBlock', styles.root, className)}
       data-background-color={backgroundColor}
+      style={cssVars}
     >
       <Container className={styles.container ?? ''} maxWidth={maxWidth} gutter={gutter}>
         <SectionHeader {...(sectionHeader ?? {})} />

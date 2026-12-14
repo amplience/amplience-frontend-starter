@@ -67,4 +67,15 @@ describe('ProductCarouselBlock', () => {
     )
     expect(container.querySelector('[data-background-color="light"]')).not.toBeNull()
   })
+
+  it('sets --product-carousel-block-padding-y when verticalPadding is provided', () => {
+    const { container } = render(<ProductCarouselBlock products={products} verticalPadding={24} />)
+    const style = container.querySelector('section')?.getAttribute('style') ?? ''
+    expect(style).toContain('--product-carousel-block-padding-y: 24px')
+  })
+
+  it('does not set style when verticalPadding is omitted', () => {
+    const { container } = render(<ProductCarouselBlock products={products} />)
+    expect(container.querySelector('section')?.getAttribute('style')).toBeNull()
+  })
 })

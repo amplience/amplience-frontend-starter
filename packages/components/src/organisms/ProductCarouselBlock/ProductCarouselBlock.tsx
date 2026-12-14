@@ -31,6 +31,11 @@ export type ProductCarouselBlockProps = {
   readonly slidesDesktop?: number
   /** Gap between slides, in px. */
   readonly gap?: number
+  /**
+   * Padding above and below the section, in px.
+   * Defaults to --product-carousel-block-padding-y (40px at the base scale).
+   */
+  readonly verticalPadding?: number
   readonly showArrows?: boolean
   readonly showDots?: boolean
   readonly showScrollbar?: boolean
@@ -77,6 +82,7 @@ export function ProductCarouselBlock({
   slidesTablet,
   slidesDesktop,
   gap,
+  verticalPadding,
   showArrows,
   showDots,
   showScrollbar,
@@ -112,10 +118,16 @@ export function ProductCarouselBlock({
     ...(loadPriority != null && { loadPriority }),
   }
 
+  const cssVars: Record<string, string> | undefined =
+    verticalPadding != null
+      ? { '--product-carousel-block-padding-y': `${verticalPadding}px` }
+      : undefined
+
   return (
     <section
       className={clsx('ProductCarouselBlock', styles.root, className)}
       data-background-color={backgroundColor}
+      style={cssVars}
     >
       <Container className={styles.container ?? ''} maxWidth={maxWidth} gutter={gutter}>
         {sectionHeader !== undefined && (

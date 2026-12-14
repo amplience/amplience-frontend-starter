@@ -70,7 +70,7 @@ Each type's schema URI and repository are in its own section below. The icons ar
 
 Blocks are the renderable sections of a page. All eight are members of the [Content Block](#content-block) union, which is what [pages](#page), [blog articles](#blog-article), [products](#product), [slots](#slot), [columns](#columns-block) and [grids](#grid-block) accept — so any block goes anywhere a block is allowed, and nesting is the editor's choice rather than a per-container list.
 
-Four fields recur across blocks, and mean the same thing everywhere: `backgroundColor` ([palette](#colour)), `maxWidth` and `gutter` ([container](#container)), and `sectionHeader` ([section header](#section-header)).
+Five fields recur across blocks, and mean the same thing everywhere: `backgroundColor` ([palette](#colour)), `maxWidth`, `gutter` and `verticalPadding` ([container](#container)), and `sectionHeader` ([section header](#section-header)).
 
 Every block also carries an optional `customCss` field — **Custom CSS (advanced)**, the last field on its Options (or Layout) tab. It is omitted from the tables below because it behaves identically on all eight: CSS scoped to that block and whatever is nested inside it. See [Per-block custom CSS](theming.md#per-block-custom-css) and [Block CSS](#block-css).
 
@@ -121,13 +121,14 @@ A markdown content section with optional CTAs.
 - **Components** [`MarkdownBlock`](../packages/components/src/organisms/MarkdownBlock) (organism) → `Markdown`, `Container`, `Button`
 - **Storybook** [Organisms/MarkdownBlock](https://quadratic-lite-components.vercel.app/?path=/docs/organisms-markdownblock--docs)
 
-| Field             | Label             | Type                                | Req | Notes                                |
-| ----------------- | ----------------- | ----------------------------------- | --- | ------------------------------------ |
-| `content`         | Content           | Localized value                     | ✅  | Markdown source, standard CommonMark |
-| `ctas`            | CTAs              | [Call To Action](#call-to-action)[] |     |                                      |
-| `backgroundColor` | Background colour | [Palette](#colour)                  |     |                                      |
-| `maxWidth`        | Max width         | [Max width](#container)             |     |                                      |
-| `gutter`          | Gutter            | boolean                             |     | Inset content from the viewport edge |
+| Field             | Label                 | Type                                | Req | Notes                                          |
+| ----------------- | --------------------- | ----------------------------------- | --- | ---------------------------------------------- |
+| `content`         | Content               | Localized value                     | ✅  | Markdown source, standard CommonMark           |
+| `ctas`            | CTAs                  | [Call To Action](#call-to-action)[] |     |                                                |
+| `backgroundColor` | Background colour     | [Palette](#colour)                  |     |                                                |
+| `maxWidth`        | Max width             | [Max width](#container)             |     |                                                |
+| `gutter`          | Gutter                | boolean                             |     | Inset content from the viewport edge           |
+| `verticalPadding` | Vertical padding (px) | number                              |     | Space above and below. Empty keeps the default |
 
 ### Media Block
 
@@ -195,6 +196,7 @@ A horizontally scrolling track of content items — cards, media, rich text or h
 | `backgroundColor`                           | Background colour        | [Palette](#colour)                |     |                                                               |
 | `maxWidth`                                  | Max width                | [Max width](#container)           |     |                                                               |
 | `gutter`                                    | Gutter                   | boolean                           |     | Off gives an edge-to-edge track                               |
+| `verticalPadding`                           | Vertical padding (px)    | number                            |     | Space above and below. Empty keeps the default                |
 
 Slides come from [Carousel Item](#carousel-item), not the wider [Content Block](#content-block) union — a carousel cannot be a slide of itself, because two nested horizontal scroll containers contend for the same drag and touch pan (ADR-0020).
 
@@ -208,15 +210,16 @@ A fixed, non-wrapping set of equal-width columns — each item occupies one colu
 - **Components** [`ColumnsBlock`](../packages/components/src/organisms/ColumnsBlock) (organism) → `SectionHeader`, `Container`
 - **Storybook** [Organisms/ColumnsBlock](https://quadratic-lite-components.vercel.app/?path=/docs/organisms-columnsblock--docs)
 
-| Field             | Label              | Type                              | Req | Notes                                       |
-| ----------------- | ------------------ | --------------------------------- | --- | ------------------------------------------- |
-| `sectionHeader`   | Section header     | [Section Header](#section-header) |     |                                             |
-| `items`           | Column Content     | [Content Block](#content-block)[] |     | One content item per column                 |
-| `gap`             | Gap (px)           | number                            |     | Falls back to `var(--gap)` when empty       |
-| `alignItems`      | Vertical alignment | `top` \| `center` \| `bottom`     |     | Alignment of column children within the row |
-| `backgroundColor` | Background colour  | [Palette](#colour)                |     |                                             |
-| `maxWidth`        | Max width          | [Max width](#container)           |     |                                             |
-| `gutter`          | Gutter             | boolean                           |     |                                             |
+| Field             | Label                 | Type                              | Req | Notes                                          |
+| ----------------- | --------------------- | --------------------------------- | --- | ---------------------------------------------- |
+| `sectionHeader`   | Section header        | [Section Header](#section-header) |     |                                                |
+| `items`           | Column Content        | [Content Block](#content-block)[] |     | One content item per column                    |
+| `gap`             | Gap (px)              | number                            |     | Falls back to `var(--gap)` when empty          |
+| `alignItems`      | Vertical alignment    | `top` \| `center` \| `bottom`     |     | Alignment of column children within the row    |
+| `backgroundColor` | Background colour     | [Palette](#colour)                |     |                                                |
+| `maxWidth`        | Max width             | [Max width](#container)           |     |                                                |
+| `gutter`          | Gutter                | boolean                           |     |                                                |
+| `verticalPadding` | Vertical padding (px) | number                            |     | Space above and below. Empty keeps the default |
 
 ### Grid Block
 
@@ -239,6 +242,7 @@ A wrapping grid of content items — fixed columns per breakpoint, or auto-fit b
 | `backgroundColor`                                    | Background colour      | [Palette](#colour)                |     |                                                                                                 |
 | `maxWidth`                                           | Max width              | [Max width](#container)           |     |                                                                                                 |
 | `gutter`                                             | Gutter                 | boolean                           |     |                                                                                                 |
+| `verticalPadding`                                    | Vertical padding (px)  | number                            |     | Space above and below. Empty keeps the default                                                  |
 
 ### Product Carousel Block
 
@@ -254,17 +258,18 @@ It holds product references, not links to [products](#product): the renderer res
 
 How the field is edited depends on the hub. `hub:import` seeds it with the eComm Toolkit [product picker](working-with-a-hub.md#product-pickers) (search by keyword or category) for the hub's main PIM — `"mainPim"` on its entry in `amplience.config.json`: the Amplience PIM one, which finds [Product](#product) items in the hub, or the commercetools one. Both store SKUs. The schema in the repo is the same either way — the picker is added at import time.
 
-| Field                                             | Label             | Type                                  | Req | Notes                                                              |
-| ------------------------------------------------- | ----------------- | ------------------------------------- | --- | ------------------------------------------------------------------ |
-| `sectionHeader`                                   | Section header    | [Section Header](#section-header)     |     |                                                                    |
-| `products`                                        | Products          | string[]                              | ✓   | SKUs or product ids, one per slide, in display order. At least one |
-| `slidesMobile` / `slidesTablet` / `slidesDesktop` | Slides visible    | [Carousel Options](#carousel-options) |     | Fractional values leave the next slide peeking, e.g. `1.2`         |
-| `gap` / `scrollStep`                              | Gap, scroll step  | [Carousel Options](#carousel-options) |     | `scrollStep` defaults to `slide`                                   |
-| `showArrows` / `showDots` / `showScrollbar`       | Controls          | [Carousel Options](#carousel-options) |     | Arrows on by default; dots and scrollbar off                       |
-| `dragToScroll`                                    | Drag to scroll    | [Carousel Options](#carousel-options) |     | On by default                                                      |
-| `backgroundColor`                                 | Background colour | [Palette](#colour)                    |     |                                                                    |
-| `maxWidth`                                        | Max width         | [Max width](#container)               |     |                                                                    |
-| `gutter`                                          | Gutter            | boolean                               |     | Off for an edge-to-edge rail                                       |
+| Field                                             | Label                 | Type                                  | Req | Notes                                                              |
+| ------------------------------------------------- | --------------------- | ------------------------------------- | --- | ------------------------------------------------------------------ |
+| `sectionHeader`                                   | Section header        | [Section Header](#section-header)     |     |                                                                    |
+| `products`                                        | Products              | string[]                              | ✓   | SKUs or product ids, one per slide, in display order. At least one |
+| `slidesMobile` / `slidesTablet` / `slidesDesktop` | Slides visible        | [Carousel Options](#carousel-options) |     | Fractional values leave the next slide peeking, e.g. `1.2`         |
+| `gap` / `scrollStep`                              | Gap, scroll step      | [Carousel Options](#carousel-options) |     | `scrollStep` defaults to `slide`                                   |
+| `showArrows` / `showDots` / `showScrollbar`       | Controls              | [Carousel Options](#carousel-options) |     | Arrows on by default; dots and scrollbar off                       |
+| `dragToScroll`                                    | Drag to scroll        | [Carousel Options](#carousel-options) |     | On by default                                                      |
+| `backgroundColor`                                 | Background colour     | [Palette](#colour)                    |     |                                                                    |
+| `maxWidth`                                        | Max width             | [Max width](#container)               |     |                                                                    |
+| `gutter`                                          | Gutter                | boolean                               |     | Off for an edge-to-edge rail                                       |
+| `verticalPadding`                                 | Vertical padding (px) | number                                |     | Space above and below. Empty keeps the default                     |
 
 ### Multi-PIM Product Carousel (demo)
 
@@ -785,10 +790,11 @@ The product and category pickers are the eComm Toolkit extension for the hub's m
 
 [`partials/container`](../packages/hub-management/content-type-schemas/schemas/partials_container.json) — the `Container` atom's authoring contract, referenced property-by-property by the blocks that wrap their content in one.
 
-| Definition  | Values                                                                                   |
-| ----------- | ---------------------------------------------------------------------------------------- |
-| `max-width` | **Max width**: `narrow`, `default`, `wide`, `none`; defaults to `default`                |
-| `gutter`    | **Gutter**: boolean, with a generic help text that blocks override to name what is inset |
+| Definition         | Values                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| `max-width`        | **Max width**: `narrow`, `default`, `wide`, `none`; defaults to `default`                       |
+| `gutter`           | **Gutter**: boolean, with a generic help text that blocks override to name what is inset        |
+| `vertical-padding` | **Vertical padding (px)**: number ≥ 0; empty keeps the block's default (40px at the base scale) |
 
 ### Block CSS
 

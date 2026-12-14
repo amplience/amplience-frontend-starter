@@ -31,6 +31,7 @@
               "/backgroundColor",
               "/maxWidth",
               "/gutter",
+              "/verticalPadding",
               "/customCss"
             ]
           }
@@ -88,6 +89,13 @@
         },
         {
           "description": "Inset grid items from the viewport edge with horizontal padding."
+        }
+      ]
+    },
+    "verticalPadding": {
+      "allOf": [
+        {
+          "$ref": "https://quadratic.amplience.com/v2/partials/container#/definitions/vertical-padding"
         }
       ]
     },
@@ -153,6 +161,7 @@
     "backgroundColor",
     "maxWidth",
     "gutter",
+    "verticalPadding",
     "customCss"
   ]
 }

@@ -24,6 +24,11 @@ export type ColumnsBlockProps = {
    */
   gap?: number
   /**
+   * Padding above and below the section, in px.
+   * Defaults to --columns-block-padding-y (40px at the base scale).
+   */
+  verticalPadding?: number
+  /**
    * Vertical alignment of column children within the row.
    * Defaults to 'stretch' (columns fill the tallest child's height).
    */
@@ -75,6 +80,7 @@ export type ColumnsBlockProps = {
 export function ColumnsBlock({
   children,
   gap,
+  verticalPadding,
   alignItems,
   backgroundColor,
   sectionHeader,
@@ -85,6 +91,7 @@ export function ColumnsBlock({
   const alignItemsMap = { top: 'start', center: 'center', bottom: 'end' } as const
   const cssVars: Record<string, string> = {}
   if (gap != null) cssVars['--columns-block-gap'] = `${gap}px`
+  if (verticalPadding != null) cssVars['--columns-block-padding-y'] = `${verticalPadding}px`
   if (alignItems != null) cssVars['--columns-block-align-items'] = alignItemsMap[alignItems]
 
   return (

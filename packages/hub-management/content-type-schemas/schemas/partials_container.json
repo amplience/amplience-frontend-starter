@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://quadratic.amplience.com/v2/partials/container",
   "title": "Container",
-  "description": "The Container atom's authoring contract — the max-width cap and gutter toggle that map directly to its props (packages/components/src/atoms/Container). Each is a definition referenced at property level by the blocks that wrap their content in a Container, so the value set lives in one place and every block offers the same controls.",
+  "description": "The Container atom's authoring contract — the max-width cap and gutter toggle that map directly to its props (packages/components/src/atoms/Container), plus the vertical padding a block puts around it. Each is a definition referenced at property level by the blocks that wrap their content in a Container, so the value set lives in one place and every block offers the same controls.",
   "type": "object",
   "definitions": {
     "max-width": {
@@ -15,6 +15,12 @@
       "title": "Gutter",
       "description": "Inset the content from the viewport edge with horizontal padding. Leave off for an edge-to-edge layout.",
       "type": "boolean"
+    },
+    "vertical-padding": {
+      "title": "Vertical padding (px)",
+      "description": "Space above and below the block. Leave empty for the default (40px at the base scale).",
+      "type": "number",
+      "minimum": 0
     }
   }
 }
