@@ -46,6 +46,9 @@ jobs:
       - name: Test + coverage
         run: pnpm test:coverage
 
+      - name: Build extension
+        run: pnpm --filter @amplience/frontend-starter-extension build
+
   docs-sync:
     name: Docs fixtures in sync
     runs-on: ubuntu-latest

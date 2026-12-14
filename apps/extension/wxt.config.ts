@@ -1,12 +1,11 @@
 import { defineConfig } from 'wxt'
 
 export default defineConfig({
-  extensionApi: 'chrome',
   manifest: {
     name: 'Amplience Frontend Helper',
     description:
       'Demo tooling for Amplience Frontend Starter sites — cache busting, segment switching, theme preview.',
-    version: '0.1.0',
+    version: '0.2.0',
     icons: {
       '16': 'icons/icon-16.png',
       '32': 'icons/icon-32.png',
