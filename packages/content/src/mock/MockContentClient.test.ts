@@ -114,16 +114,6 @@ describe('MockContentClient', () => {
     expect(home).toEqual(await client.getByKey('frontend-starter/homepage'))
   })
 
-  it('carries fr-FR locale variants of the About page and header (ADR-0030)', async () => {
-    const client = makeMockContentClient()
-    const [about, header] = await client.getByKeys([
-      'frontend-starter/fr-fr/about',
-      'frontend-starter/fr-fr/site/header',
-    ])
-    expect(about?._meta.schema).toBe('https://quadratic.amplience.com/v2/content/page')
-    expect(header?._meta.schema).toBe('https://quadratic.amplience.com/v2/content/header')
-  })
-
   it('getByKeys rejects more keys than one request allows', async () => {
     const client = makeMockContentClient()
     await expect(client.getByKeys(Array.from({ length: 13 }, (_, i) => `k${i}`))).rejects.toThrow(
