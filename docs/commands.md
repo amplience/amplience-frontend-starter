@@ -20,13 +20,14 @@ Two things worth knowing before you start:
 No Amplience hub and no credentials needed — these run against the bundled
 fixture data, fully offline.
 
-| Command      | What it does                                                                                                                                |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm i`     | Installs all workspace dependencies <br/>(alias of `pnpm install`)                                                                          |
-| `pnpm dev`   | Starts the Next.js dev server on [localhost:3000](http://localhost:3000) <br/>(Or [localhost:3001](http://localhost:3001)+ if 3000 is busy) |
-| `pnpm build` | Builds a production build of `apps/web`                                                                                                     |
-| `pnpm start` | Serves the production build <br/>(run `pnpm build` first)                                                                                   |
-| `pnpm sb`    | Runs storybook on [localhost:6006](http://localhost:6006) <br/>(alias of `pnpm storybook`)                                                  |
+| Command                   | What it does                                                                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm i`                  | Installs all workspace dependencies <br/>(alias of `pnpm install`)                                                                          |
+| `pnpm dev`                | Starts the Next.js dev server on [localhost:3000](http://localhost:3000) <br/>(Or [localhost:3001](http://localhost:3001)+ if 3000 is busy) |
+| `pnpm build`              | Builds a production build of `apps/web`                                                                                                     |
+| `pnpm start`              | Serves the production build <br/>(run `pnpm build` first)                                                                                   |
+| `pnpm sb`                 | Runs storybook on [localhost:6006](http://localhost:6006) <br/>(alias of `pnpm storybook`)                                                  |
+| `pnpm storybook:browsers` | Downloads the browser Storybook's test panel runs stories in <br/>(one-off; see [Storybook](storybook.md))                                  |
 
 ## Quality gates
 

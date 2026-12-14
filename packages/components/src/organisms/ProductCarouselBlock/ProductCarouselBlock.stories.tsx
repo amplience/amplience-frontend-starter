@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
-import { products } from '../ProductCarousel/ProductCarousel.stories'
+import { storyResolvedProducts as products } from '../../fixtures/products'
 import { ProductCarouselBlock } from './ProductCarouselBlock'
 
 const meta = {

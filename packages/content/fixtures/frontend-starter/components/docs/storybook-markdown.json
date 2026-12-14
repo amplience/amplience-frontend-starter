@@ -11,7 +11,7 @@
       "values": [
         {
           "locale": "en-US",
-          "value": "1. Start Storybook\\\n   `pnpm sb` or `pnpm storybook`\n\n2. View the results in a browser at\\\n   [http://localhost:6006](http://localhost:6006)"
+          "value": "1. Start Storybook\\\n   `pnpm sb` or `pnpm storybook`\n\n2. View the results in a browser at\\\n   [http://localhost:6006](http://localhost:6006)\n\n3. Optional: to run the stories as tests from Storybook's test panel, download its browser once\\\n   `pnpm storybook:browsers`\\\n   Re-run it after a Playwright upgrade if the panel reports a missing executable."
         }
       ],
       "_meta": {
