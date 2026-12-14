@@ -18,7 +18,7 @@ pnpm --filter @amplience/frontend-starter-extension zip     # → apps/extension
 pnpm --filter @amplience/frontend-starter-extension dev     # live-reloading dev build
 ```
 
-CI builds the zip on every run and attaches it to the workflow as an artefact.
+CI builds the extension on every run to check it still compiles.
 
 ## Install (unpacked)
 
