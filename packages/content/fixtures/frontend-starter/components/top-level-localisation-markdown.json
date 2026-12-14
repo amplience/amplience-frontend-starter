@@ -1,0 +1,25 @@
+{
+  "id": "0178b5f9-69f9-5e4a-a802-639a867db2ea",
+  "label": "Top-level localisation — rich text",
+  "body": {
+    "_meta": {
+      "schema": "https://quadratic.amplience.com/v2/content/markdown-block",
+      "name": "Top-level localisation — rich text",
+      "deliveryId": "0178b5f9-69f9-5e4a-a802-639a867db2ea"
+    },
+    "content": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "This is a whole page worth of content just in English. The idea is that we localise the page (and its contents) completely to another language, which creates duplicates of all the localised items and places them in separate content repositories.\n\nThere the content can be translated and targeted at the local customers' wants and needs."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "ctas": [],
+    "maxWidth": "default",
+    "gutter": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "c211137e-0467-577e-b1de-609361423959",
+  "label": "Top-level localisation — hero",
+  "body": {
+    "_meta": {
+      "schema": "https://quadratic.amplience.com/v2/content/hero",
+      "name": "Top-level localisation — hero",
+      "deliveryId": "c211137e-0467-577e-b1de-609361423959"
+    },
+    "preTitle": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Test Top-Level Localised Page"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Welcome!"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "subtitle": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "I am English content"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "media": {
+      "mediaType": "ManualImage",
+      "image": {
+        "src": "https://fastly.picsum.photos/id/81/5000/3250.jpg?hmac=gFiddUc7I25C06HUIMesyaFCjSOWE3L3uDl0QSyuX4M",
+        "alt": "The woods",
+        "width": 5000,
+        "height": 3250
+      }
+    },
+    "mobileOverride": false,
+    "contentPositionMobile": "overlay",
+    "contentPositionDesktop": "overlay",
+    "verticalPosition": "top",
+    "heightBehaviour": "fitToContent",
+    "maxWidth": "default",
+    "overlayColor": "dark",
+    "overlayStyle": "solid",
+    "overlayIntensity": 50,
+    "backgroundColor": "dark",
+    "ctas": []
+  }
+}

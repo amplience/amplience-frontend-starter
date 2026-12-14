@@ -25,6 +25,8 @@ import blogGettingStartedBody from '../../../fixtures/frontend-starter/component
 import blogQuadraticAcceleratorBody from '../../../fixtures/frontend-starter/components/blog/quadratic-accelerator-body.json' with { type: 'json' }
 import contributingHero from '../../../fixtures/frontend-starter/components/contributing-hero.json' with { type: 'json' }
 import contributingMarkdown from '../../../fixtures/frontend-starter/components/contributing-markdown.json' with { type: 'json' }
+import topLevelLocalisationHeroDeDe from '../../../fixtures/frontend-starter/components/de-de/top-level-localisation-hero.json' with { type: 'json' }
+import topLevelLocalisationMarkdownDeDe from '../../../fixtures/frontend-starter/components/de-de/top-level-localisation-markdown.json' with { type: 'json' }
 import docsHero from '../../../fixtures/frontend-starter/components/docs-hero.json' with { type: 'json' }
 import docsMarkdown from '../../../fixtures/frontend-starter/components/docs-markdown.json' with { type: 'json' }
 import siteFooterMenuDocumentation from '../../../fixtures/frontend-starter/components/footer/site-footer-menu-documentation.json' with { type: 'json' }
@@ -107,11 +109,14 @@ import homeMerchCarousel from '../../../fixtures/frontend-starter/components/hom
 import mediaVideoAmbient from '../../../fixtures/frontend-starter/components/media/video-ambient.json' with { type: 'json' }
 import mediaVideoPlayer from '../../../fixtures/frontend-starter/components/media/video-player.json' with { type: 'json' }
 import notFoundHero from '../../../fixtures/frontend-starter/components/not-found-hero.json' with { type: 'json' }
+import topLevelLocalisationHero from '../../../fixtures/frontend-starter/components/top-level-localisation-hero.json' with { type: 'json' }
+import topLevelLocalisationMarkdown from '../../../fixtures/frontend-starter/components/top-level-localisation-markdown.json' with { type: 'json' }
 import aboutPage from '../../../fixtures/frontend-starter/pages/about.json' with { type: 'json' }
 import blogContentModellingPage from '../../../fixtures/frontend-starter/pages/blog/content-modelling.json' with { type: 'json' }
 import blogGettingStartedPage from '../../../fixtures/frontend-starter/pages/blog/getting-started.json' with { type: 'json' }
 import blogQuadraticAcceleratorPage from '../../../fixtures/frontend-starter/pages/blog/quadratic-accelerator.json' with { type: 'json' }
 import contributingPage from '../../../fixtures/frontend-starter/pages/contributing.json' with { type: 'json' }
+import topLevelLocalisationPageDeDe from '../../../fixtures/frontend-starter/pages/de-de/top-level-localisation.json' with { type: 'json' }
 import docsPage from '../../../fixtures/frontend-starter/pages/docs.json' with { type: 'json' }
 import homePage from '../../../fixtures/frontend-starter/pages/home.json' with { type: 'json' }
 import productAmplienceBaseballCap from '../../../fixtures/frontend-starter/pages/products/amplience-baseball-cap.json' with { type: 'json' }
@@ -119,6 +124,7 @@ import productAmplienceBeanie from '../../../fixtures/frontend-starter/pages/pro
 import productAmplienceBrandedSmartwatch from '../../../fixtures/frontend-starter/pages/products/amplience-branded-smartwatch.json' with { type: 'json' }
 import productAmplienceToteBag from '../../../fixtures/frontend-starter/pages/products/amplience-tote-bag.json' with { type: 'json' }
 import productAmplienceTravelMug from '../../../fixtures/frontend-starter/pages/products/amplience-travel-mug.json' with { type: 'json' }
+import topLevelLocalisationPage from '../../../fixtures/frontend-starter/pages/top-level-localisation.json' with { type: 'json' }
 import siteAudiences from '../../../fixtures/frontend-starter/site-components/audiences.json' with { type: 'json' }
 import siteCustomCss from '../../../fixtures/frontend-starter/site-components/custom-css.json' with { type: 'json' }
 import aboutMainSlot from '../../../fixtures/frontend-starter/slots/about-main.json' with { type: 'json' }
@@ -240,6 +246,13 @@ const fixtures: readonly EnrichedContentItem[] = [
   aboutAudienceContentDefault,
   aboutAudienceContentVip,
   aboutAudienceContentNewCustomer,
+  // Locale variant by delivery key (ADR-0030): shared page plus its de-DE variant.
+  topLevelLocalisationPage,
+  topLevelLocalisationHero,
+  topLevelLocalisationMarkdown,
+  topLevelLocalisationPageDeDe,
+  topLevelLocalisationHeroDeDe,
+  topLevelLocalisationMarkdownDeDe,
   contributingPage,
   contributingMainSlot,
   contributingHero,
