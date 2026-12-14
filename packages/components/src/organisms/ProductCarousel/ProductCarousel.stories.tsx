@@ -1,12 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
-import type { ResolvedProduct } from '@amplience/frontend-starter-types'
-
-import { storyResolvedProducts } from '../../fixtures/products'
+import { storyResolvedProducts as products } from '../../fixtures/products'
 import { ProductCarousel } from './ProductCarousel'
-
-/** The fixture products as resolved products (shared with ProductCarouselBlock's stories). */
-export const products: readonly ResolvedProduct[] = storyResolvedProducts
 
 const meta = {
   title: 'Organisms/ProductCarousel',

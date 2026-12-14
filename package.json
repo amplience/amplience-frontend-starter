@@ -59,6 +59,7 @@
     "listeners:push": "pnpm --filter @amplience/frontend-starter-hub-management listeners:push",
     "sb": "pnpm storybook",
     "storybook": "pnpm --filter @amplience/frontend-starter-components storybook",
+    "storybook:browsers": "pnpm --filter @amplience/frontend-starter-components exec playwright install chromium",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
