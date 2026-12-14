@@ -46,6 +46,16 @@ jobs:
       - name: Test + coverage
         run: pnpm test:coverage
 
+      - name: Build extension
+        run: pnpm --filter @amplience/frontend-starter-extension zip
+
+      - name: Upload extension artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-helper-extension
+          path: apps/extension/.output/*.zip
+          if-no-files-found: error
+
   docs-sync:
     name: Docs fixtures in sync
     runs-on: ubuntu-latest
