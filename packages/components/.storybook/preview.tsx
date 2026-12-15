@@ -81,11 +81,6 @@ const preview: Preview = {
     // layout (Container, Stack, and future molecules/organisms) override with
     // layout: 'fullscreen' in their own meta.
     layout: 'centered',
-    options: {
-      storySort: {
-        order: ['Intro', 'Atoms', 'Molecules', 'Organisms', 'Templates', 'Pages'],
-      },
-    },
     viewport: {
       options: customViewports,
     },
@@ -101,7 +96,6 @@ const preview: Preview = {
   globalTypes: {
     brand: {
       description: 'Active brand theme ([data-brand])',
-      defaultValue: 'default',
       toolbar: {
         title: 'Brand',
         icon: 'paintbrush',
@@ -133,6 +127,7 @@ const preview: Preview = {
       )
     },
   ],
+  initialGlobals: { brand: 'default' },
 }
 
 export default preview
