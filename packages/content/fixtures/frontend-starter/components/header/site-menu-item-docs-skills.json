@@ -1,0 +1,52 @@
+{
+  "id": "e3575ffe-6bc1-58ab-a0b5-2ffd2ca0fd7b",
+  "label": "Menu item: Docs — Skills",
+  "body": {
+    "_meta": {
+      "name": "Menu item: Docs — Skills",
+      "schema": "https://quadratic.amplience.com/v2/content/menu-item",
+      "deliveryId": "e3575ffe-6bc1-58ab-a0b5-2ffd2ca0fd7b"
+    },
+    "label": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Skills"
+        },
+        {
+          "locale": "en-GB",
+          "value": "Skills"
+        },
+        {
+          "locale": "es-ES",
+          "value": "Skills"
+        },
+        {
+          "locale": "fr-FR",
+          "value": "Skills"
+        },
+        {
+          "locale": "de-DE",
+          "value": "Skills"
+        },
+        {
+          "locale": "it-IT",
+          "value": "Skills"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "link": {
+      "type": "page",
+      "page": {
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-reference"
+        },
+        "contentType": "https://quadratic.amplience.com/v2/content/page",
+        "id": "5e0dc0fa-bec8-5a4c-9c8d-b5bfefa47509"
+      }
+    }
+  }
+}

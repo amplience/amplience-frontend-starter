@@ -41,6 +41,7 @@ Your next steps will likely be to use:
 - [Command reference](docs/commands.md) — every terminal command and its Environment Manager equivalent
 - [Deploying a site](docs/deploying.md) — host `apps/web` and point it at a hub
 - [Theming](docs/theming.md) — update/override design tokens or apply custom CSS, all managed from the codebase or the CMS
+- [Skills](docs/skills.md) — agent skills for content types, Workforce flows and brand fixture sets
 - [Editor setup](docs/editor-setup.md) — optional on-save formatting & lint config
 - [Troubleshooting](docs/troubleshooting.md) — common gotchas
 - [Contributing](CONTRIBUTING.md) — workflow and conventions

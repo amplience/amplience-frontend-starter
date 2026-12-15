@@ -199,7 +199,7 @@ describe('MockContentClient', () => {
           i._meta.deliveryId ===
           fixtureIdFor('frontend-starter', 'components/header/site-hierarchy-menu-item-docs'),
       )
-      expect(docs?.children).toHaveLength(10)
+      expect(docs?.children).toHaveLength(11)
     })
 
     it('assembles the anyafinn commerce tree (ADR-0024)', async () => {
