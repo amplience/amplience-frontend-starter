@@ -869,7 +869,7 @@ export function EnvironmentCard({
     }
   }
 
-  const allEmpty = stats !== null && stats.schemas === 0 && stats.types === 0 && stats.items === 0
+  const allEmpty = stats?.schemas === 0 && stats.types === 0 && stats.items === 0
   /**
    * Nothing on the hub at all — a brand-new one, or a just-wiped one.
    *

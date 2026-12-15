@@ -14,8 +14,8 @@
   "dependencies": {},
   "devDependencies": {
     "@amplience/frontend-starter-config": "workspace:*",
-    "@types/chrome": "^0.2.5",
+    "@types/chrome": "^0.3.10",
     "typescript": "^6.0.3",
-    "wxt": "^0.21.3"
+    "wxt": "^0.21.5"
   }
 }
