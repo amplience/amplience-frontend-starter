@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { getAudiences } from '../../../lib/audiences-request'
 import { addChildCategories } from '../../../lib/child-categories'
 import { client, siteName } from '../../../lib/content-client'
+import { getLocalized } from '../../../lib/locale-variants'
 import { localeForSlug } from '../../../lib/locales'
 import { getPreviewHost, siteBasePath } from '../../../lib/preview-request'
 import { registry } from '../../../lib/registry'
@@ -39,7 +40,7 @@ export default async function SiteLayout({
   const previewHost = await getPreviewHost()
   const fetchChrome = async (key: string) =>
     addChildCategories(
-      await client.getByKey(`${siteName}/site/${key}`, { depth: 'all', locale: locale.delivery }),
+      await getLocalized(client, siteName, `${siteName}/site/${key}`, locale, { depth: 'all' }),
       locale,
     )
   const [headerResult, footerResult] = await Promise.allSettled([

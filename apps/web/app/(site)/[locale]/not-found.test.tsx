@@ -87,6 +87,7 @@ describe('localized 404 — resilient fallback', () => {
     // fetch fails too — the boundary must still render a complete page.
     state.stubClient = {
       getByKey: () => Promise.reject(new Error('hub unreachable')),
+      getByKeys: () => Promise.reject(new Error('hub unreachable')),
       getById: () => Promise.reject(new Error('unused')),
       listBySchema: () => Promise.reject(new Error('unused')),
       getHierarchy: () => Promise.reject(new Error('unused')),

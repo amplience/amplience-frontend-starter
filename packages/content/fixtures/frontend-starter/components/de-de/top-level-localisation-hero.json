@@ -1,0 +1,64 @@
+{
+  "id": "ad9a2b60-5a73-5881-b615-50aaacc80618",
+  "label": "Top-level localisation — hero (de-DE)",
+  "body": {
+    "_meta": {
+      "schema": "https://quadratic.amplience.com/v2/content/hero",
+      "name": "Top-level localisation — hero (de-DE)",
+      "deliveryId": "ad9a2b60-5a73-5881-b615-50aaacc80618"
+    },
+    "preTitle": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Test Top-Level Localised Page (auf Deutsch)"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Willkommen!"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "subtitle": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Ich bin Deutsch"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "media": {
+      "mediaType": "ManualImage",
+      "image": {
+        "src": "https://fastly.picsum.photos/id/83/2560/1920.jpg?hmac=LFdAxfpbYKs0hZr0LhHVWyqXarWGg7FtM8pIzJPBc0w",
+        "alt": "Der Wald",
+        "width": 2560,
+        "height": 1920
+      }
+    },
+    "mobileOverride": false,
+    "contentPositionMobile": "overlay",
+    "contentPositionDesktop": "overlay",
+    "verticalPosition": "top",
+    "heightBehaviour": "fitToContent",
+    "maxWidth": "default",
+    "overlayColor": "dark",
+    "overlayStyle": "solid",
+    "overlayIntensity": 50,
+    "backgroundColor": "dark",
+    "ctas": []
+  }
+}

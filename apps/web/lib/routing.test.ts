@@ -43,6 +43,13 @@ describe('deliveryKeyForSlug', () => {
     expect(deliveryKeyForSlug(SITE, ['header', 'promo'])).toBe('acme/header/promo')
     expect(deliveryKeyForSlug(SITE, ['headers'])).toBe('acme/headers')
   })
+
+  it('returns null when the path leads with a configured locale slug (ADR-0030)', () => {
+    // Tests run with the zero-config default, so en-us is the one configured locale.
+    expect(deliveryKeyForSlug(SITE, ['en-us', 'about'])).toBeNull()
+    expect(deliveryKeyForSlug(SITE, ['en-us'])).toBeNull()
+    expect(deliveryKeyForSlug(SITE, ['about', 'en-us'])).toBe('acme/about/en-us')
+  })
 })
 
 describe('pathForDeliveryKey', () => {

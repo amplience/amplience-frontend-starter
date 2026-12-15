@@ -82,6 +82,8 @@ If you don't set `SITE_NAME`, the namespace is the fixture set's name — `FIXTU
 
 Set it explicitly where the two would otherwise disagree — a hub carrying several sets, or a partner serving the starter set under their own name. The Environment Manager writes `SITE_NAME` and `FIXTURE_SET` together for exactly that reason: one says which namespace, the other which content, and a stale value in one silently re-targets the other.
 
+A locale's own version of a page or of site furniture is keyed with the locale's URL segment after the site name — `acme/fr-fr/about`, `acme/fr-fr/site/header` — and served in place of the shared item for that locale only (see [locale variants](content-types.md#localisation)). That makes a leading locale segment reserved: no page path can start with one.
+
 Set `SITE_NAME` explicitly for a namespace that isn't a set's name (lowercase letters, digits, single hyphens — and pick it once: it's baked into every delivery key, so changing it later means re-keying all content).
 
 ## Registering a deployed site

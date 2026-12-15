@@ -33,11 +33,17 @@
  * keys sets `canonicalUrl` in its content, which overrides the
  * self-referencing default the route passes in.
  *
- * Still out of scope, by design of this seam: locale prefixes and special
- * subroutes (`/c/…`, `/d/…`) land here when they arrive. The site name
+ * A leading locale slug is reserved too: `<site>/fr-fr/about` is the French
+ * variant of `<site>/about` (ADR-0030), served at `/fr-fr/about` through the
+ * `[locale]` segment, never as a page path of its own.
+ *
+ * Still out of scope, by design of this seam: special subroutes (`/c/…`,
+ * `/d/…`) land here when they arrive. The site name
  * itself is resolved once, in `resolveContentConfig` (ADR-0003's seam) —
  * these functions just receive it.
  */
+
+import { isLocaleSlug } from './locales'
 
 /** The site-relative delivery key the root path serves — a blank key isn't possible. */
 export const HOMEPAGE_DELIVERY_KEY = 'homepage'
@@ -60,7 +66,8 @@ export const deliveryKeyForSlug = (
   const segments = slug ?? []
   if (segments.length === 0) return `${site}/${HOMEPAGE_DELIVERY_KEY}`
   const relative = segments.join('/')
-  return RESERVED_DELIVERY_KEYS.has(relative) ? null : `${site}/${relative}`
+  if (RESERVED_DELIVERY_KEYS.has(relative) || isLocaleSlug(segments[0]!)) return null
+  return `${site}/${relative}`
 }
 
 /**

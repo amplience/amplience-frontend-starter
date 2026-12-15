@@ -98,6 +98,18 @@ export type ContentRequestOptions = {
   readonly locale?: string
 }
 
+/** Most keys one `getByKeys` call accepts — the Delivery API's `content/fetch` limit. */
+export const MAX_KEYS_PER_FETCH = 12
+
+/** Throws when a batch read asks for more keys than one request allows. */
+export const assertFetchSize = (keys: readonly string[]): void => {
+  if (keys.length > MAX_KEYS_PER_FETCH) {
+    throw new Error(
+      `getByKeys: ${keys.length} keys requested; one request allows ${MAX_KEYS_PER_FETCH}.`,
+    )
+  }
+}
+
 /** Discriminator for typed errors emitted by any ContentClient implementation. */
 export type ContentClientErrorKind =
   'not-found' | 'unauthorised' | 'network' | 'malformed' | 'unknown'

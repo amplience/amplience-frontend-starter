@@ -23,6 +23,12 @@
  *   has been torn down and rebuilt several times therefore answers with one
  *   copy per cycle. `duplicateSlugs` reports them so the condition is visible
  *   in server logs rather than silently rendering as a wall of repeats.
+ *
+ *   Locale variants (ADR-0030). Given a locale slug, `<site>/<locale>/blog/<slug>`
+ *   items are that locale's variants: a variant replaces the shared article
+ *   with the same slug, and a variant with no shared article is listed for
+ *   that locale only. Without one, variant keys fall outside `<site>/blog/`
+ *   and stay out, which is what the default locale wants.
  */
 
 /** One article, paired with the slug its public URL uses. */
@@ -61,9 +67,11 @@ const publishDateOf = (item: WithMeta): string => {
   return typeof withDate.publishDate === 'string' ? withDate.publishDate : ''
 }
 
+type Scoped<T> = BlogArchiveEntry<T> & { readonly variant: boolean }
+
 /**
  * Turn a schema-wide read into this site's archive: newest first, one entry
- * per slug.
+ * per slug, a locale variant winning over the shared article.
  *
  * Ordering is `publishDate` descending, then delivery id ascending. The second
  * key only decides ties, which in practice means duplicate claims on one slug —
@@ -75,14 +83,19 @@ const publishDateOf = (item: WithMeta): string => {
 export const blogArchiveFromItems = <T extends WithMeta>(
   items: readonly T[],
   siteName: string,
+  localeSlug?: string,
 ): BlogArchive<T> => {
   const blogPrefix = `${siteName}/blog/`
+  const variantPrefix = localeSlug === undefined ? undefined : `${siteName}/${localeSlug}/blog/`
 
   const scoped = items
-    .flatMap((article) => {
+    .flatMap((article): Scoped<T>[] => {
       const key = deliveryKeyFromMeta(article._meta)
+      if (variantPrefix !== undefined && key?.startsWith(variantPrefix)) {
+        return [{ article, slug: key.slice(variantPrefix.length), variant: true }]
+      }
       if (!key?.startsWith(blogPrefix)) return []
-      return [{ article, slug: key.slice(blogPrefix.length) }]
+      return [{ article, slug: key.slice(blogPrefix.length), variant: false }]
     })
     .sort((a, b) => {
       const byDate = publishDateOf(b.article).localeCompare(publishDateOf(a.article))
@@ -90,18 +103,24 @@ export const blogArchiveFromItems = <T extends WithMeta>(
       return deliveryIdFromMeta(a.article._meta).localeCompare(deliveryIdFromMeta(b.article._meta))
     })
 
-  const entries: BlogArchiveEntry<T>[] = []
+  const winners = new Map<string, Scoped<T>>()
   const duplicateSlugs: string[] = []
   const seen = new Set<string>()
   for (const entry of scoped) {
-    if (seen.has(entry.slug)) {
+    // A variant and its shared article are not duplicates; two of either are.
+    const claim = `${entry.variant ? 'variant' : 'shared'}:${entry.slug}`
+    if (seen.has(claim)) {
       if (!duplicateSlugs.includes(entry.slug)) duplicateSlugs.push(entry.slug)
       continue
     }
-    seen.add(entry.slug)
-    entries.push(entry)
+    seen.add(claim)
+    const current = winners.get(entry.slug)
+    if (current === undefined || (entry.variant && !current.variant)) winners.set(entry.slug, entry)
   }
 
+  const entries = scoped
+    .filter((entry) => winners.get(entry.slug) === entry)
+    .map(({ article, slug }) => ({ article, slug }))
   return { entries, duplicateSlugs }
 }
 

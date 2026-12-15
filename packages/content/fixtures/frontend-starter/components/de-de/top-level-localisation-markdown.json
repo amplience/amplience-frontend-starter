@@ -1,0 +1,25 @@
+{
+  "id": "7c37e5e3-5ab1-5a25-95e4-dc150ffeda65",
+  "label": "Top-level localisation — rich text (de-DE)",
+  "body": {
+    "_meta": {
+      "schema": "https://quadratic.amplience.com/v2/content/markdown-block",
+      "name": "Top-level localisation — rich text (de-DE)",
+      "deliveryId": "7c37e5e3-5ab1-5a25-95e4-dc150ffeda65"
+    },
+    "content": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Dies ist eine ganze Seite voller Inhalte, die derzeit nur auf Englisch vorliegen. Die Idee dahinter ist, die Seite (samt ihrer Inhalte) vollständig für eine andere Sprache zu lokalisieren. Dabei werden Duplikate aller lokalisierten Elemente erstellt und in separaten Content-Repositories abgelegt.\n\nDort können die Inhalte anschließend übersetzt und gezielt auf die Wünsche und Bedürfnisse der lokalen Kundinnen und Kunden zugeschnitten werden."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "ctas": [],
+    "maxWidth": "default",
+    "gutter": true
+  }
+}

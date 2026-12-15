@@ -23,6 +23,19 @@ export type ContentClient = {
   getByKey<T = unknown>(key: string, opts?: ContentRequestOptions): Promise<ContentItem<T>>
 
   /**
+   * Fetch several items by delivery key in one request — one result per key,
+   * in the order given, `undefined` where no item matches. Same shape and
+   * options as `getByKey`, applied to every key.
+   *
+   * A miss is a result, not an error; any other failure rejects the whole
+   * call. At most `MAX_KEYS_PER_FETCH` keys (the Delivery API's limit).
+   */
+  getByKeys<T = unknown>(
+    keys: readonly string[],
+    opts?: ContentRequestOptions,
+  ): Promise<readonly (ContentItem<T> | undefined)[]>
+
+  /**
    * Fetch a content item by its delivery ID (UUID). Same return shape as
    * `getByKey`. Used by the resolver to walk content-link references when
    * `depth: 'all'` is requested, and available to consumers that already

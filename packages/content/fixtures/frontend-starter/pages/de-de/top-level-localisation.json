@@ -1,0 +1,56 @@
+{
+  "id": "06ca70a5-06f7-5e2c-839c-343ddfabba9a",
+  "label": "Test Top-level Localised Page (de-DE)",
+  "body": {
+    "_meta": {
+      "schema": "https://quadratic.amplience.com/v2/content/page",
+      "deliveryKeys": {
+        "values": [
+          {
+            "value": "frontend-starter/de-de/top-level-localisation"
+          }
+        ]
+      },
+      "name": "Test Top-level Localised Page (de-DE)"
+    },
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Test Top-level Localised Page"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "robots": {},
+    "social": {
+      "image": {
+        "mediaType": "ManualImage",
+        "image": {
+          "src": "https://fastly.picsum.photos/id/83/2560/1920.jpg?hmac=LFdAxfpbYKs0hZr0LhHVWyqXarWGg7FtM8pIzJPBc0w",
+          "alt": "Der Wald",
+          "width": 2560,
+          "height": 1920
+        }
+      }
+    },
+    "slots": [
+      {
+        "id": "ad9a2b60-5a73-5881-b615-50aaacc80618",
+        "contentType": "https://quadratic.amplience.com/v2/content/hero",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      },
+      {
+        "id": "7c37e5e3-5ab1-5a25-95e4-dc150ffeda65",
+        "contentType": "https://quadratic.amplience.com/v2/content/markdown-block",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "4b36a95e-cca0-5f8e-b23c-8b0b80776b5d",
+  "label": "Test Top-level Localised Page",
+  "body": {
+    "_meta": {
+      "schema": "https://quadratic.amplience.com/v2/content/page",
+      "deliveryKeys": {
+        "values": [
+          {
+            "value": "frontend-starter/top-level-localisation"
+          }
+        ]
+      },
+      "name": "Test Top-level Localised Page"
+    },
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Test Top-level Localised Page"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "robots": {},
+    "social": {
+      "image": {
+        "mediaType": "ManualImage",
+        "image": {
+          "src": "https://fastly.picsum.photos/id/81/5000/3250.jpg?hmac=gFiddUc7I25C06HUIMesyaFCjSOWE3L3uDl0QSyuX4M",
+          "alt": "The woods",
+          "width": 5000,
+          "height": 3250
+        }
+      }
+    },
+    "slots": [
+      {
+        "id": "c211137e-0467-577e-b1de-609361423959",
+        "contentType": "https://quadratic.amplience.com/v2/content/hero",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      },
+      {
+        "id": "0178b5f9-69f9-5e4a-a802-639a867db2ea",
+        "contentType": "https://quadratic.amplience.com/v2/content/markdown-block",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      }
+    ]
+  }
+}

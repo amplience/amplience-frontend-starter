@@ -107,6 +107,31 @@ describe('MockContentClient', () => {
     })
   })
 
+  it('getByKeys returns one result per key, in order, with misses as undefined', async () => {
+    const client = makeMockContentClient()
+    const [missing, home] = await client.getByKeys(['does-not-exist', 'frontend-starter/homepage'])
+    expect(missing).toBeUndefined()
+    expect(home).toEqual(await client.getByKey('frontend-starter/homepage'))
+  })
+
+  it('carries a page with a de-DE variant keyed by locale (ADR-0030)', async () => {
+    const client = makeMockContentClient()
+    const [variant, shared] = await client.getByKeys<{ slots: unknown[] }>([
+      'frontend-starter/de-de/top-level-localisation',
+      'frontend-starter/top-level-localisation',
+    ])
+    expect(variant?._meta.schema).toBe('https://quadratic.amplience.com/v2/content/page')
+    expect(shared?._meta.schema).toBe('https://quadratic.amplience.com/v2/content/page')
+    expect(variant?.slots).not.toEqual(shared?.slots)
+  })
+
+  it('getByKeys rejects more keys than one request allows', async () => {
+    const client = makeMockContentClient()
+    await expect(client.getByKeys(Array.from({ length: 13 }, (_, i) => `k${i}`))).rejects.toThrow(
+      /one request allows 12/,
+    )
+  })
+
   it('throws ContentClientError(not-found) for an unknown delivery id', async () => {
     const client = makeMockContentClient()
     await expect(client.getById('00000000-0000-4000-8000-000000000000')).rejects.toMatchObject({
