@@ -99,6 +99,13 @@
         }
       },
       {
+        "id": "e3575ffe-6bc1-58ab-a0b5-2ffd2ca0fd7b",
+        "contentType": "https://quadratic.amplience.com/v2/content/menu-item",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      },
+      {
         "id": "59fc873a-992c-54ef-bc53-400908a1cc71",
         "contentType": "https://quadratic.amplience.com/v2/content/menu-item",
         "_meta": {

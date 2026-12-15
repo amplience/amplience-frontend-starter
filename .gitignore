@@ -60,6 +60,5 @@ packages/hub-management/webhook-listeners/local/
 # packages/hub-management/workforce-extensions/README.md.
 packages/hub-management/workforce-extensions/local/
 
-# Fixture sets built from a prospect's site (their copy, imagery and brand) —
-# seeded and served like any other set, but never committed.
+# Custom fixture sets — seeded and served like any other set, but never committed.
 packages/content/fixtures/local/

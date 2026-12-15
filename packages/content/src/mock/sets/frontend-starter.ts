@@ -51,6 +51,7 @@ import siteHierarchyMenuItemDocsContributing from '../../../fixtures/frontend-st
 import siteHierarchyMenuItemDocsDeploying from '../../../fixtures/frontend-starter/components/header/site-hierarchy-menu-item-docs-deploying.json' with { type: 'json' }
 import siteHierarchyMenuItemDocsEditorSetup from '../../../fixtures/frontend-starter/components/header/site-hierarchy-menu-item-docs-editor-setup.json' with { type: 'json' }
 import siteHierarchyMenuItemDocsGettingStarted from '../../../fixtures/frontend-starter/components/header/site-hierarchy-menu-item-docs-getting-started.json' with { type: 'json' }
+import siteHierarchyMenuItemDocsSkills from '../../../fixtures/frontend-starter/components/header/site-hierarchy-menu-item-docs-skills.json' with { type: 'json' }
 import siteHierarchyMenuItemDocsStorybook from '../../../fixtures/frontend-starter/components/header/site-hierarchy-menu-item-docs-storybook.json' with { type: 'json' }
 import siteHierarchyMenuItemDocsTheming from '../../../fixtures/frontend-starter/components/header/site-hierarchy-menu-item-docs-theming.json' with { type: 'json' }
 import siteHierarchyMenuItemDocsTroubleshooting from '../../../fixtures/frontend-starter/components/header/site-hierarchy-menu-item-docs-troubleshooting.json' with { type: 'json' }
@@ -72,6 +73,7 @@ import siteMenuItemDocsContributing from '../../../fixtures/frontend-starter/com
 import siteMenuItemDocsDeploying from '../../../fixtures/frontend-starter/components/header/site-menu-item-docs-deploying.json' with { type: 'json' }
 import siteMenuItemDocsEditorSetup from '../../../fixtures/frontend-starter/components/header/site-menu-item-docs-editor-setup.json' with { type: 'json' }
 import siteMenuItemDocsGettingStarted from '../../../fixtures/frontend-starter/components/header/site-menu-item-docs-getting-started.json' with { type: 'json' }
+import siteMenuItemDocsSkills from '../../../fixtures/frontend-starter/components/header/site-menu-item-docs-skills.json' with { type: 'json' }
 import siteMenuItemDocsStorybook from '../../../fixtures/frontend-starter/components/header/site-menu-item-docs-storybook.json' with { type: 'json' }
 import siteMenuItemDocsTheming from '../../../fixtures/frontend-starter/components/header/site-menu-item-docs-theming.json' with { type: 'json' }
 import siteMenuItemDocsTroubleshooting from '../../../fixtures/frontend-starter/components/header/site-menu-item-docs-troubleshooting.json' with { type: 'json' }
@@ -163,6 +165,7 @@ const fixtures: readonly EnrichedContentItem[] = [
   siteHierarchyMenuItemDocsCommands,
   siteHierarchyMenuItemDocsDeploying,
   siteHierarchyMenuItemDocsTheming,
+  siteHierarchyMenuItemDocsSkills,
   siteHierarchyMenuItemDocsEditorSetup,
   siteHierarchyMenuItemDocsTroubleshooting,
   siteHierarchyMenuItemDocsContributing,
@@ -179,6 +182,7 @@ const fixtures: readonly EnrichedContentItem[] = [
   siteMenuItemDocsCommands,
   siteMenuItemDocsDeploying,
   siteMenuItemDocsTheming,
+  siteMenuItemDocsSkills,
   siteMenuItemDocsEditorSetup,
   siteMenuItemDocsTroubleshooting,
   siteMenuItemDocsContributing,

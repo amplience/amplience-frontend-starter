@@ -19,6 +19,8 @@ import docsGettingStartedHero from '../../fixtures/frontend-starter/components/d
 import docsGettingStartedMarkdown from '../../fixtures/frontend-starter/components/docs/getting-started-markdown.json' with { type: 'json' }
 import docsRunbooksHubSetupHero from '../../fixtures/frontend-starter/components/docs/runbooks/hub-setup-hero.json' with { type: 'json' }
 import docsRunbooksHubSetupMarkdown from '../../fixtures/frontend-starter/components/docs/runbooks/hub-setup-markdown.json' with { type: 'json' }
+import docsSkillsHero from '../../fixtures/frontend-starter/components/docs/skills-hero.json' with { type: 'json' }
+import docsSkillsMarkdown from '../../fixtures/frontend-starter/components/docs/skills-markdown.json' with { type: 'json' }
 import docsStorybookHero from '../../fixtures/frontend-starter/components/docs/storybook-hero.json' with { type: 'json' }
 import docsStorybookMarkdown from '../../fixtures/frontend-starter/components/docs/storybook-markdown.json' with { type: 'json' }
 import docsThemingHero from '../../fixtures/frontend-starter/components/docs/theming-hero.json' with { type: 'json' }
@@ -33,6 +35,7 @@ import docsDeployingPage from '../../fixtures/frontend-starter/pages/docs/deploy
 import docsEditorSetupPage from '../../fixtures/frontend-starter/pages/docs/editor-setup.json' with { type: 'json' }
 import docsGettingStartedPage from '../../fixtures/frontend-starter/pages/docs/getting-started.json' with { type: 'json' }
 import docsRunbooksHubSetupPage from '../../fixtures/frontend-starter/pages/docs/runbooks/hub-setup.json' with { type: 'json' }
+import docsSkillsPage from '../../fixtures/frontend-starter/pages/docs/skills.json' with { type: 'json' }
 import docsStorybookPage from '../../fixtures/frontend-starter/pages/docs/storybook.json' with { type: 'json' }
 import docsThemingPage from '../../fixtures/frontend-starter/pages/docs/theming.json' with { type: 'json' }
 import docsTroubleshootingPage from '../../fixtures/frontend-starter/pages/docs/troubleshooting.json' with { type: 'json' }
@@ -43,6 +46,7 @@ import docsDeployingSlot from '../../fixtures/frontend-starter/slots/docs/deploy
 import docsEditorSetupSlot from '../../fixtures/frontend-starter/slots/docs/editor-setup-main.json' with { type: 'json' }
 import docsGettingStartedSlot from '../../fixtures/frontend-starter/slots/docs/getting-started-main.json' with { type: 'json' }
 import docsRunbooksHubSetupSlot from '../../fixtures/frontend-starter/slots/docs/runbooks/hub-setup-main.json' with { type: 'json' }
+import docsSkillsSlot from '../../fixtures/frontend-starter/slots/docs/skills-main.json' with { type: 'json' }
 import docsStorybookSlot from '../../fixtures/frontend-starter/slots/docs/storybook-main.json' with { type: 'json' }
 import docsThemingSlot from '../../fixtures/frontend-starter/slots/docs/theming-main.json' with { type: 'json' }
 import docsTroubleshootingSlot from '../../fixtures/frontend-starter/slots/docs/troubleshooting-main.json' with { type: 'json' }
@@ -74,6 +78,10 @@ export const docsFixtures = [
   docsRunbooksHubSetupMarkdown,
   docsRunbooksHubSetupSlot,
   docsRunbooksHubSetupPage,
+  docsSkillsHero,
+  docsSkillsMarkdown,
+  docsSkillsSlot,
+  docsSkillsPage,
   docsStorybookHero,
   docsStorybookMarkdown,
   docsStorybookSlot,

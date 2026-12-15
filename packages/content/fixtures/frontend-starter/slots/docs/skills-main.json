@@ -1,0 +1,26 @@
+{
+  "id": "426f5d03-1bd0-5fe2-a55c-6464254e1380",
+  "label": "Skills — main slot",
+  "body": {
+    "_meta": {
+      "name": "Skills — main slot",
+      "schema": "https://quadratic.amplience.com/v2/slots/slot"
+    },
+    "components": [
+      {
+        "id": "2fb8ebdb-b9ff-5a6d-b525-c1b0c58f3aa7",
+        "contentType": "https://quadratic.amplience.com/v2/content/hero",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      },
+      {
+        "id": "50827462-0d6d-506c-b396-32ece2a9c352",
+        "contentType": "https://quadratic.amplience.com/v2/content/markdown-block",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "5e0dc0fa-bec8-5a4c-9c8d-b5bfefa47509",
+  "label": "Skills page",
+  "body": {
+    "_meta": {
+      "name": "Skills page",
+      "schema": "https://quadratic.amplience.com/v2/content/page",
+      "deliveryKeys": {
+        "values": [
+          {
+            "value": "frontend-starter/docs/skills"
+          }
+        ]
+      }
+    },
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Skills"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Agent skills that come with the repo, for building content types, Workforce flows and brand fixture sets with an AI assistant such as Claude Code."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "slots": [
+      {
+        "id": "426f5d03-1bd0-5fe2-a55c-6464254e1380",
+        "contentType": "https://quadratic.amplience.com/v2/slots/slot",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      }
+    ]
+  }
+}

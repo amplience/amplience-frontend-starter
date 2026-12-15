@@ -1,0 +1,64 @@
+{
+  "id": "2fb8ebdb-b9ff-5a6d-b525-c1b0c58f3aa7",
+  "label": "Skills — hero",
+  "body": {
+    "_meta": {
+      "name": "Skills — hero",
+      "schema": "https://quadratic.amplience.com/v2/content/hero",
+      "deliveryId": "2fb8ebdb-b9ff-5a6d-b525-c1b0c58f3aa7"
+    },
+    "title": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Skills"
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "description": {
+      "values": [
+        {
+          "locale": "en-US",
+          "value": "Agent skills that come with the repo, for building content types, Workforce flows and brand fixture sets with an AI assistant such as Claude Code."
+        }
+      ],
+      "_meta": {
+        "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+      }
+    },
+    "backgroundColor": "dark",
+    "textColor": "white",
+    "contentPositionMobile": "beneath",
+    "verticalPosition": "center",
+    "ctas": [
+      {
+        "label": {
+          "values": [
+            {
+              "locale": "en-US",
+              "value": "← Documentation"
+            }
+          ],
+          "_meta": {
+            "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+          }
+        },
+        "href": {
+          "type": "page",
+          "page": {
+            "_meta": {
+              "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-reference"
+            },
+            "contentType": "https://quadratic.amplience.com/v2/content/page",
+            "id": "a4071dd6-cd9c-5de8-8fa2-eb9e6522c395"
+          }
+        },
+        "variant": "outlined",
+        "color": "white"
+      }
+    ]
+  }
+}
