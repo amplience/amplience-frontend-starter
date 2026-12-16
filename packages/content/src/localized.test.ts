@@ -61,4 +61,22 @@ describe('resolveLocalized', () => {
     expect(ctas[0]?.href).toBe('/x')
     expect(nested.deep).toBe('Bonjour')
   })
+
+  // ADR-0031: a hub can switch some fields to single values, so one item mixes both shapes.
+  it('resolves an item mixing localised and single-value fields', () => {
+    const input = body({
+      title: 'Spring sale',
+      subtitle: enFr,
+      ctas: [{ label: 'Shop now' }, { label: enFr }],
+    })
+    for (const [locale, subtitle] of [
+      ['en-US,*', 'Hello'],
+      ['fr-FR,en-US,*', 'Bonjour'],
+    ] as const) {
+      const out = resolveLocalized(input, locale)
+      expect(field(out, 'title')).toBe('Spring sale')
+      expect(field(out, 'subtitle')).toBe(subtitle)
+      expect(field(out, 'ctas')).toEqual([{ label: 'Shop now' }, { label: subtitle }])
+    }
+  })
 })

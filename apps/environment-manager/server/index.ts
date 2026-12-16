@@ -149,6 +149,8 @@ type Environment = {
   republish: boolean
   /** Opt-in per environment: allow dc-cli's --ignoreSchemaValidation (see src/types.ts). */
   ignoreSchemaValidation?: boolean
+  /** Which fields hold a value per locale (ADR-0031, see src/types.ts). */
+  fieldLocalisation?: unknown
   /** Optional single group the hub is listed under (see src/types.ts). */
   group?: string
   /** Optional emoji or http(s) image URL shown beside the label (see src/types.ts). */
@@ -820,6 +822,76 @@ const app = new Hono()
 
 app.use('*', cors({ origin: 'http://localhost:5174' }))
 
+// ── Field localisation (ADR-0031) ─────────────────────────────────────────────
+
+/** The resolver `hub:import` uses, and the model's localised fields from the repo's schemas. */
+async function fieldLocalisationModel() {
+  const lib = (await import(
+    pathToFileURL(path.join(HUB_MANAGEMENT_ROOT, 'scripts', 'lib', 'field-localisation.mjs')).href
+  )) as typeof import('../../../packages/hub-management/scripts/lib/field-localisation.mjs')
+  const dir = path.join(HUB_MANAGEMENT_ROOT, 'content-type-schemas', 'schemas')
+  const schemas = readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(readFileSync(path.join(dir, f), 'utf-8')) as { $id: string })
+  return { lib, inventory: lib.fieldInventory(schemas) }
+}
+
+/** Why a hub's field localisation can't be saved, or undefined when it can. */
+async function fieldLocalisationError(setting: unknown) {
+  const { lib, inventory } = await fieldLocalisationModel()
+  try {
+    lib.resolveFieldLocalisation(setting, inventory)
+    return undefined
+  } catch (err) {
+    return err instanceof Error ? err.message : String(err)
+  }
+}
+
+// GET /api/field-localisation  — the checklist: each owner's localised fields
+app.get('/api/field-localisation', async (c) => {
+  const { inventory } = await fieldLocalisationModel()
+  return c.json(Object.fromEntries([...inventory.owners].map(([owner, f]) => [owner, [...f]])))
+})
+
+// POST /api/environments/:name/field-localisation/impact  — content types a
+// change reshapes, with their live items on the hub (null when it can't be read)
+app.post('/api/environments/:name/field-localisation/impact', async (c) => {
+  const { name } = c.req.param()
+  const { fieldLocalisation } = await c.req.json<{ fieldLocalisation?: unknown }>()
+  const env = (await readConfig()).environments.find((e) => e.name === name)
+  if (!env) return c.json({ error: `Environment "${name}" not found.` }, 404)
+
+  const { lib, inventory } = await fieldLocalisationModel()
+  let affected: string[]
+  try {
+    affected = lib.affectedContentTypes(
+      inventory,
+      lib.resolveFieldLocalisation(env.fieldLocalisation, inventory),
+      lib.resolveFieldLocalisation(fieldLocalisation, inventory),
+    )
+  } catch (err) {
+    return c.json({ error: err instanceof Error ? err.message : String(err) }, 400)
+  }
+  if (affected.length === 0) return c.json([])
+
+  const counts = new Map<string, number>()
+  try {
+    const token = await getAmplienceToken(env.clientId, env.clientSecret)
+    const repos = [env.repoContent, env.repoSlots, env.repoSiteComponents, env.repoProducts].filter(
+      (id): id is string => (id ?? '') !== '',
+    )
+    for (const item of (await Promise.all(repos.map((id) => listRepoItems(token, id)))).flat()) {
+      if (item.status === 'ACTIVE' && item.schema !== undefined) {
+        counts.set(item.schema, (counts.get(item.schema) ?? 0) + 1)
+      }
+    }
+  } catch (err) {
+    console.error(`Couldn't count items on "${name}" for field localisation:`, err)
+    return c.json(affected.map((schema) => ({ schema, count: null })))
+  }
+  return c.json(affected.map((schema) => ({ schema, count: counts.get(schema) ?? 0 })))
+})
+
 // GET /api/environments
 app.get('/api/environments', async (c) => {
   const config = await readConfig()
@@ -829,6 +901,8 @@ app.get('/api/environments', async (c) => {
 // POST /api/environments  — add a new environment
 app.post('/api/environments', async (c) => {
   const body = await c.req.json<Environment>()
+  const invalid = await fieldLocalisationError(body.fieldLocalisation)
+  if (invalid !== undefined) return c.json({ error: invalid }, 400)
   const config = await readConfig()
 
   // The GUI collects a label, not an identifier — derive one when it's absent
@@ -894,6 +968,8 @@ app.put('/api/environment-groups', async (c) => {
 app.put('/api/environments/:name', async (c) => {
   const { name } = c.req.param()
   const body = await c.req.json<Environment>()
+  const invalid = await fieldLocalisationError(body.fieldLocalisation)
+  if (invalid !== undefined) return c.json({ error: invalid }, 400)
   const config = await readConfig()
 
   const idx = config.environments.findIndex((e) => e.name === name)

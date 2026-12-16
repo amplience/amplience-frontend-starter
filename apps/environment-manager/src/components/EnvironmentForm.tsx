@@ -12,6 +12,7 @@ import type {
   ProductSourceName,
 } from '../types.js'
 import { EMPTY_ENV } from '../types.js'
+import { FieldLocalisationSection } from './FieldLocalisationSection.js'
 import { HubIcon } from './HubIcon.js'
 import { PermissionsPanel } from './PermissionsPanel.js'
 import { WorkforceAccessPanel } from './WorkforceAccessPanel.js'
@@ -330,6 +331,7 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
       setError('Fill in all three commercetools fields, or leave them all blank.')
       return
     }
+    if (isEdit && initial !== undefined && !(await confirmFieldLocalisation(initial))) return
     setSaving(true)
     setError(null)
     try {
@@ -340,6 +342,7 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
         mainPim: _mainPim,
         mainAudienceSource: _mainAudienceSource,
         multiPimDemo,
+        fieldLocalisation,
         ...rest
       } = form
       const nextGroup = canonicalGroup(group ?? '', groups)
@@ -354,11 +357,38 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
         mainAudienceSource: effectiveMainAudienceSource(form),
         // Only meaningful with more than one PIM; hub:import ignores it otherwise.
         ...(multiPimDemo === true && availablePims(form).length > 1 && { multiPimDemo }),
+        ...(fieldLocalisation !== undefined && { fieldLocalisation }),
       })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error')
       setSaving(false)
     }
+  }
+
+  /**
+   * A field-localisation change reshapes fields that existing items still hold
+   * in the old shape, so say which content types have items before saving it.
+   */
+  async function confirmFieldLocalisation(saved: Environment) {
+    if (JSON.stringify(saved.fieldLocalisation) === JSON.stringify(form.fieldLocalisation))
+      return true
+    let impact
+    try {
+      impact = await api.fieldLocalisationImpact(saved.name, form.fieldLocalisation)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Field localisation check failed')
+      return false
+    }
+    const withContent = impact.filter((i) => i.count === null || i.count > 0)
+    if (withContent.length === 0) return true
+    const lines = withContent.map(
+      (i) =>
+        `· ${i.schema.split('/v2/')[1] ?? i.schema}: ${i.count ?? 'unknown number of'} item(s)`,
+    )
+    return confirm(
+      `This hub already has content of the types this change reshapes:\n\n${lines.join('\n')}\n\n` +
+        'Existing items keep their current shape until they are migrated. Save anyway?',
+    )
   }
 
   // ── Helpers ────────────────────────────────────────────────────────────────
@@ -693,6 +723,15 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
                     </>
                   )}
                 </section>
+
+                <FieldLocalisationSection
+                  value={form.fieldLocalisation}
+                  onChange={(next) =>
+                    setForm(({ fieldLocalisation: _previous, ...prev }) =>
+                      next === undefined ? prev : { ...prev, fieldLocalisation: next },
+                    )
+                  }
+                />
               </>
             )}
           </div>

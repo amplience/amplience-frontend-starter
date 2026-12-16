@@ -8,6 +8,9 @@ import type {
   DiscoverResult,
   Environment,
   EnvironmentStats,
+  FieldLocalisation,
+  FieldLocalisationImpact,
+  FieldOwners,
   FixtureSetInfo,
   PermissionsReport,
   VercelPreflight,
@@ -50,6 +53,14 @@ export const api = {
   renameGroup: (from: string, to: string) =>
     request<Config>('/environment-groups', { method: 'PUT', body: JSON.stringify({ from, to }) }),
   fixtureSets: () => request<FixtureSetInfo[]>('/fixture-sets'),
+  /** The model's localised fields, by content type or partial (ADR-0031). */
+  fieldOwners: () => request<FieldOwners>('/field-localisation'),
+  /** The content types a change would reshape, with their items on the hub. */
+  fieldLocalisationImpact: (name: string, fieldLocalisation: FieldLocalisation | undefined) =>
+    request<FieldLocalisationImpact[]>(
+      `/environments/${encodeURIComponent(name)}/field-localisation/impact`,
+      { method: 'POST', body: JSON.stringify({ fieldLocalisation: fieldLocalisation ?? 'all' }) },
+    ),
   /** `name` is a hub's identifier or a fixture set's — one of each is never active at once. */
   activate: (name: string) =>
     request<Config>(`/environments/${encodeURIComponent(name)}/activate`, { method: 'PATCH' }),

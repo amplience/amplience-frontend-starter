@@ -101,11 +101,25 @@ export type Environment = {
   mainAudienceSource?: ProductSourceName
   /** Registers the Multi-PIM Product Carousel content type (demo hubs). */
   multiPimDemo?: boolean
+  /**
+   * Which fields hold a value per locale on this hub (ADR-0031). Absent is
+   * "all", today's model. Applied by `hub:import` to the schemas and the seed.
+   */
+  fieldLocalisation?: FieldLocalisation
   /** Optional single group the hub is listed under; absent = ungrouped. */
   group?: string
   /** Optional emoji, or an http(s) image URL, shown beside the label. */
   icon?: string
 }
+
+/** A hub's field localisation (ADR-0031): a default, and the fields that differ from it. */
+export type FieldLocalisation = 'all' | 'none' | { default: 'all' | 'none'; except?: string[] }
+
+/** The model's localised fields, by the content type or partial that defines them. */
+export type FieldOwners = Record<string, string[]>
+
+/** A content type whose fields a field-localisation change would reshape, and its items on the hub. */
+export type FieldLocalisationImpact = { schema: string; count: number | null }
 
 /** A product or audience source — a site's PRODUCT_SOURCE / AUDIENCE_SOURCE, and a hub's main ones. */
 export type ProductSourceName = 'cms' | 'commercetools'

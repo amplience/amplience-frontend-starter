@@ -135,6 +135,13 @@ import { fileURLToPath } from 'node:url'
 import { DynamicContent, Webhook } from 'dc-management-sdk-js'
 
 import {
+  collapseFields,
+  fieldInventory,
+  offPaths,
+  resolveFieldLocalisation,
+  withFieldLocalisation,
+} from './lib/field-localisation.mjs'
+import {
   availableSets,
   chooseSet,
   DEFAULT_FIXTURE_SET,
@@ -195,6 +202,33 @@ function loadHubEntry(hubName) {
     return undefined
   }
 }
+
+/**
+ * This hub's field localisation (ADR-0031), validated against the repo's
+ * schemas. Exits on an invalid setting, before anything reaches the hub.
+ */
+function loadFieldLocalisation(hubEntry) {
+  const dir = path.join(packageRoot, 'content-type-schemas', 'schemas')
+  const schemas = readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(readFileSync(path.join(dir, f), 'utf8')))
+  const inventory = fieldInventory(schemas)
+  try {
+    return { inventory, resolved: resolveFieldLocalisation(hubEntry?.fieldLocalisation, inventory) }
+  } catch (err) {
+    console.error(`\n✗ ${err instanceof Error ? err.message : String(err)}`)
+    console.error(
+      "  Fix the hub's field localisation in the Environment Manager, then run this again.",
+    )
+    process.exit(1)
+  }
+}
+
+/** One line describing a hub's field localisation setting, for the logs. */
+const describeFieldLocalisation = (setting) =>
+  setting === undefined || typeof setting === 'string'
+    ? (setting ?? 'all')
+    : `${setting.default}, except ${(setting.except ?? []).join(', ') || 'nothing'}`
 
 /** The web apps registered against this hub (empty if none). */
 function loadWebApps(hubName) {
@@ -483,10 +517,12 @@ const importSchemas = async () => {
   const commercetools = commercetoolsSettings(hubEntry) !== undefined
   const pim = mainPim(hubEntry)
   const audienceSource = mainAudienceSource(hubEntry)
+  const { resolved } = loadFieldLocalisation(hubEntry)
   console.log(
     `\n→ Product pickers (eComm Toolkit): ${commercetools ? 'commercetools and Amplience PIM' : 'Amplience PIM'}` +
       ` — main PIM: ${pim}; main audience source: ${audienceSource}`,
   )
+  console.log(`→ Field localisation: ${describeFieldLocalisation(hubEntry?.fieldLocalisation)}`)
 
   const source = path.join(packageRoot, 'content-type-schemas')
   const staged = path.join(stagingRoot, 'content-type-schemas')
@@ -495,11 +531,14 @@ const importSchemas = async () => {
   const schemasDir = path.join(staged, 'schemas')
   for (const file of readdirSync(schemasDir).filter((f) => f.endsWith('.json'))) {
     const schema = JSON.parse(readFileSync(path.join(schemasDir, file), 'utf8'))
-    const picked = withProductPickers(schema, {
-      mainPim: pim,
-      commercetools,
-      mainAudienceSource: audienceSource,
-    })
+    const picked = withFieldLocalisation(
+      withProductPickers(schema, {
+        mainPim: pim,
+        commercetools,
+        mainAudienceSource: audienceSource,
+      }),
+      resolved,
+    )
     if (picked !== schema) {
       writeFileSync(path.join(schemasDir, file), JSON.stringify(picked, null, 2) + '\n')
     }
@@ -703,6 +742,21 @@ const filterStagedLocales = (dir, hubLocales) => {
   return { kept, dropped }
 }
 
+/** Collapse this hub's switched-off fields to one value, across a staged phase. */
+const collapseStagedFields = (dir, off) => {
+  let collapsed = 0
+  for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.json')) continue
+    const file = path.join(entry.parentPath ?? entry.path, entry.name)
+    const item = JSON.parse(readFileSync(file, 'utf8'))
+    if (collapseFields(item, off, fixtureSet.defaultLocale)) {
+      writeFileSync(file, JSON.stringify(item, null, 2))
+      collapsed++
+    }
+  }
+  return collapsed
+}
+
 const importContent = async () => {
   const hubName = require_('AMPLIENCE_HUB_NAME', 'name the shared mapping file')
   // The set name, not the hub name (ADR-0019, amending ADR-0014): a hub can
@@ -780,6 +834,9 @@ const importContent = async () => {
     process.exit(1)
   }
 
+  const hubEntry = loadHubEntry(hubName)
+  const { inventory, resolved } = loadFieldLocalisation(hubEntry)
+  const off = offPaths(inventory, resolved)
   const hubLocales = await probeHubLocales()
   if (hubLocales === undefined) {
     console.log('  locales: not read (no Management API credentials) — seeding all authored')
@@ -820,6 +877,13 @@ const importContent = async () => {
     const { kept, dropped } = filterStagedLocales(stagedRoot, hubLocales)
     for (const l of kept) localeTally.kept.add(l)
     for (const l of dropped) localeTally.dropped.add(l)
+  }
+  if (off.size > 0) {
+    const collapsed = collapseStagedFields(stagedRoot, off)
+    console.log(
+      `  field localisation: ${describeFieldLocalisation(hubEntry?.fieldLocalisation)} — ` +
+        `${collapsed} item(s) collapsed to single values`,
+    )
   }
   markStagedItemsPublishable(stagedRoot)
 

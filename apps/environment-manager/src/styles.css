@@ -2710,3 +2710,12 @@ td.flow-grid__cell {
 .hub-group--dragging {
   opacity: 0.5;
 }
+
+/* ── Field localisation checklist (ADR-0031) ───────────────────────────────── */
+
+.field-localisation__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding-left: 1.75rem;
+}
