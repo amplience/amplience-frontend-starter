@@ -17,6 +17,7 @@
     "hub:import:content": "node --env-file-if-exists=.env scripts/hub-import.mjs content",
     "hub:import:extensions": "node --env-file-if-exists=.env scripts/hub-import.mjs extensions",
     "hub:import:schemas": "node --env-file-if-exists=.env scripts/hub-import.mjs schemas",
+    "hub:import:schemas-and-types": "node --env-file-if-exists=.env scripts/hub-import.mjs schemas-and-types",
     "hub:import:settings": "node --env-file-if-exists=.env scripts/hub-import.mjs settings",
     "hub:import:types": "node --env-file-if-exists=.env scripts/hub-import.mjs types",
     "hub:import:webhooks": "node --env-file-if-exists=.env scripts/hub-import.mjs webhooks",

@@ -2797,3 +2797,8 @@ td.flow-grid__cell {
 .tag-picker__option[aria-selected='true'] {
   background: var(--color-hover);
 }
+
+/* The banner's own bottom margin is for page-level use; in a card it sits under the header. */
+.env-card__notice {
+  margin: 0 1rem 0.75rem;
+}

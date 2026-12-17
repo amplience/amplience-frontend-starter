@@ -135,7 +135,7 @@ Set it in the Environment Manager under the hub's settings → **Field localisat
 
 `hub:import` applies it in two places: the schemas, where each switched-off field is uploaded as its plain equivalent (keeping its title, constraints and markdown format), and the seed, where a switched-off field's fixture value becomes a single one (the set's default locale, or the first there is). The sites need nothing: delivery returns plain fields as plain values. `hub:pull:content` writes single-value fields back as the set's default locale, so every fixture set stays fully localised and can seed any hub. Both `hub:import` and the Environment Manager reject an entry that doesn't name a localised field.
 
-**Best chosen before the hub has content.** Changing it later changes the shape of the affected fields, and existing items keep the old shape until they're migrated; migrating them isn't something the starter does. Saving a change in the Environment Manager lists the content types it reshapes that already have items on the hub, and asks before going ahead. The decision is recorded in ADR-0031.
+**Best chosen before the hub has content.** Changing it later changes the shape of the affected fields, and existing items keep the old shape until they're migrated; migrating them isn't something the starter does. Saving a change in the Environment Manager lists the content types it reshapes that already have items on the hub, and asks before going ahead. Once it's saved, the hub's card offers **Sync schemas & content types** (`pnpm hub:import:schemas-and-types`), which runs both steps the change needs, in order. The decision is recorded in ADR-0031.
 
 ## Schedule preview
 

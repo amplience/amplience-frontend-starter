@@ -46,6 +46,8 @@ export function App() {
    */
   const [flowFixtures, setFlowFixtures] = useState<FlowsOverview | null>(null)
   const [modal, setModal] = useState<Modal>(null)
+  /** Hubs whose field localisation changed and whose schemas and types haven't been synced since. */
+  const [schemasAndTypesDue, setSchemasAndTypesDue] = useState<ReadonlySet<string>>(new Set())
   const [loadError, setLoadError] = useState<string | null>(null)
   const [tab, setTab] = useState<Tab>('sources')
   const [hubQuery, setHubQuery] = useState('')
@@ -100,6 +102,10 @@ export function App() {
     let updated: Config
     if (modal?.mode === 'edit') {
       updated = await api.update(modal.env.name, env)
+      // A field-localisation change reaches editors only once schemas and types are synced.
+      if (JSON.stringify(modal.env.fieldLocalisation) !== JSON.stringify(env.fieldLocalisation)) {
+        setSchemasAndTypesDue((prev) => new Set(prev).add(env.name))
+      }
     } else {
       updated = await api.add(env)
     }
@@ -203,6 +209,14 @@ export function App() {
           }}
           onEdit={() => setModal({ mode: 'edit', env })}
           onUpdate={setConfig}
+          schemasAndTypesDue={schemasAndTypesDue.has(env.name)}
+          onSchemasAndTypesSynced={() =>
+            setSchemasAndTypesDue((prev) => {
+              const next = new Set(prev)
+              next.delete(env.name)
+              return next
+            })
+          }
         />
       </SortableHub>
     )

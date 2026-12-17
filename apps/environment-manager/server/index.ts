@@ -723,6 +723,13 @@ const OP_CONFIG: Record<string, OpConfig> = {
     republish: false,
     label: 'Sync content types',
   },
+  // Schemas then types, in one run: what a field-localisation change (ADR-0031) needs.
+  'sync-schemas-and-types': {
+    script: HUB_IMPORT_SCRIPT,
+    args: ['schemas-and-types'],
+    republish: false,
+    label: 'Sync schemas & content types',
+  },
   'seed-extensions': {
     script: HUB_IMPORT_SCRIPT,
     args: ['extensions'],

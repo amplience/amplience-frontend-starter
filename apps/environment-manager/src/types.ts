@@ -259,6 +259,7 @@ export type OpKey =
   | 'seed-types'
   | 'sync-types'
   | 'wipe-types'
+  | 'sync-schemas-and-types'
   | 'seed-extensions'
   | 'sync-extensions'
   | 'wipe-extensions'

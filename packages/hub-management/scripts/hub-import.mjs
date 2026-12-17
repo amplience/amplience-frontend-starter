@@ -5,8 +5,9 @@
  * layout it imports is the layout that CLI will adopt, so retiring this
  * script changes the verb, not the content.
  *
- * Usage:  node scripts/hub-import.mjs [settings|schemas|types|extensions|content|webhooks|all]
+ * Usage:  node scripts/hub-import.mjs [settings|schemas|types|extensions|content|webhooks|schemas-and-types|all]
  *                                     [--set <fixture set>]
+ *         `schemas-and-types` runs schemas, then types.
  *
  * Only the content step varies by fixture set; the model is shared, so the
  * other steps run once however many sets a hub carries.
@@ -237,7 +238,16 @@ function loadWebApps(hubName) {
 
 const argv = process.argv.slice(2)
 const step = positional(argv) ?? 'all'
-const steps = ['settings', 'schemas', 'types', 'extensions', 'webhooks', 'content', 'all']
+const steps = [
+  'settings',
+  'schemas',
+  'types',
+  'extensions',
+  'webhooks',
+  'content',
+  'schemas-and-types',
+  'all',
+]
 if (!steps.includes(step)) {
   console.error(`Unknown step "${step}" — expected one of: ${steps.join(', ')}`)
   process.exit(1)
@@ -1059,8 +1069,8 @@ const importWebhooks = async () => {
 }
 
 if (step === 'settings' || step === 'all') await importSettings()
-if (step === 'schemas' || step === 'all') await importSchemas()
-if (step === 'types' || step === 'all') await importTypes()
+if (step === 'schemas' || step === 'schemas-and-types' || step === 'all') await importSchemas()
+if (step === 'types' || step === 'schemas-and-types' || step === 'all') await importTypes()
 if (step === 'extensions' || step === 'all') await importExtensions()
 if (step === 'webhooks' || step === 'all') await importWebhooks()
 if (step === 'content' || step === 'all') await importContent()
