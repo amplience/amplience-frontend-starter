@@ -29,6 +29,7 @@ import type {
   VercelPreflight,
   WebApp,
 } from '../types.js'
+import { visualizationSignature } from '../visualization-sites.js'
 import { contentItemUrl, schemaShortName } from '../workforce-links.js'
 import { Chevron } from './Chevron.js'
 import { HubIcon } from './HubIcon.js'
@@ -154,6 +155,11 @@ type ActiveOp = {
 /** Identifies the row an operation belongs to; `''` is the whole-hub row. */
 const scopeKeyOf = (scope: OpScope) => scope.set ?? scope.provenance ?? ''
 
+/** Operations that bring a hub's schemas and content types up to date. */
+const SYNCS_SCHEMAS_AND_TYPES = new Set<OpKey>(['sync-schemas-and-types', 'seed-all', 'sync-all'])
+/** Operations that bring its content types (and their visualizations) up to date. */
+const SYNCS_TYPES = new Set<OpKey>([...SYNCS_SCHEMAS_AND_TYPES, 'seed-types', 'sync-types'])
+
 const OP_LABELS: Record<OpKey, string> = {
   'seed-settings': 'Seed settings',
   'sync-settings': 'Sync settings',
@@ -197,6 +203,10 @@ export function EnvironmentCard({
   const [setToSeed, setSetToSeed] = useState('')
   const [showSeedPicker, setShowSeedPicker] = useState(false)
   const [op, setOp] = useState<ActiveOp | null>(null)
+  // The site list content types were last synced with (or loaded with). A
+  // change to it means visualizations are stale until the types are synced.
+  const [syncedSites, setSyncedSites] = useState(() => visualizationSignature(env.webApps))
+  const typesDue = visualizationSignature(env.webApps) !== syncedSites
   const [logExpanded, setLogExpanded] = useState(false)
   const logRef = useRef<HTMLPreElement>(null)
 
@@ -853,7 +863,8 @@ export function EnvironmentCard({
       setOp((prev) =>
         prev ? { ...prev, status: hasError ? 'error' : 'done', endedAt: Date.now() } : null,
       )
-      if (key === 'sync-schemas-and-types' && !hasError) onSchemasAndTypesSynced?.()
+      if (!hasError && SYNCS_SCHEMAS_AND_TYPES.has(key)) onSchemasAndTypesSynced?.()
+      if (!hasError && SYNCS_TYPES.has(key)) setSyncedSites(visualizationSignature(env.webApps))
 
       // Refresh counts after the operation settles
       loadStats()
@@ -959,11 +970,12 @@ export function EnvironmentCard({
         </div>
       </div>
 
-      {schemasAndTypesDue && (
+      {(schemasAndTypesDue || typesDue) && (
         <div className="banner banner--warn env-card__notice">
           <span>
-            Field localisation changed. Editors see it once the schemas and content types are
-            synced.
+            {schemasAndTypesDue
+              ? 'Field localisation changed. Editors see it once the schemas and content types are synced.'
+              : 'Sites changed. Content type visualizations update once the content types are synced.'}
           </span>
           <button
             type="button"
@@ -971,10 +983,10 @@ export function EnvironmentCard({
             disabled={isRunning}
             onClick={() => {
               setCollapsed(false)
-              void runOp('sync-schemas-and-types')
+              void runOp(schemasAndTypesDue ? 'sync-schemas-and-types' : 'sync-types')
             }}
           >
-            {OP_LABELS['sync-schemas-and-types']}
+            {OP_LABELS[schemasAndTypesDue ? 'sync-schemas-and-types' : 'sync-types']}
           </button>
         </div>
       )}
