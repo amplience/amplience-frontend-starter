@@ -29,6 +29,7 @@ import type {
   VercelPreflight,
   WebApp,
 } from '../types.js'
+import { visualizationSignature } from '../visualization-sites.js'
 import { contentItemUrl, schemaShortName } from '../workforce-links.js'
 import { Chevron } from './Chevron.js'
 import { HubIcon } from './HubIcon.js'
@@ -42,6 +43,9 @@ type Props = {
   onActivate: () => void
   onEdit: () => void
   onUpdate: (updated: Config) => void
+  /** The hub's field localisation changed in the form, so its schemas and types need syncing. */
+  schemasAndTypesDue?: boolean
+  onSchemasAndTypesSynced?: () => void
 }
 
 /** How a content operation is scoped — the query the op route turns into flags. */
@@ -151,6 +155,11 @@ type ActiveOp = {
 /** Identifies the row an operation belongs to; `''` is the whole-hub row. */
 const scopeKeyOf = (scope: OpScope) => scope.set ?? scope.provenance ?? ''
 
+/** Operations that bring a hub's schemas and content types up to date. */
+const SYNCS_SCHEMAS_AND_TYPES = new Set<OpKey>(['sync-schemas-and-types', 'seed-all', 'sync-all'])
+/** Operations that bring its content types (and their visualizations) up to date. */
+const SYNCS_TYPES = new Set<OpKey>([...SYNCS_SCHEMAS_AND_TYPES, 'seed-types', 'sync-types'])
+
 const OP_LABELS: Record<OpKey, string> = {
   'seed-settings': 'Seed settings',
   'sync-settings': 'Sync settings',
@@ -160,6 +169,7 @@ const OP_LABELS: Record<OpKey, string> = {
   'seed-types': 'Seed content types',
   'sync-types': 'Sync content types',
   'wipe-types': 'Wipe content types',
+  'sync-schemas-and-types': 'Sync schemas & content types',
   'seed-extensions': 'Seed extensions',
   'sync-extensions': 'Sync extensions',
   'wipe-extensions': 'Wipe extensions',
@@ -181,6 +191,8 @@ export function EnvironmentCard({
   onActivate,
   onEdit,
   onUpdate,
+  schemasAndTypesDue = false,
+  onSchemasAndTypesSynced,
 }: Props) {
   const [collapsed, setCollapsed] = useState(true)
   const [stats, setStats] = useState<EnvironmentStats | null>(null)
@@ -191,6 +203,10 @@ export function EnvironmentCard({
   const [setToSeed, setSetToSeed] = useState('')
   const [showSeedPicker, setShowSeedPicker] = useState(false)
   const [op, setOp] = useState<ActiveOp | null>(null)
+  // The site list content types were last synced with (or loaded with). A
+  // change to it means visualizations are stale until the types are synced.
+  const [syncedSites, setSyncedSites] = useState(() => visualizationSignature(env.webApps))
+  const typesDue = visualizationSignature(env.webApps) !== syncedSites
   const [logExpanded, setLogExpanded] = useState(false)
   const logRef = useRef<HTMLPreElement>(null)
 
@@ -832,20 +848,23 @@ export function EnvironmentCard({
 
       const reader = res.body.getReader()
       const decoder = new TextDecoder()
+      let log = ''
 
       while (true) {
         const { done, value } = await reader.read()
         if (done) break
         const text = decoder.decode(value, { stream: true })
+        log += text
         setOp((prev) => (prev ? { ...prev, log: prev.log + text } : null))
       }
 
-      setOp((prev) => {
-        if (!prev) return null
-        const hasError = prev.log.includes('✗') || prev.log.includes('Error: ')
-        playTone(hasError ? 'error' : 'success')
-        return { ...prev, status: hasError ? 'error' : 'done', endedAt: Date.now() }
-      })
+      const hasError = log.includes('✗') || log.includes('Error: ')
+      playTone(hasError ? 'error' : 'success')
+      setOp((prev) =>
+        prev ? { ...prev, status: hasError ? 'error' : 'done', endedAt: Date.now() } : null,
+      )
+      if (!hasError && SYNCS_SCHEMAS_AND_TYPES.has(key)) onSchemasAndTypesSynced?.()
+      if (!hasError && SYNCS_TYPES.has(key)) setSyncedSites(visualizationSignature(env.webApps))
 
       // Refresh counts after the operation settles
       loadStats()
@@ -950,6 +969,27 @@ export function EnvironmentCard({
           <Chevron open={!collapsed} />
         </div>
       </div>
+
+      {(schemasAndTypesDue || typesDue) && (
+        <div className="banner banner--warn env-card__notice">
+          <span>
+            {schemasAndTypesDue
+              ? 'Field localisation changed. Editors see it once the schemas and content types are synced.'
+              : 'Sites changed. Content type visualizations update once the content types are synced.'}
+          </span>
+          <button
+            type="button"
+            className="btn btn--sm btn--primary"
+            disabled={isRunning}
+            onClick={() => {
+              setCollapsed(false)
+              void runOp(schemasAndTypesDue ? 'sync-schemas-and-types' : 'sync-types')
+            }}
+          >
+            {OP_LABELS[schemasAndTypesDue ? 'sync-schemas-and-types' : 'sync-types']}
+          </button>
+        </div>
+      )}
 
       {/* Collapsible body */}
       {!collapsed && (

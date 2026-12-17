@@ -40,6 +40,12 @@ import { DynamicContent } from 'dc-management-sdk-js'
 
 import { collectItems, planPull } from './lib/content-pull.mjs'
 import {
+  fieldInventory,
+  offPaths,
+  resolveFieldLocalisation,
+  rewrapFields,
+} from './lib/field-localisation.mjs'
+import {
   availableSets,
   fixturesRoot,
   flagValue,
@@ -167,16 +173,17 @@ if (roots === 0) fail(`No item on this hub has a delivery key under "${from}/". 
 
 // ── Plan ──────────────────────────────────────────────────────────────────────
 
+const schemas = readdirSync(path.join(packageRoot, 'content-type-schemas', 'schemas'))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) =>
+    JSON.parse(readFileSync(path.join(packageRoot, 'content-type-schemas', 'schemas', f), 'utf8')),
+  )
+
 /** Content-type schema ids the starter ships; anything else neither seeds nor renders. */
-const knownSchemas = () => {
-  const dir = path.join(packageRoot, 'content-type-schemas', 'schemas')
-  const ids = new Set()
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-    const id = JSON.parse(readFileSync(path.join(dir, file), 'utf8')).$id
-    if (typeof id === 'string' && !id.includes('/partials/')) ids.add(id)
-  }
-  return ids
-}
+const knownSchemas = () =>
+  new Set(
+    schemas.map((s) => s.$id).filter((id) => typeof id === 'string' && !id.includes('/partials/')),
+  )
 
 const hubLocales = hub.settings?.localization?.locales ?? []
 const plan = planPull(items, {
@@ -190,6 +197,16 @@ const plan = planPull(items, {
   description: `Pulled from the "${from}" site on hub "${hub.name}".`,
   defaultBrand: sourceSet?.defaultBrand,
 })
+
+// A hub with fields switched off (ADR-0031) holds them as plain values. Wrap
+// them back as the default locale's, so every set stays fully localised and can
+// seed any hub. Fields that are still localised are left alone.
+const inventory = fieldInventory(schemas)
+const everyField = offPaths(inventory, resolveFieldLocalisation('none', inventory))
+let rewrapped = 0
+for (const { fixture } of plan.files) {
+  if (rewrapFields(fixture, everyField, plan.set.defaultLocale)) rewrapped++
+}
 
 const labelOf = new Map(items.map((item) => [item.id, item.label]))
 for (const { from: holder, id } of missing) {
@@ -216,6 +233,11 @@ console.log(
     .join(', ')}; ${Object.keys(plan.manifests).length} hierarchy manifest(s)`,
 )
 console.log(`  locales: ${plan.set.authoredLocales.join(', ')} (default ${plan.set.defaultLocale})`)
+if (rewrapped > 0) {
+  console.log(
+    `  ${rewrapped} item(s) had single-value fields, wrapped as ${plan.set.defaultLocale}`,
+  )
+}
 if (plan.endpoints.length > 0) {
   console.log(`  images stay on DAM endpoint(s): ${plan.endpoints.join(', ')}`)
 }

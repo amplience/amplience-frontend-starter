@@ -42,6 +42,7 @@
     "hub:import:content": "pnpm --filter @amplience/frontend-starter-hub-management hub:import:content",
     "hub:import:extensions": "pnpm --filter @amplience/frontend-starter-hub-management hub:import:extensions",
     "hub:import:schemas": "pnpm --filter @amplience/frontend-starter-hub-management hub:import:schemas",
+    "hub:import:schemas-and-types": "pnpm --filter @amplience/frontend-starter-hub-management hub:import:schemas-and-types",
     "hub:import:settings": "pnpm --filter @amplience/frontend-starter-hub-management hub:import:settings",
     "hub:import:types": "pnpm --filter @amplience/frontend-starter-hub-management hub:import:types",
     "hub:import:webhooks": "pnpm --filter @amplience/frontend-starter-hub-management hub:import:webhooks",

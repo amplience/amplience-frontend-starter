@@ -118,6 +118,25 @@ With the block present, `hub:import` seeds the `ecomm-toolkit-commercetools` ext
 
 Match it to the `AUDIENCE_SOURCE` of the sites the hub mainly serves (see [Deploying](deploying.md#audiences)). Unlike the main PIM it is never inferred from the commercetools block, because an API client set up only for products would refuse the extra scope.
 
+## Field localisation
+
+Each hub chooses which fields hold a value per locale. Teams that translate in place keep every field localised, as the model ships. Teams that keep a copy of each page per market ([locale variants](content-types.md#localisation)) get single-value editing forms instead, and mixed teams localise just the fields they translate.
+
+Set it in the Environment Manager under the hub's settings → **Field localisation**: "Show field localisation on" all text fields or none, "apart from" the content types, partials or fields you add as exceptions. Typing narrows the suggestions. Exceptions are the opposite of the default, so the same list reads "these hold a single value" under all and "these are localised" under none. A partial's fields have one setting wherever the partial is used, so a CTA label follows the CTA partial everywhere. The form saves it as `"fieldLocalisation"` on the hub's entry in `amplience.config.json`:
+
+```json
+"fieldLocalisation": {
+  "default": "none",
+  "except": ["content/product.name", "content/product.description", "partials/seo"]
+}
+```
+
+`"all"` and `"none"` are the two defaults on their own. An entry names a content type or partial by its schema ID without the host (`content/hero`, `partials/cta`), or one of its fields (`content/hero.preTitle`). Unset means `"all"`, so a hub that never sets it imports exactly what it always has.
+
+`hub:import` applies it in two places: the schemas, where each switched-off field is uploaded as its plain equivalent (keeping its title, constraints and markdown format), and the seed, where a switched-off field's fixture value becomes a single one (the set's default locale, or the first there is). The sites need nothing: delivery returns plain fields as plain values. `hub:pull:content` writes single-value fields back as the set's default locale, so every fixture set stays fully localised and can seed any hub. Both `hub:import` and the Environment Manager reject an entry that doesn't name a localised field.
+
+**Best chosen before the hub has content.** Changing it later changes the shape of the affected fields, and existing items keep the old shape until they're migrated; migrating them isn't something the starter does. Saving a change in the Environment Manager lists the content types it reshapes that already have items on the hub, and asks before going ahead. Once it's saved, the hub's card offers **Sync schemas & content types** (`pnpm hub:import:schemas-and-types`), which runs both steps the change needs, in order. The decision is recorded in ADR-0031.
+
 ## Schedule preview
 
 Amplience's **Preview** (from the planning calendar, the timeline or an edition)
