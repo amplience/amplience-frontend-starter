@@ -2711,11 +2711,89 @@ td.flow-grid__cell {
   opacity: 0.5;
 }
 
-/* ── Field localisation checklist (ADR-0031) ───────────────────────────────── */
+/* ── Tag picker (multi-select combobox) ────────────────────────────────────── */
 
-.field-localisation__fields {
+.tag-picker {
+  position: relative;
+}
+
+.tag-picker__box {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1rem;
-  padding-left: 1.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--target-lg);
+  padding: 0.35em 0.5em;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.12s;
+}
+
+.tag-picker__box:focus-within {
+  border-color: var(--color-accent);
+}
+
+.field .tag-picker__box input[type='text'] {
+  flex: 1;
+  min-width: 10ch;
+  min-height: auto;
+  padding: 0.15em 0.25em;
+  background: none;
+  border: none;
+}
+
+.tag-picker__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1em 0.2em 0.1em 0.6em;
+  border-radius: 999px;
+  background: var(--color-hover);
+  color: var(--color-text);
+  font-size: 0.8rem;
+}
+
+.tag-picker__remove {
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 0.3em;
+  border-radius: 999px;
+}
+
+.tag-picker__remove:hover,
+.tag-picker__remove:focus-visible {
+  color: var(--color-text);
+  background: var(--color-border);
+}
+
+.tag-picker__list {
+  position: absolute;
+  z-index: 10;
+  inset-inline: 0;
+  top: calc(100% + 0.25rem);
+  max-height: 14rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.tag-picker__option {
+  padding: 0.4em 0.75em;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.tag-picker__option:hover,
+.tag-picker__option[aria-selected='true'] {
+  background: var(--color-hover);
 }

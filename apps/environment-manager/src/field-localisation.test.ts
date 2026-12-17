@@ -1,67 +1,65 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  addException,
+  availableExceptions,
+  exceptionLabel,
+  exceptionsOf,
   fieldMode,
-  groupOwners,
-  localisedFields,
-  ownerLabel,
   toFieldLocalisation,
 } from './field-localisation.js'
 
 const owners = {
   'content/hero': ['title', 'subtitle'],
-  'content/product': ['name', 'description'],
+  'content/media': ['caption'],
   'partials/seo': ['title', 'description'],
 }
 
-describe('fieldMode', () => {
-  it('reads absent as "all"', () => {
+describe('reading and writing the setting', () => {
+  it('reads absent as "all", with no exceptions', () => {
     expect(fieldMode(undefined)).toBe('all')
-    expect(fieldMode('none')).toBe('none')
-    expect(fieldMode({ default: 'none', except: [] })).toBe('none')
+    expect(fieldMode({ default: 'none', except: ['partials/seo'] })).toBe('none')
+    expect(exceptionsOf('none')).toEqual([])
+    expect(exceptionsOf({ default: 'none', except: ['partials/seo'] })).toEqual(['partials/seo'])
+  })
+
+  it('stays unset for "all" with no exceptions, and keeps the list when the default flips', () => {
+    expect(toFieldLocalisation('all', [])).toBeUndefined()
+    expect(toFieldLocalisation('none', [])).toBe('none')
+    expect(toFieldLocalisation('all', ['content/hero.title'])).toEqual({
+      default: 'all',
+      except: ['content/hero.title'],
+    })
   })
 })
 
-describe('localisedFields', () => {
-  it('flips listed owners and fields from the default', () => {
-    const on = localisedFields(
-      { default: 'none', except: ['content/product.name', 'partials/seo'] },
-      owners,
-    )
-    expect([...on].sort()).toEqual([
-      'content/product.name',
-      'partials/seo.description',
+describe('the options', () => {
+  it('offers owners and their fields, a single-field owner by name only', () => {
+    expect(availableExceptions(owners, [])).toEqual([
+      'content/hero',
+      'content/hero.title',
+      'content/hero.subtitle',
+      'content/media',
+      'partials/seo',
       'partials/seo.title',
+      'partials/seo.description',
     ])
   })
-})
 
-describe('toFieldLocalisation', () => {
-  it('round-trips a setting, naming an owner once when all its fields differ', () => {
-    const setting = { default: 'none' as const, except: ['content/product.name', 'partials/seo'] }
-    expect(toFieldLocalisation('none', localisedFields(setting, owners), owners)).toEqual(setting)
+  it('hides what is listed, and the fields of a listed owner', () => {
+    expect(availableExceptions(owners, ['partials/seo', 'content/hero.title'])).toEqual([
+      'content/hero',
+      'content/hero.subtitle',
+      'content/media',
+    ])
   })
 
-  it('stays unset for "all" with no exceptions, and is "none" for none', () => {
-    expect(toFieldLocalisation('all', localisedFields(undefined, owners), owners)).toBeUndefined()
-    expect(toFieldLocalisation('none', new Set(), owners)).toBe('none')
-  })
-
-  it('keeps the checklist when the default changes', () => {
-    const on = new Set(['content/hero.title'])
-    expect(toFieldLocalisation('all', on, owners)).toEqual({
-      default: 'all',
-      except: ['content/hero.subtitle', 'content/product', 'partials/seo'],
-    })
-  })
-})
-
-describe('groups and labels', () => {
-  it('splits content types from partials', () => {
-    expect(groupOwners(owners)).toEqual({
-      contentTypes: ['content/hero', 'content/product'],
-      partials: ['partials/seo'],
-    })
-    expect(ownerLabel('content/media-card')).toBe('Media card')
+  it('lets a whole owner replace its fields', () => {
+    expect(addException(['content/hero.title', 'content/media'], 'content/hero')).toEqual([
+      'content/media',
+      'content/hero',
+    ])
+    expect(exceptionLabel('content/hero.title')).toBe('hero.title')
+    expect(exceptionLabel('partials/seo')).toBe('partials/seo')
   })
 })

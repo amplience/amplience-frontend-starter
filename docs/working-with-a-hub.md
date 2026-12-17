@@ -122,7 +122,7 @@ Match it to the `AUDIENCE_SOURCE` of the sites the hub mainly serves (see [Deplo
 
 Each hub chooses which fields hold a value per locale. Teams that translate in place keep every field localised, as the model ships. Teams that keep a copy of each page per market ([locale variants](content-types.md#localisation)) get single-value editing forms instead, and mixed teams localise just the fields they translate.
 
-Set it in the Environment Manager under the hub's settings → **Field localisation**: a default (every field localised, or none), then a checklist of fields grouped by content type, with shared partials in a group of their own. A partial's fields have one setting wherever the partial is used, so a CTA label follows the CTA partial everywhere. The form saves it as `"fieldLocalisation"` on the hub's entry in `amplience.config.json`:
+Set it in the Environment Manager under the hub's settings → **Field localisation**: "Show field localisation on" all text fields or none, "apart from" the content types, partials or fields you add as exceptions. Typing narrows the suggestions. Exceptions are the opposite of the default, so the same list reads "these hold a single value" under all and "these are localised" under none. A partial's fields have one setting wherever the partial is used, so a CTA label follows the CTA partial everywhere. The form saves it as `"fieldLocalisation"` on the hub's entry in `amplience.config.json`:
 
 ```json
 "fieldLocalisation": {

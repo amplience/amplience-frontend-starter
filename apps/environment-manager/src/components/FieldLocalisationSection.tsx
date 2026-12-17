@@ -2,21 +2,25 @@ import { useEffect, useState } from 'react'
 
 import { api } from '../api.js'
 import {
+  addException,
+  availableExceptions,
+  exceptionLabel,
+  exceptionsOf,
   fieldMode,
-  groupOwners,
-  localisedFields,
-  ownerLabel,
   toFieldLocalisation,
 } from '../field-localisation.js'
 import type { FieldMode } from '../field-localisation.js'
 import type { FieldLocalisation, FieldOwners } from '../types.js'
+import { TagPicker } from './TagPicker.js'
 
 type Props = {
   value: FieldLocalisation | undefined
   onChange: (next: FieldLocalisation | undefined) => void
 }
 
-/** Which fields hold a value per locale on this hub (ADR-0031), as a default and a checklist. */
+const tag = (entry: string) => ({ value: entry, label: exceptionLabel(entry) })
+
+/** Which fields hold a value per locale on this hub (ADR-0031): a default, and exceptions to it. */
 export function FieldLocalisationSection({ value, onChange }: Props) {
   const [owners, setOwners] = useState<FieldOwners | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -29,60 +33,7 @@ export function FieldLocalisationSection({ value, onChange }: Props) {
   }, [])
 
   const mode = fieldMode(value)
-  const localised = owners === null ? new Set<string>() : localisedFields(value, owners)
-
-  function update(nextMode: FieldMode, nextLocalised: ReadonlySet<string>) {
-    if (owners !== null) onChange(toFieldLocalisation(nextMode, nextLocalised, owners))
-  }
-
-  function toggle(keys: string[], on: boolean) {
-    const next = new Set(localised)
-    for (const key of keys) {
-      if (on) next.add(key)
-      else next.delete(key)
-    }
-    update(mode, next)
-  }
-
-  function renderOwner(owner: string, fields: string[]) {
-    const keys = fields.map((field) => `${owner}.${field}`)
-    const onCount = keys.filter((key) => localised.has(key)).length
-    return (
-      <div className="field-localisation__owner" key={owner}>
-        <div className="field field--checkbox">
-          <label>
-            <input
-              type="checkbox"
-              checked={onCount === keys.length}
-              ref={(el) => {
-                if (el) el.indeterminate = onCount > 0 && onCount < keys.length
-              }}
-              onChange={(e) => toggle(keys, e.target.checked)}
-            />
-            {ownerLabel(owner)}
-          </label>
-        </div>
-        {fields.length > 1 && (
-          <div className="field-localisation__fields">
-            {fields.map((field, i) => (
-              <div className="field field--checkbox" key={field}>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={localised.has(keys[i] ?? '')}
-                    onChange={(e) => toggle([keys[i] ?? ''], e.target.checked)}
-                  />
-                  {field}
-                </label>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    )
-  }
-
-  const groups = owners === null ? null : groupOwners(owners)
+  const except = exceptionsOf(value)
 
   return (
     <section className="form-group">
@@ -90,37 +41,46 @@ export function FieldLocalisationSection({ value, onChange }: Props) {
         <span className="form-section__label">Field localisation</span>
       </div>
       <div className="field">
-        <label htmlFor="fieldLocalisationMode">Fields hold a value per locale</label>
+        <label htmlFor="fieldLocalisationMode">Show field localisation on:</label>
         <select
           id="fieldLocalisationMode"
           value={mode}
-          onChange={(e) => update(e.target.value as FieldMode, localised)}
-          disabled={owners === null}
+          onChange={(e) => onChange(toFieldLocalisation(e.target.value as FieldMode, except))}
         >
-          <option value="all">By default (translate in place)</option>
-          <option value="none">Only where ticked (a copy per market)</option>
+          <option value="all">All text fields</option>
+          <option value="none">None</option>
         </select>
-        <p className="hint">
-          Ticked fields hold a value per locale; the rest hold one. Teams that keep a copy of each
-          page per market get single-value forms. Best chosen before the hub has content: changing
-          it later means migrating the items it affects. Applied by <code>hub:import</code>.
-        </p>
       </div>
-
-      {loadError !== null && (
-        <p className="form-error">Couldn&rsquo;t load the fields: {loadError}</p>
-      )}
-      {groups !== null && owners !== null && (
-        <>
-          <p className="form-subsection">Content types</p>
-          {groups.contentTypes.map((owner) => renderOwner(owner, owners[owner] ?? []))}
-          <p className="form-subsection">Shared partials</p>
-          <p className="hint">
-            Set once: a partial&rsquo;s fields follow this wherever it&rsquo;s used.
-          </p>
-          {groups.partials.map((owner) => renderOwner(owner, owners[owner] ?? []))}
-        </>
-      )}
+      <div className="field">
+        <label htmlFor="fieldLocalisationExcept">Apart from:</label>
+        <TagPicker
+          id="fieldLocalisationExcept"
+          options={owners === null ? [] : availableExceptions(owners, except).map(tag)}
+          selected={except.map(tag)}
+          onAdd={(entry) => onChange(toFieldLocalisation(mode, addException(except, entry)))}
+          onRemove={(entry) =>
+            onChange(
+              toFieldLocalisation(
+                mode,
+                except.filter((e) => e !== entry),
+              ),
+            )
+          }
+          placeholder="Type a content type, partial or field"
+          describedBy="fieldLocalisationHint"
+        />
+        <p className="hint" id="fieldLocalisationHint">
+          These exceptions{' '}
+          {mode === 'all'
+            ? 'hold a single value. '
+            : 'are localised; every other field holds a single value. '}
+          Best chosen before the hub has content: changing it later means migrating the items it
+          affects. Applied by <code>hub:import</code>.
+        </p>
+        {loadError !== null && (
+          <p className="form-error">Couldn&rsquo;t load the fields: {loadError}</p>
+        )}
+      </div>
     </section>
   )
 }

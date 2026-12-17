@@ -836,6 +836,42 @@ async function fieldLocalisationModel() {
   return { lib, inventory: lib.fieldInventory(schemas) }
 }
 
+/**
+ * Live items per content type across the given repositories. Pages after the
+ * first are fetched in parallel, and the whole count gives up after 10s, so a
+ * large hub can't hold up a save.
+ */
+async function countLiveItemsBySchema(token: string, repoIds: string[]) {
+  const signal = AbortSignal.timeout(10_000)
+  type Page = {
+    _embedded?: { 'content-items'?: { body?: { _meta?: { schema?: string } } }[] }
+    page?: { totalPages?: number }
+  }
+  const fetchPage = async (repoId: string, page: number) => {
+    const url = `${AMPLIENCE_API}/content-repositories/${repoId}/content-items?status=ACTIVE&size=100&page=${page}`
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal })
+    if (!res.ok) throw new Error(`HTTP ${res.status} listing items`)
+    return (await res.json()) as Page
+  }
+  const pages = await Promise.all(
+    repoIds.map(async (repoId) => {
+      const first = await fetchPage(repoId, 0)
+      const rest = Array.from({ length: (first.page?.totalPages ?? 1) - 1 }, (_, i) =>
+        fetchPage(repoId, i + 1),
+      )
+      return [first, ...(await Promise.all(rest))]
+    }),
+  )
+  const counts = new Map<string, number>()
+  for (const page of pages.flat()) {
+    for (const item of page._embedded?.['content-items'] ?? []) {
+      const schema = item.body?._meta?.schema
+      if (schema !== undefined) counts.set(schema, (counts.get(schema) ?? 0) + 1)
+    }
+  }
+  return counts
+}
+
 /** Why a hub's field localisation can't be saved, or undefined when it can. */
 async function fieldLocalisationError(setting: unknown) {
   const { lib, inventory } = await fieldLocalisationModel()
@@ -874,17 +910,13 @@ app.post('/api/environments/:name/field-localisation/impact', async (c) => {
   }
   if (affected.length === 0) return c.json([])
 
-  const counts = new Map<string, number>()
+  let counts: Map<string, number>
   try {
     const token = await getAmplienceToken(env.clientId, env.clientSecret)
     const repos = [env.repoContent, env.repoSlots, env.repoSiteComponents, env.repoProducts].filter(
       (id): id is string => (id ?? '') !== '',
     )
-    for (const item of (await Promise.all(repos.map((id) => listRepoItems(token, id)))).flat()) {
-      if (item.status === 'ACTIVE' && item.schema !== undefined) {
-        counts.set(item.schema, (counts.get(item.schema) ?? 0) + 1)
-      }
-    }
+    counts = await countLiveItemsBySchema(token, repos)
   } catch (err) {
     console.error(`Couldn't count items on "${name}" for field localisation:`, err)
     return c.json(affected.map((schema) => ({ schema, count: null })))

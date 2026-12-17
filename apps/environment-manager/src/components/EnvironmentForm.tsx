@@ -149,6 +149,8 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
   const isEdit = initial !== undefined
   const [form, setForm] = useState<Environment>(initial ?? EMPTY_ENV)
   const [saving, setSaving] = useState(false)
+  /** Counting the hub's items before a field-localisation change is saved. */
+  const [checking, setChecking] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const firstFieldRef = useRef<HTMLInputElement>(null)
 
@@ -331,7 +333,12 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
       setError('Fill in all three commercetools fields, or leave them all blank.')
       return
     }
-    if (isEdit && initial !== undefined && !(await confirmFieldLocalisation(initial))) return
+    if (isEdit && initial !== undefined) {
+      setChecking(true)
+      const confirmed = await confirmFieldLocalisation(initial)
+      setChecking(false)
+      if (!confirmed) return
+    }
     setSaving(true)
     setError(null)
     try {
@@ -743,8 +750,14 @@ export function EnvironmentForm({ initial, groups = [], onSave, onCancel, onDele
               Cancel
             </button>
             {revealed && (
-              <button type="submit" className="btn btn--primary" disabled={saving}>
-                {saving ? 'Saving…' : isEdit ? 'Save changes' : 'Add hub'}
+              <button type="submit" className="btn btn--primary" disabled={saving || checking}>
+                {checking
+                  ? 'Checking content…'
+                  : saving
+                    ? 'Saving…'
+                    : isEdit
+                      ? 'Save changes'
+                      : 'Add hub'}
               </button>
             )}
           </div>
