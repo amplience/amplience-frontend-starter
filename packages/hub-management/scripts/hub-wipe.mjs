@@ -100,6 +100,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { DynamicContent } from 'dc-management-sdk-js'
 
 import {
@@ -119,6 +120,16 @@ const env = (name) => {
   return value === undefined || value === '' ? undefined : value
 }
 
+const packageRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+const dcCliEntry = path.join(
+  packageRoot,
+  'node_modules',
+  '@amplience',
+  'dc-cli',
+  'dist',
+  'index.js',
+)
+
 const require_ = (name, why) => {
   const value = env(name)
   if (value === undefined) {
@@ -134,7 +145,19 @@ const credentialFlags = () => {
   const clientSecret = env('AMPLIENCE_CLIENT_SECRET')
   const hubId = env('AMPLIENCE_HUB_ID')
   if (clientId && clientSecret && hubId) {
-    return ['--clientId', clientId, '--clientSecret', clientSecret, '--hubId', hubId]
+    // dc-cli loads ~/.amplience/dc-cli-config.json as defaults. Its SDK prefers
+    // a configured PAT over OAuth credentials, so explicitly clear that value
+    // when the Environment Manager supplied this hub's client credentials.
+    return [
+      '--clientId',
+      clientId,
+      '--clientSecret',
+      clientSecret,
+      '--hubId',
+      hubId,
+      '--patToken',
+      '',
+    ]
   }
   return []
 }
@@ -143,7 +166,7 @@ const dcCli = (...args) =>
   new Promise((resolve, reject) => {
     // Credentials are appended after this log line — secrets never echo.
     console.log(`\n→ dc-cli ${args.join(' ')}`)
-    const child = spawn('dc-cli', [...args, ...credentialFlags()], {
+    const child = spawn(process.execPath, [dcCliEntry, ...args, ...credentialFlags()], {
       stdio: ['inherit', 'pipe', 'pipe'],
       shell: false,
     })
@@ -153,9 +176,7 @@ const dcCli = (...args) =>
     watch(child.stdout, process.stdout)
     watch(child.stderr, process.stderr)
     child.on('error', () => {
-      console.error(
-        'Could not run dc-cli. Run this script via pnpm so node_modules/.bin is on the PATH.',
-      )
+      console.error(`Could not run dc-cli at ${dcCliEntry}. Run pnpm install and retry.`)
       process.exit(1)
     })
     child.on('close', (code) => {
