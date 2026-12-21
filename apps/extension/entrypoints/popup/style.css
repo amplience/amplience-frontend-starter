@@ -14,6 +14,7 @@
   --warn-dot: #ef9f27;
 }
 
+/* Dark theme: mirrors every colour in the light :root block */
 @media (prefers-color-scheme: dark) {
   :root {
     --q-primary: #4d87f0;

@@ -61,6 +61,8 @@ them, naming the step to run first.
 
 Each layer can be seeded on its own (`pnpm hub:import:settings`, `:types`, `:extensions`, `:webhooks`, `:content`), and every button in the GUI has a terminal equivalent — see the [command reference](commands.md) for the full list, the environment variables the scripts read, and a GUI ↔ terminal mapping table.
 
+**Locales come from the hub.** Each hub has its own list, set by Amplience Support, and lists vary a lot between hubs (`pnpm hub:import:settings` also applies the ones in `settings/hub-settings.json`). Fixture sets are authored in more locales than most hubs have, so the seed drops the locales a hub lacks and leaves untranslated ones empty rather than copying another locale's text. Linking locales into locale groups is also a Support request, which is why the site handles locale fallback itself.
+
 For the full walkthrough — prerequisites, repository IDs, verification steps, and publishing behaviour — see the [seeding runbook](runbooks/hub-setup.md).
 
 ## Product pickers
