@@ -50,6 +50,7 @@
   line-height: 1.5;
 }
 
+/* Dark theme: mirrors every colour in the light :root block */
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;

@@ -38,6 +38,16 @@ When you need to do a deliberate bulk cleanup, you have three options:
 - Use TypeScript's "Remove all unused declarations" code action (in VS Code: Source Action → Remove all unused imports). It uses the TS language service rather than ESLint, so it works regardless of the wrapper.
 - Run `pnpm lint:cleanup`, which bypasses the wrapper and lets ESLint auto-strip in one pass.
 
+## Writing docs pages
+
+The Markdown in `docs/`, this file and the README also render as pages on the site, so a page works in both places when:
+
+- images use absolute URLs (the Amplience DAM, say). A repo-relative path shows on GitHub but not on the site.
+- it sticks to Markdown syntax. Raw HTML is dropped on the site, so `![alt](url)` rather than `<img>`.
+- the first paragraph after the H1 is plain prose. It becomes the page's hero and SEO description, where links and bold show as literal Markdown.
+
+The pre-commit hook regenerates the site's docs fixtures when a doc is staged. Running Prettier and `pnpm docs:generate` by hand works too, as long as Prettier goes first.
+
 ## Commit Guidelines
 
 - Write clear, concise commit messages

@@ -39,6 +39,16 @@ scripts so the patched dc-cli is used, not a global install. Drop the patch once
 dc-cli ships a fix; pnpm errors at install if dc-cli is bumped while it's still
 listed.
 
+## A security alert survives a version bump
+
+pnpm keeps an older version in the lockfile for as long as something in the graph still accepts it, so bumping a manifest can add the fixed version without removing the vulnerable one. `pnpm why -r <package>` shows what's still holding the old version. An unbounded `>=` range in a workspace manifest holds old versions indefinitely, so `^` ranges keep the lockfile cleaner.
+
+To check before pushing, `osv-scanner scan source -L pnpm-lock.yaml` reads the same advisory data as Dependabot. `pnpm audit` uses a different feed and can disagree.
+
+## Lighthouse flags "Legacy JavaScript"
+
+Turbopack doesn't yet apply `browserslist` to all of Next.js's own code ([vercel/next.js#83799](https://github.com/vercel/next.js/issues/83799)), so a few polyfills ship regardless. It's an unscored diagnostic of about 13 KiB. The `browserslist` entry in `apps/web/package.json` stays: it still applies to the app's own code, and covers the rest once Turbopack catches up.
+
 ## Minor pnpm noise
 
 If you see a `[DEP0169] DeprecationWarning: url.parse()` line, that's coming from inside pnpm's own bundled code (not this project) — see [pnpm#9492](https://github.com/pnpm/pnpm/issues/9492). It's cosmetic; silence it by adding `export NODE_OPTIONS="--disable-warning=DEP0169"` to your shell profile.
