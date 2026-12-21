@@ -416,8 +416,6 @@ async function discoverHubs(clientId: string, clientSecret: string): Promise<Dis
  * Build the env vars to inject into a spawned script.
  * Spreads process.env so PATH, HOME, etc. are inherited, then layers the
  * selected environment's Amplience credentials on top.
- * dc-cli is a devDependency of packages/hub-management — prepend its bin dir to PATH
- * so node_modules/.bin/dc-cli is found when running scripts directly.
  */
 function buildEnv(env: Environment, republish = false, setName?: string): NodeJS.ProcessEnv {
   // Which content this run is about, and the namespace it lands in. An op naming
@@ -440,11 +438,8 @@ function buildEnv(env: Environment, republish = false, setName?: string): NodeJS
           ),
           fixtureSet: setName,
         }
-  const dcCliBin = path.join(HUB_MANAGEMENT_ROOT, 'node_modules', '.bin')
-  const rootBin = path.join(REPO_ROOT, 'node_modules', '.bin')
   return {
     ...process.env,
-    PATH: `${dcCliBin}:${rootBin}:${process.env.PATH ?? ''}`,
     AMPLIENCE_HUB_NAME: env.hubName,
     LOCALHOST_URL: env.localhostUrl,
     AMPLIENCE_REPO_CONTENT: env.repoContent,
@@ -587,7 +582,10 @@ function execCapture(
  */
 function vercelEnv(): NodeJS.ProcessEnv {
   const rootBin = path.join(REPO_ROOT, 'node_modules', '.bin')
-  return { ...process.env, PATH: `${rootBin}:${process.env.PATH ?? ''}` }
+  return {
+    ...process.env,
+    PATH: [rootBin, process.env.PATH].filter(Boolean).join(path.delimiter),
+  }
 }
 
 /**

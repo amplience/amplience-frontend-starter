@@ -185,6 +185,14 @@ import {
 
 const packageRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const repoRoot = path.join(packageRoot, '..', '..')
+const dcCliEntry = path.join(
+  packageRoot,
+  'node_modules',
+  '@amplience',
+  'dc-cli',
+  'dist',
+  'index.js',
+)
 const stagingRoot = path.join(packageRoot, '.import')
 
 /**
@@ -289,7 +297,19 @@ const credentialFlags = () => {
   const clientSecret = env('AMPLIENCE_CLIENT_SECRET')
   const hubId = env('AMPLIENCE_HUB_ID')
   if (clientId && clientSecret && hubId) {
-    return ['--clientId', clientId, '--clientSecret', clientSecret, '--hubId', hubId]
+    // dc-cli loads ~/.amplience/dc-cli-config.json as defaults. Its SDK prefers
+    // a configured PAT over OAuth credentials, so explicitly clear that value
+    // when the Environment Manager supplied this hub's client credentials.
+    return [
+      '--clientId',
+      clientId,
+      '--clientSecret',
+      clientSecret,
+      '--hubId',
+      hubId,
+      '--patToken',
+      '',
+    ]
   }
   return []
 }
@@ -311,7 +331,7 @@ const dcCli = (...args) =>
   new Promise((resolve) => {
     // Credential flags are appended after this log line, so secrets never echo.
     console.log(`\n→ dc-cli ${args.join(' ')}`)
-    const child = spawn('dc-cli', [...args, ...credentialFlags()], {
+    const child = spawn(process.execPath, [dcCliEntry, ...args, ...credentialFlags()], {
       // Inherit stdin only under a real TTY (interactive `pnpm hub:import`), so
       // any dc-cli prompt can be answered. When spawned without a TTY (e.g. by
       // the environment-manager), stdin is a pipe that never closes, so an
@@ -336,9 +356,7 @@ const dcCli = (...args) =>
     watch(child.stdout, process.stdout)
     watch(child.stderr, process.stderr)
     child.on('error', () => {
-      console.error(
-        'Could not run dc-cli. It is a devDependency of @amplience/frontend-starter-schemas — run this script via pnpm (e.g. `pnpm hub:import`) so node_modules/.bin is on the PATH.',
-      )
+      console.error(`Could not run dc-cli at ${dcCliEntry}. Run pnpm install and retry.`)
       process.exit(1)
     })
     child.on('close', (code) => {
@@ -362,16 +380,14 @@ const dcCli = (...args) =>
 /** Run a read-only dc-cli command with `--json` and parse what it prints. */
 const dcCliJson = (...args) =>
   new Promise((resolve) => {
-    const child = spawn('dc-cli', [...args, '--json', ...credentialFlags()], {
+    const child = spawn(process.execPath, [dcCliEntry, ...args, '--json', ...credentialFlags()], {
       stdio: ['ignore', 'pipe', 'inherit'],
       shell: false,
     })
     let out = ''
     child.stdout.on('data', (chunk) => (out += chunk.toString()))
     child.on('error', () => {
-      console.error(
-        'Could not run dc-cli — run this script via pnpm so node_modules/.bin is on the PATH.',
-      )
+      console.error(`Could not run dc-cli at ${dcCliEntry}. Run pnpm install and retry.`)
       process.exit(1)
     })
     child.on('close', (code) => {
