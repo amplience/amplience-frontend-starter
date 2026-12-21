@@ -668,10 +668,14 @@ export function EnvironmentCard({
     loadBreakdown()
   }
 
+  // Loaded on first expand, not on mount: every hub's card is mounted, so eager loads queued ahead of user actions.
+  const statsRequested = useRef(false)
   useEffect(() => {
+    if (collapsed || statsRequested.current) return
+    statsRequested.current = true
     loadStats()
     loadBreakdown()
-  }, [loadStats, loadBreakdown])
+  }, [collapsed, loadStats, loadBreakdown])
 
   // Auto-scroll the log panel as new output arrives
   useEffect(() => {
@@ -1146,6 +1150,7 @@ export function EnvironmentCard({
                   isRunning={isRunning}
                   activeOpKey={op?.key ?? null}
                   isThisRow={op?.scopeKey === ''}
+                  detailLoading={breakdown === null}
                   onRun={(key) => {
                     void runOp(key)
                   }}
@@ -2183,6 +2188,8 @@ type ResourceRowProps = {
   activeOpKey: OpKey | null
   /** True only while the op running belongs to this row — see ActiveOp.scopeKey. */
   isThisRow?: boolean
+  /** True while detail under this row is still loading; shows a small spinner beside the count. */
+  detailLoading?: boolean
   onRun: (key: OpKey) => void
 }
 
@@ -2302,6 +2309,7 @@ function ResourceRow({
   isRunning,
   activeOpKey,
   isThisRow = true,
+  detailLoading = false,
   onRun,
 }: ResourceRowProps) {
   // Spin only for work this row started. Several rows share an OpKey, so the
@@ -2319,7 +2327,17 @@ function ResourceRow({
             —
           </span>
         ) : (
-          count.toLocaleString()
+          <>
+            {count.toLocaleString()}
+            {detailLoading && (
+              <span
+                className="spinner spinner--sm col-count__pending"
+                role="status"
+                aria-label="Loading content breakdown"
+                title="Loading content breakdown"
+              />
+            )}
+          </>
         )}
       </td>
       <td className="col-actions">

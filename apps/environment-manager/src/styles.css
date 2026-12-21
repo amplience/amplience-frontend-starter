@@ -791,6 +791,12 @@ body {
   border-width: 1.5px;
 }
 
+/* Beside a loaded count while its detail loads; `middle` centres on x-height and sits low against digits */
+.col-count__pending {
+  margin-left: 0.5em;
+  vertical-align: 0.05em;
+}
+
 /* Stats error message */
 .env-card__stats-error {
   font-size: 0.8rem;
