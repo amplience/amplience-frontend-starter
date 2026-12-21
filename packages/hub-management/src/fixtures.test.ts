@@ -143,8 +143,8 @@ describe('schema manifest', () => {
   it('exposes content types as the non-partial subset', () => {
     // A deliberate tripwire: bump this when a content type is added, so the
     // count is a decision rather than something derived from the thing it
-    // checks. 31 as of Audience-based Content and the Audiences list.
-    expect(contentTypeSchemas).toHaveLength(31)
+    // checks. 32 as of Accordion Block.
+    expect(contentTypeSchemas).toHaveLength(32)
     expect(contentTypeSchemas.every((e) => e.validationLevel !== 'PARTIAL')).toBe(true)
     expect(findSchema('https://quadratic.amplience.com/v2/partials/media')?.validationLevel).toBe(
       'PARTIAL',
@@ -167,6 +167,17 @@ describe('every fixture body validates against its schema', () => {
       expect(valid, JSON.stringify(validate?.errors ?? [], null, 2)).toBe(true)
     })
   }
+})
+
+describe('accordion block schema', () => {
+  const validate = ajv.getSchema('https://quadratic.amplience.com/v2/content/accordion-block')
+
+  it('requires at least one item with a title and content', () => {
+    expect(validate?.({ items: [] })).toBe(false)
+    expect(validate?.({ items: [{ title: 'Heading' }] })).toBe(false)
+    expect(validate?.({ items: [{ content: 'Body' }] })).toBe(false)
+    expect(validate?.({ items: [{ title: 'Heading', content: 'Body' }] })).toBe(true)
+  })
 })
 
 const CONTENT_LINK_SCHEMA = 'http://bigcontent.io/cms/schema/v1/core#/definitions/content-link'
@@ -356,6 +367,7 @@ describe('block CSS (ADR-0026)', () => {
    * apps/web/src/renderer/dispatch.block-css.test.tsx — keep the two in step).
    */
   const BLOCKS = [
+    'https://quadratic.amplience.com/v2/content/accordion-block',
     'https://quadratic.amplience.com/v2/content/announcement-bar',
     'https://quadratic.amplience.com/v2/content/carousel',
     'https://quadratic.amplience.com/v2/content/columns',

@@ -50,6 +50,13 @@
         }
       },
       {
+        "id": "fdb853d8-f3ed-55b9-93dc-7bfc4c6fbb73",
+        "contentType": "https://quadratic.amplience.com/v2/content/accordion-block",
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/content-link"
+        }
+      },
+      {
         "id": "ef15e257-6b16-5ea4-bdd6-c8b76822ee16",
         "contentType": "https://quadratic.amplience.com/v2/content/hero",
         "_meta": {

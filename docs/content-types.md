@@ -20,7 +20,7 @@ Every schema URI is prefixed `https://quadratic.amplience.com/v2/` — the table
 ## Contents
 
 - [At a glance](#at-a-glance)
-- [Blocks](#blocks) — the eight types a slot can hold
+- [Blocks](#blocks) — the types a slot can hold
 - [Pages](#pages) — routable content, including [products](#product)
 - [Composition](#composition)
 - [Header and footer](#header-and-footer)
@@ -32,6 +32,7 @@ Every schema URI is prefixed `https://quadratic.amplience.com/v2/` — the table
 
 |                                                                                              | Type                                                           | Group        | Component                      | Storybook                                                                                                                       |
 | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| ![](https://cdn.media.amplience.net/i/quadraticdemo/content_markdown-block?w=24)             | [Accordion Block](#accordion-block)                            | Block        | `AccordionBlock`               | [Organisms/AccordionBlock](https://quadratic-lite-components.vercel.app/?path=/docs/organisms-accordionblock--docs)             |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_hero?w=24)                       | [Hero Block](#hero-block)                                      | Block        | `HeroBlock`                    | [Organisms/HeroBlock](https://quadratic-lite-components.vercel.app/?path=/docs/organisms-heroblock--docs)                       |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_markdown-block?w=24)             | [Rich Text Block](#rich-text-block)                            | Block        | `MarkdownBlock`                | [Organisms/MarkdownBlock](https://quadratic-lite-components.vercel.app/?path=/docs/organisms-markdownblock--docs)               |
 | ![](https://cdn.media.amplience.net/i/quadraticdemo/content_media?w=24)                      | [Media Block](#media-block)                                    | Block        | `MediaBlock`                   | [Organisms/MediaBlock](https://quadratic-lite-components.vercel.app/?path=/docs/organisms-mediablock--docs)                     |
@@ -68,11 +69,32 @@ Each type's schema URI and repository are in its own section below. The icons ar
 
 ## Blocks
 
-Blocks are the renderable sections of a page. All eight are members of the [Content Block](#content-block) union, which is what [pages](#page), [blog articles](#blog-article), [products](#product), [slots](#slot), [columns](#columns-block) and [grids](#grid-block) accept — so any block goes anywhere a block is allowed, and nesting is the editor's choice rather than a per-container list.
+Blocks are the renderable sections of a page. They are members of the [Content Block](#content-block) union, which is what [pages](#page), [blog articles](#blog-article), [products](#product), [slots](#slot), [columns](#columns-block) and [grids](#grid-block) accept — so any block goes anywhere a block is allowed, and nesting is the editor's choice rather than a per-container list.
 
 Five fields recur across blocks, and mean the same thing everywhere: `backgroundColor` ([palette](#colour)), `maxWidth`, `gutter` and `verticalPadding` ([container](#container)), and `sectionHeader` ([section header](#section-header)).
 
-Every block also carries an optional `customCss` field — **Custom CSS (advanced)**, the last field on its Options (or Layout) tab. It is omitted from the tables below because it behaves identically on all eight: CSS scoped to that block and whatever is nested inside it. See [Per-block custom CSS](theming.md#per-block-custom-css) and [Block CSS](#block-css).
+Every block also carries an optional `customCss` field — **Custom CSS (advanced)**, the last field on its Options (or Layout) tab. It is omitted from the tables below because it behaves identically across blocks: CSS scoped to that block and whatever is nested inside it. See [Per-block custom CSS](theming.md#per-block-custom-css) and [Block CSS](#block-css).
+
+### Accordion Block
+
+A reusable set of expandable sections for FAQs, product details or other content. Items are initially closed and can be opened independently; native disclosure controls support keyboard use without client JavaScript. Item content is Markdown, not nested content blocks.
+
+- **Schema** [`content/accordion-block`](../packages/hub-management/content-type-schemas/schemas/content_accordion-block.json) · **Repository** `content`
+- **Component** [`AccordionBlock`](../packages/components/src/organisms/AccordionBlock/AccordionBlock.tsx)
+- **Example** [Anya Finn home accordion](../packages/content/fixtures/anyafinn/components/home-accordion.json)
+
+| Field             | Label                 | Type                              | Req | Notes                             |
+| ----------------- | --------------------- | --------------------------------- | --- | --------------------------------- |
+| `sectionHeader`   | Section header        | [Section Header](#section-header) |     | Optional heading above the items  |
+| `items`           | Accordion items       | array                             | ✅  | Ordered list; at least one item   |
+| `items[].title`   | Heading               | localized string                  | ✅  | Label shown when closed or open   |
+| `items[].content` | Content               | localized Markdown                | ✅  | Shown when the item is open       |
+| `backgroundColor` | Background colour     | [Palette](#colour)                |     |                                   |
+| `maxWidth`        | Max width             | [Max width](#container)           |     |                                   |
+| `gutter`          | Gutter                | boolean                           |     |                                   |
+| `verticalPadding` | Vertical padding (px) | number                            |     | Ignored inside a layout container |
+
+The component inherits brand typography, colours and spacing; its `AccordionBlock` class is a stable theming hook. Per-block custom CSS is available when more specific styling is needed.
 
 ### Hero Block
 
@@ -832,7 +854,7 @@ Each rule is optional, and an item shows only where every rule it sets allows it
 
 ### Content Block
 
-[`partials/content-blocks`](../packages/hub-management/content-type-schemas/schemas/partials_content-blocks.json) — a content link narrowed to the renderable [blocks](#blocks): [Announcement Bar](#announcement-bar), [Carousel](#carousel-block), [Columns](#columns-block), [Grid](#grid-block), [Hero](#hero-block), [Rich Text](#rich-text-block), [Media](#media-block), [Card](#card), [Product Carousel](#product-carousel-block) (and its opt-in [multi-PIM](#multi-pim-product-carousel-demo) variant) — plus [Locale-based](#locale-based-content) and [Audience-based Content](#audience-based-content), which wrap other blocks rather than rendering anything themselves, and [Slot](#slot), a reusable group of blocks. Referenced by pages, blog articles, products, slots, columns and grids, so the allowed set is maintained in one place.
+[`partials/content-blocks`](../packages/hub-management/content-type-schemas/schemas/partials_content-blocks.json) — a content link narrowed to the renderable [blocks](#blocks): [Accordion](#accordion-block), [Announcement Bar](#announcement-bar), [Carousel](#carousel-block), [Columns](#columns-block), [Grid](#grid-block), [Hero](#hero-block), [Rich Text](#rich-text-block), [Media](#media-block), [Card](#card), [Product Carousel](#product-carousel-block) (and its opt-in [multi-PIM](#multi-pim-product-carousel-demo) variant) — plus [Locale-based](#locale-based-content) and [Audience-based Content](#audience-based-content), which wrap other blocks rather than rendering anything themselves, and [Slot](#slot), a reusable group of blocks. Referenced by pages, blog articles, products, slots, columns and grids, so the allowed set is maintained in one place.
 
 ### Carousel Item
 

@@ -1,0 +1,5 @@
+{
+  "body": "./schemas/content_accordion-block.json",
+  "schemaId": "https://quadratic.amplience.com/v2/content/accordion-block",
+  "validationLevel": "CONTENT_TYPE"
+}

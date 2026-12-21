@@ -53,6 +53,10 @@ import {
   menuToggleButtonRegistryEntry,
 } from './molecules/MenuToggleButton/MenuToggleButton.registry'
 import {
+  ACCORDION_BLOCK_SCHEMA,
+  accordionBlockRegistryEntry,
+} from './organisms/AccordionBlock/AccordionBlock.registry'
+import {
   ANNOUNCEMENT_BAR_SCHEMA,
   announcementBarRegistryEntry,
 } from './organisms/AnnouncementBar/AnnouncementBar.registry'
@@ -179,6 +183,7 @@ export const defaultRegistry: Registry = createRegistry([
   [HERO_BLOCK_SCHEMA, heroBlockRegistryEntry],
   [MEDIA_BLOCK_SCHEMA, mediaBlockRegistryEntry],
   [MARKDOWN_BLOCK_SCHEMA, markdownBlockRegistryEntry],
+  [ACCORDION_BLOCK_SCHEMA, accordionBlockRegistryEntry],
   [ANNOUNCEMENT_BAR_SCHEMA, announcementBarRegistryEntry],
   [COLUMNS_BLOCK_SCHEMA, columnsBlockRegistryEntry],
   [GRID_BLOCK_SCHEMA, gridBlockRegistryEntry],
@@ -204,6 +209,8 @@ export const defaultRegistry: Registry = createRegistry([
 // Re-export the schema URIs and entries so deployments composing bespoke
 // registries import everything from one place.
 export {
+  ACCORDION_BLOCK_SCHEMA,
+  accordionBlockRegistryEntry,
   CAROUSEL_BLOCK_SCHEMA,
   carouselBlockRegistryEntry,
   PRODUCT_CAROUSEL_SCHEMA,
