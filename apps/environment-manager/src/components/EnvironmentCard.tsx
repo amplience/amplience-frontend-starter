@@ -668,10 +668,14 @@ export function EnvironmentCard({
     loadBreakdown()
   }
 
+  // Loaded on first expand, not on mount: every hub's card is mounted, so eager loads queued ahead of user actions.
+  const statsRequested = useRef(false)
   useEffect(() => {
+    if (collapsed || statsRequested.current) return
+    statsRequested.current = true
     loadStats()
     loadBreakdown()
-  }, [loadStats, loadBreakdown])
+  }, [collapsed, loadStats, loadBreakdown])
 
   // Auto-scroll the log panel as new output arrives
   useEffect(() => {
