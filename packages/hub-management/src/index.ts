@@ -14,6 +14,7 @@
  * `content-type-schemas/schemas/<name>.json` is the JSON Schema body.
  */
 
+import contentAccordionBlock from '../content-type-schemas/schemas/content_accordion-block.json'
 import contentAnnouncementBar from '../content-type-schemas/schemas/content_announcement-bar.json'
 import contentAudienceContent from '../content-type-schemas/schemas/content_audience-content.json'
 import contentBlogArticle from '../content-type-schemas/schemas/content_blog-article.json'
@@ -105,6 +106,7 @@ export const schemaManifest: readonly SchemaManifestEntry[] = [
   entry(contentBlogArticle, 'CONTENT_TYPE'),
   entry(contentProduct, 'CONTENT_TYPE'),
   entry(contentHero, 'CONTENT_TYPE'),
+  entry(contentAccordionBlock, 'CONTENT_TYPE'),
   entry(contentMarkdownBlock, 'CONTENT_TYPE'),
   entry(contentLocaleContent, 'CONTENT_TYPE'),
   entry(contentAudienceContent, 'CONTENT_TYPE'),

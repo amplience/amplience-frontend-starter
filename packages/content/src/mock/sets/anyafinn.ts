@@ -74,6 +74,7 @@ import siteIconButtonCart from '../../../fixtures/anyafinn/components/header/sit
 import siteLocaleSelector from '../../../fixtures/anyafinn/components/header/site-locale-selector.json' with { type: 'json' }
 import siteLogo from '../../../fixtures/anyafinn/components/header/site-logo.json' with { type: 'json' }
 import siteMenuToggleButton from '../../../fixtures/anyafinn/components/header/site-menu-toggle-button.json' with { type: 'json' }
+import homeAccordion from '../../../fixtures/anyafinn/components/home-accordion.json' with { type: 'json' }
 import homeCardDepartmentHome from '../../../fixtures/anyafinn/components/home-card-department-home.json' with { type: 'json' }
 import homeCardDepartmentMens from '../../../fixtures/anyafinn/components/home-card-department-mens.json' with { type: 'json' }
 import homeCardDepartmentSale from '../../../fixtures/anyafinn/components/home-card-department-sale.json' with { type: 'json' }
@@ -232,6 +233,7 @@ const fixtures: readonly EnrichedContentItem[] = [
   siteLocaleSelector,
   siteLogo,
   siteMenuToggleButton,
+  homeAccordion,
   homeCardGrownUpGlitter,
   homeCardOpulentDecadence,
   homeCardPiratecore,

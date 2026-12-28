@@ -11,6 +11,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
+  ACCORDION_BLOCK_SCHEMA,
   ANNOUNCEMENT_BAR_SCHEMA,
   CAROUSEL_BLOCK_SCHEMA,
   COLUMNS_BLOCK_SCHEMA,
@@ -204,6 +205,7 @@ const image = {
 
 /** The blocks whose schemas offer `customCss`, each with a minimal body. */
 const REAL_BLOCKS: readonly [string, Record<string, unknown>][] = [
+  [ACCORDION_BLOCK_SCHEMA, { items: [{ title: 'Details', content: 'More information' }] }],
   [HERO_BLOCK_SCHEMA, { title: 'Hero' }],
   [CAROUSEL_BLOCK_SCHEMA, { items: [] }],
   [COLUMNS_BLOCK_SCHEMA, { items: [] }],

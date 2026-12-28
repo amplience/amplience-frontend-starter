@@ -1,0 +1,89 @@
+{
+  "id": "fdb853d8-f3ed-55b9-93dc-7bfc4c6fbb73",
+  "label": "Home — discover Anya Finn",
+  "body": {
+    "_meta": {
+      "name": "Home — discover Anya Finn",
+      "schema": "https://quadratic.amplience.com/v2/content/accordion-block",
+      "deliveryId": "fdb853d8-f3ed-55b9-93dc-7bfc4c6fbb73"
+    },
+    "sectionHeader": {
+      "title": {
+        "values": [
+          { "locale": "en-US", "value": "Discover Anya Finn" },
+          { "locale": "fr-FR", "value": "Découvrez Anya Finn" },
+          { "locale": "de-DE", "value": "Anya Finn entdecken" }
+        ],
+        "_meta": {
+          "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+        }
+      }
+    },
+    "items": [
+      {
+        "title": {
+          "values": [
+            { "locale": "en-US", "value": "Our story" },
+            { "locale": "fr-FR", "value": "Notre histoire" },
+            { "locale": "de-DE", "value": "Unsere Geschichte" }
+          ],
+          "_meta": {
+            "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+          }
+        },
+        "content": {
+          "values": [
+            {
+              "locale": "en-US",
+              "value": "We started with a rail of second-hand coats and a belief in making things worth keeping. [Read our story](/company/story)."
+            },
+            {
+              "locale": "fr-FR",
+              "value": "Tout a commencé avec un portant de manteaux de seconde main et l'envie de créer des pièces qui durent. [Découvrez notre histoire](/company/story)."
+            },
+            {
+              "locale": "de-DE",
+              "value": "Alles begann mit einer Kleiderstange voller Secondhand-Mäntel und der Idee, Dinge für lange Zeit zu schaffen. [Unsere Geschichte](/company/story)."
+            }
+          ],
+          "_meta": {
+            "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+          }
+        }
+      },
+      {
+        "title": {
+          "values": [
+            { "locale": "en-US", "value": "Explore the collection" },
+            { "locale": "fr-FR", "value": "Découvrez la collection" },
+            { "locale": "de-DE", "value": "Die Kollektion entdecken" }
+          ],
+          "_meta": {
+            "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+          }
+        },
+        "content": {
+          "values": [
+            {
+              "locale": "en-US",
+              "value": "Explore our latest pieces and find inspiration in [Shop the look](/shop-the-look)."
+            },
+            {
+              "locale": "fr-FR",
+              "value": "Découvrez nos dernières pièces et trouvez l'inspiration dans [Shop the look](/shop-the-look)."
+            },
+            {
+              "locale": "de-DE",
+              "value": "Entdecken Sie unsere neuesten Stücke und Inspirationen bei [Shop the look](/shop-the-look)."
+            }
+          ],
+          "_meta": {
+            "schema": "http://bigcontent.io/cms/schema/v1/core#/definitions/localized-value"
+          }
+        }
+      }
+    ],
+    "maxWidth": "narrow",
+    "gutter": true
+  }
+}
